@@ -19,3 +19,6 @@ Thumbs.db
 # Status percobaan login admin (berisi data runtime, bukan kode)
 /storage/login/*
 !/storage/login/.htaccess
+
+# Paket ZIP deploy (dibuat ulang saat perlu, tidak perlu masuk repo)
+/deploy/*.zip
