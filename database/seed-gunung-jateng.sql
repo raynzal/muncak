@@ -92,7 +92,7 @@ ON DUPLICATE KEY UPDATE
 
 -- ------------------------------------------------------------
 -- 2. Jalur pendakian
---    kesulitan dikosongkan (NULL = belum ditentukan).
+--    Detail teknis (jarak, estimasi, kesulitan) diisi pada bagian 5.
 -- ------------------------------------------------------------
 
 -- Gunung Slamet (7 jalur)
@@ -390,3 +390,87 @@ UPDATE jalur j JOIN gunung g ON g.id = j.gunung_id
 UPDATE gunung
    SET persyaratan = '1) SIMAKSI (izin masuk kawasan) wajib dan diajukan daring melalui www.tngunungmerbabu.org. Bukti pemesanan di MUNCAK bukan izin masuk.\n2) Wajib mematuhi protokol wisata pendakian sesuai SK Kepala Balai No. SK.39/T.35/TEK/04/2024.\n3) Tarif tiket mengikuti PP No. 36 Tahun 2024.\n4) Bawa KTP asli dan surat keterangan sehat; unggah salinannya di halaman konfirmasi.\n5) Kuota harian per jalur dibatasi; cek sisa kuota sebelum menentukan tanggal.'
  WHERE slug = 'gunung-merbabu';
+
+
+-- ===========================================================================
+-- 5. Detail teknis jalur (jarak, estimasi, kesulitan, status)
+--    Sumber: data pemilik proyek. Estimasi berupa satu angka (titik tengah
+--    rentang yang diberikan), karena kolom estimasi_jam bertipe DECIMAL.
+-- ===========================================================================
+UPDATE jalur j
+JOIN gunung g ON g.id = j.gunung_id
+JOIN (
+    SELECT 'gunung-slamet' AS slug, 'Jalur Bambangan' AS nama, 7 AS jarak, 10 AS jam, 'sulit' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Baturraden' AS nama, 8 AS jarak, 10.5 AS jam, 'sulit' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Dipajaya' AS nama, 9 AS jarak, 12 AS jam, 'sulit' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Guci' AS nama, 9 AS jarak, 11 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Jurangmangu' AS nama, 8 AS jarak, 10.5 AS jam, 'sulit' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Kaliwadas' AS nama, 10 AS jarak, 13.5 AS jam, 'sulit' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-slamet' AS slug, 'Jalur Permadi' AS nama, 9 AS jarak, 11 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Banaran' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Bowongso' AS nama, 8 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Cepit Parakan' AS nama, 6 AS jarak, 7 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Garung' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Kaliangkrik / Butuh' AS nama, 8 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sumbing' AS slug, 'Jalur Mangli' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Candi Cetho' AS nama, 8 AS jarak, 7 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Cemoro Kandang' AS nama, 6 AS jarak, 6 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Cemoro Sewu' AS nama, 7 AS jarak, 7 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Jogorogo' AS nama, 8 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Singolangu' AS nama, 9.5 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-lawu' AS slug, 'Jalur Tambak' AS nama, 7 AS jarak, 7 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merbabu' AS slug, 'Jalur Cuntel' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merbabu' AS slug, 'Jalur Selo' AS nama, 6 AS jarak, 7 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merbabu' AS slug, 'Jalur Suwanting' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merbabu' AS slug, 'Jalur Thekelan' AS nama, 8 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merbabu' AS slug, 'Jalur Wekas' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Alang-Alang Sewu' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Bansari' AS nama, 8 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Bedakah' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Kledung' AS nama, 6 AS jarak, 7 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Ndoro Arum' AS nama, 7 AS jarak, 8 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-sindoro' AS slug, 'Jalur Sigedang / Tambi' AS nama, 8 AS jarak, 9 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-merapi' AS slug, 'Jalur Babadan' AS nama, NULL AS jarak, NULL AS jam, 'sulit' AS kesulitan, 'tutup' AS status
+    UNION ALL     SELECT 'gunung-merapi' AS slug, 'Jalur Deles' AS nama, NULL AS jarak, NULL AS jam, 'sulit' AS kesulitan, 'tutup' AS status
+    UNION ALL     SELECT 'gunung-merapi' AS slug, 'Jalur Kinahrejo / Kaliurang' AS nama, NULL AS jarak, NULL AS jam, 'sulit' AS kesulitan, 'tutup' AS status
+    UNION ALL     SELECT 'gunung-merapi' AS slug, 'Jalur New Selo' AS nama, 4 AS jarak, 4 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Dieng Wetan' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Dwarawati' AS nama, 5 AS jarak, 4.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Igirmranak' AS nama, 4.5 AS jarak, 4 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Kalilembu' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Patak Banteng' AS nama, 4.5 AS jarak, 4 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-prau' AS slug, 'Jalur Wates' AS nama, 5 AS jarak, 4.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-bismo' AS slug, 'Jalur Deroduwur' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-bismo' AS slug, 'Jalur Maron' AS nama, 4.5 AS jarak, 4 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-bismo' AS slug, 'Jalur Pulosari' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-bismo' AS slug, 'Jalur Sikunang' AS nama, 3.5 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-bismo' AS slug, 'Jalur Silandak' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-ungaran' AS slug, 'Jalur Gedong Songo' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-ungaran' AS slug, 'Jalur Mawar' AS nama, 4.5 AS jarak, 4 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-ungaran' AS slug, 'Jalur Perantunan' AS nama, 5 AS jarak, 4.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-ungaran' AS slug, 'Jalur Promasan' AS nama, 5 AS jarak, 4.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-telomoyo' AS slug, 'Jalur Arsal' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-telomoyo' AS slug, 'Jalur Awu-awu' AS nama, 3.5 AS jarak, 3 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-telomoyo' AS slug, 'Jalur Dalangan' AS nama, 4 AS jarak, 3.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-telomoyo' AS slug, 'Jalur Pandean' AS nama, 3.5 AS jarak, 3 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Gogik' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Kudusan' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Pendem' AS nama, 2.5 AS jarak, 2.3 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Sawit' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Sekararum Kembangan' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-andong' AS slug, 'Jalur Temu' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-muria' AS slug, 'Jalur Colo' AS nama, 5 AS jarak, 4.5 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-muria' AS slug, 'Jalur Rahtawu' AS nama, 5 AS jarak, 4.5 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-muria' AS slug, 'Jalur Semliro' AS nama, 5 AS jarak, 4.5 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-muria' AS slug, 'Jalur Tempur' AS nama, 6 AS jarak, 5.5 AS jam, 'sedang' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-tidar' AS slug, 'Jalur Tangga Kebonpolo' AS nama, 1 AS jarak, 0.8 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-kembang' AS slug, 'Jalur Blembem' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-kembang' AS slug, 'Jalur Lengkong' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-pakuwaja' AS slug, 'Jalur Parikesit' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-pakuwaja' AS slug, 'Jalur Sembungan' AS nama, 3 AS jarak, 2.5 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+    UNION ALL     SELECT 'gunung-pakuwaja' AS slug, 'Jalur Wates' AS nama, 3.5 AS jarak, 3 AS jam, 'mudah' AS kesulitan, 'buka' AS status
+) v ON v.slug = g.slug AND v.nama = j.nama
+SET j.jarak_km     = v.jarak,
+    j.estimasi_jam = v.jam,
+    j.kesulitan    = v.kesulitan,
+    j.status       = v.status;

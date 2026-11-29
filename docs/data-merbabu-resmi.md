@@ -25,10 +25,11 @@ Diperbarui: 27 November 2026 (data uji coba expo).
 | Cuntel | Basecamp Cuntel, Kopeng, Getasan, Semarang | belum diumumkan | sumber air di Pos I, edelweiss, view Rawa Pening |
 | Wekas | Basecamp Wekas, Kec. Pakis, Magelang | belum diumumkan | situs resmi belum memuat uraian |
 
-## Yang sengaja TIDAK diisi
+## Data teknis jalur
 
-- **Jarak (km), estimasi jam, tingkat kesulitan** kelima jalur dibiarkan kosong:
-  situs resmi tidak memuat angka tersebut, dan MUNCAK tidak mengarang data lapangan.
+- **Jarak (km), estimasi jam, tingkat kesulitan** kelima jalur diisi berdasarkan
+  data yang diberikan pemilik proyek, bukan angka resmi BTNGM. Estimasi berupa
+  satu angka (titik tengah rentang), karena kolom `estimasi_jam` bertipe DECIMAL.
 - **Kuota Wekas & Cuntel** tidak dibuatkan baris `kuota` karena belum ada angka
   resmi. Akibatnya kedua jalur itu tidak bisa dipesan sampai admin mengisi kuota
   yang benar.
