@@ -1,0 +1,237 @@
+<div align="center">
+
+<img src="docs/slide-shots/potong-01-beranda.png" alt="MUNCAK — Jelajahi Gunung di Indonesia" width="100%" />
+
+# MUNCAK
+
+**Platform informasi wisata alam dan pemesanan tiket pendakian gunung.**
+
+[![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://mariadb.org/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![PDO](https://img.shields.io/badge/PDO-Prepared%20Statements-4B5563)](https://www.php.net/manual/en/book.pdo.php)
+[![Native PHP](https://img.shields.io/badge/Framework-Native%20PHP-16A34A)](#teknologi)
+[![Last commit](https://img.shields.io/github/last-commit/raynzal/muncak)](https://github.com/raynzal/muncak/commits/main)
+
+[Fitur](#fitur) &middot; [Tangkapan layar](#tangkapan-layar) &middot; [Instalasi](#menjalankan-di-lokal) &middot; [Dokumentasi](#dokumentasi)
+
+</div>
+
+---
+
+## Tentang
+
+MUNCAK adalah aplikasi web untuk menjelajahi gunung dan jalur pendakian di Jawa
+Tengah, memeriksa sisa kuota harian, serta mengajukan pemesanan tiket pendakian
+secara daring. Pengelola gunung mendapat panel admin untuk mengatur data gunung,
+jalur, kuota, memverifikasi booking, dan memeriksa dokumen pendaki.
+
+Aplikasi dibangun dengan **PHP Native, MySQL, dan Bootstrap 5** tanpa framework
+dan tanpa layanan pihak ketiga. Seluruh fitur inti selesai dalam satu request
+PHP biasa sehingga dapat berjalan di XAMPP maupun shared hosting (target:
+InfinityFree).
+
+**Data saat ini:** 15 gunung, 69 jalur pendakian, 42 jadwal kuota, 12 halaman
+publik, dan 9 halaman panel admin.
+
+## Fitur
+
+### Untuk pendaki
+
+- **Informasi gunung** — profil, deskripsi, persyaratan, tautan resmi pengelola,
+  dan kredit foto.
+- **Jalur pendakian** — titik awal, jarak, estimasi waktu, tingkat kesulitan,
+  status buka/tutup, dan kuota mendatang.
+- **Peta sketsa** — posisi 15 gunung dari koordinat asli tanpa layanan peta
+  eksternal.
+- **Cek kuota** — pilih jalur dan tanggal, lihat kuota, terdaftar, dan sisa;
+  angka dapat disegarkan tanpa memuat ulang halaman.
+- **Pemesanan tiket** — data pemesan dan hingga 10 peserta (NIK, jenis kelamin,
+  kontak darurat) dengan token idempotensi.
+- **Konfirmasi mandiri** — buka status dengan kode booking + email, unggah KTP
+  dan surat sehat, serta batalkan pemesanan selama masih menunggu.
+- **Panduan booking** — enam langkah pemesanan, dokumen wajib, arti status, dan
+  ringkasan aturan.
+- **Informasi keselamatan** — persiapan, perlengkapan, cuaca, dan tindakan
+  darurat.
+
+### Untuk pengelola
+
+- **Dashboard** — ringkasan gunung, jalur, kuota mendatang, dan booking menunggu.
+- **Gunung** — tambah/ubah data, unggah foto, koordinat peta, aktif/nonaktif.
+- **Jalur** — tambah/ubah jalur dan status buka/tutup.
+- **Kuota** — buka kuota per jalur dan tanggal, pantau terpakai dan sisa.
+- **Booking** — daftar berpaginasi, saringan, pencarian, detail, perubahan
+  status berjenjang, dan edit data peserta.
+- **Dokumen** — verifikasi setujui/tolak dengan catatan; unduhan hanya lewat
+  halaman admin.
+- **Laporan** — rekap per periode dan ekspor CSV yang aman dari formula injection.
+- **Akun** — ganti password sendiri; dua peran: `superadmin` dan `admin`.
+
+## Tangkapan layar
+
+| Halaman publik | Panel admin |
+| :---: | :---: |
+| <img src="docs/slide-shots/potong-03-cek-kuota.png" alt="Cek kuota pendakian" width="100%"> | <img src="docs/slide-shots/potong-admin-dashboard.png" alt="Dashboard admin" width="100%"> |
+| <img src="docs/slide-shots/potong-04-jalur.png" alt="Daftar jalur pendakian" width="100%"> | <img src="docs/slide-shots/potong-admin-booking.png" alt="Kelola booking admin" width="100%"> |
+| <img src="docs/slide-shots/potong-05-peta.png" alt="Peta gunung" width="100%"> | <img src="docs/slide-shots/admin-dokumen.png" alt="Verifikasi dokumen" width="100%"> |
+
+## Teknologi
+
+| Lapisan | Teknologi |
+|---|---|
+| Bahasa | PHP 8 (native, tanpa framework) |
+| Database | MySQL 5.7+ / MariaDB 10.3+ |
+| Akses data | PDO dengan prepared statements |
+| Antarmuka | HTML5, CSS3, Bootstrap 5 |
+| Ikon | Remix Icon (dimuat lokal) |
+| Interaksi | Vanilla JavaScript |
+| Server | Apache (XAMPP) atau shared hosting PHP |
+
+Tidak memakai Node.js, React, Vue, Laravel, Docker, cron job, WebSocket, atau
+server yang harus hidup 24/7.
+
+## Keamanan
+
+- Seluruh query memakai PDO prepared statements; output di-escape untuk mencegah XSS.
+- CSRF token pada setiap formulir POST, termasuk logout.
+- Password disimpan dengan `password_hash()` dan diverifikasi `password_verify()`.
+- Sesi HttpOnly + SameSite, rotasi ID, dan berakhir setelah 120 menit tanpa aktivitas.
+- Pembatasan percobaan login per username + IP: 5 gagal → jeda 5 menit,
+  10 gagal → jeda 30 menit.
+- Unggahan divalidasi tipe asli (`finfo`), ukuran, dan nama acak; dokumen pendaki
+  tidak dapat diakses publik.
+- Folder `config`, `includes`, `database`, `docs`, `uploads`, dan `storage`
+  ditolak dari browser melalui `.htaccess`.
+- Kredensial database tidak pernah masuk repository (`config/database.local.php`
+  diabaikan `.gitignore`).
+
+## Menjalankan di lokal
+
+### Prasyarat
+
+- XAMPP dengan PHP 8 dan MySQL/MariaDB
+- Browser modern
+
+### 1. Unduh proyek
+
+```bash
+git clone https://github.com/raynzal/muncak.git C:\xampp\htdocs\muncak
+```
+
+Atau letakkan folder proyek di `C:\xampp\htdocs\muncak`.
+
+### 2. Nyalakan layanan
+
+Buka **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
+
+### 3. Siapkan database
+
+1. Buka `http://localhost/phpmyadmin`.
+2. Buat database `db_muncak` dengan collation `utf8mb4_unicode_ci`.
+3. Pilih database tersebut, lalu **Import** `database/schema.sql`.
+4. Import `database/seed-gunung-jateng.sql` untuk mengisi data gunung dan jalur.
+
+### 4. Konfigurasi koneksi
+
+```powershell
+Copy-Item config\database.example.php config\database.local.php
+```
+
+Sesuaikan isi `config/database.local.php` dengan server database-mu. Untuk XAMPP
+biasanya `host=localhost`, `user=root`, dan `pass` kosong.
+
+### 5. Buat akun admin
+
+1. Buka `http://localhost/muncak/database/seed-admin.php`.
+2. Isi username, nama lengkap, dan password minimal 8 karakter.
+3. Setelah berhasil, **hapus** `database/seed-admin.php`.
+
+### 6. Buka website
+
+| Area | Alamat |
+|---|---|
+| Website publik | `http://localhost/muncak/` |
+| Login admin | `http://localhost/muncak/admin/login.php` |
+| Panduan booking | `http://localhost/muncak/pages/panduan-booking.php` |
+
+## Struktur proyek
+
+```text
+muncak/
+├── admin/            Panel pengelola (dashboard, gunung, jalur, kuota, booking,
+│                     dokumen, laporan, akun)
+├── assets/           CSS, JavaScript, gambar, font, Bootstrap, Remix Icon
+├── config/           Konfigurasi aplikasi dan database
+├── database/         Skema SQL, data awal, pembuat akun admin
+├── deploy/           Salinan siap unggah untuk shared hosting
+├── docs/             Analisis sistem, desain database, panduan deploy, audit UX
+├── includes/         Header, navbar, footer, dan fungsi bersama
+├── pages/            Halaman publik
+├── proses/           Endpoint pemrosesan formulir
+├── storage/          Data runtime (status percobaan login)
+├── uploads/          Dokumen pendaki (tidak dapat diakses publik)
+├── index.php         Beranda
+├── sitemap.php       Sitemap XML dinamis
+└── .htaccess         Routing, keamanan, dan cache aset
+```
+
+## Alur kerja pengelola
+
+1. **Kuota** — buka tanggal pendakian per jalur. Tanpa langkah ini pengunjung
+   tidak dapat memesan.
+2. **Booking** — pantau pemesanan masuk dan periksa data peserta.
+3. **Dokumen** — setujui atau tolak KTP dan surat keterangan sehat.
+4. **Booking** — ubah status menjadi **Dikonfirmasi** setelah dokumen wajib lengkap.
+5. **Laporan** — rekap per periode dan unduh CSV.
+
+Booking berstatus `menunggu` yang lebih tua dari 24 jam tidak lagi menahan kuota,
+sehingga verifikasi sebaiknya dilakukan pada hari yang sama.
+
+## Deployment
+
+Panduan lengkap tersedia di [`docs/deploy-infinityfree.md`](docs/deploy-infinityfree.md).
+Folder `deploy/muncak-hosting/` berisi salinan berkas yang perlu diunggah ke
+`htdocs` hosting.
+
+Hal yang perlu diperhatikan:
+
+- Host database InfinityFree bukan `localhost`; gunakan host dari panel.
+- Kredensial hanya disimpan di `config/database.local.php` di server.
+- Hapus `database/seed-admin.php` dan file SQL setelah instalasi.
+- Tidak ada `mail()`, cron job, atau proses latar belakang.
+
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [Ringkasan website](docs/ringkasan-website-muncak.md) | Gambaran fitur, alur, dan cara pakai |
+| [Analisis sistem](docs/analisis-sistem-muncak.md) | Kebutuhan, aktor, dan rancangan sistem |
+| [Desain database](docs/desain-database-muncak.md) | Skema tabel dan aturan data |
+| [Panduan deploy](docs/deploy-infinityfree.md) | Langkah unggah ke InfinityFree |
+| [Audit kekurangan](docs/analisis-kekurangan.md) | Temuan audit dan prioritas perbaikan |
+
+## Status dan rencana
+
+- [x] Informasi gunung, jalur, peta, dan keselamatan
+- [x] Pengecekan kuota dan pemesanan tiket
+- [x] Unggah dan verifikasi dokumen pendaki
+- [x] Panel admin, laporan, dan ekspor CSV
+- [x] Panduan booking dan halaman 404 kustom
+- [ ] Pembayaran online
+- [ ] Notifikasi email/WhatsApp otomatis
+- [ ] Integrasi SIMAKSI resmi
+- [ ] Riwayat perubahan status booking
+- [ ] Pengujian otomatis
+
+## Catatan
+
+MUNCAK adalah sarana informasi dan pencatatan pemesanan, **bukan penerbit izin
+masuk kawasan**. SIMAKSI tetap diajukan ke pengelola taman nasional resmi.
+Sebagian foto merupakan ilustrasi; atribusi lengkap ada di halaman
+[Kredit foto](pages/kredit-foto.php).
+
+## Lisensi
+
+&copy; 2026 MUNCAK. Seluruh hak cipta dilindungi. Kode dan aset tidak boleh
+digunakan ulang tanpa izin pemilik proyek.
