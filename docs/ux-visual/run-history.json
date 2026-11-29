@@ -1,0 +1,44 @@
+{
+  "run": "2026-11-27",
+  "tool": "agent-browser 0.45.0 (npx) + layout-audit.js + geometry-audit.js",
+  "scope": "seluruh aplikasi (11 halaman publik + 8 halaman admin)",
+  "viewports": ["1440x900", "768x1024", "390x844"],
+  "surfaces_audited": 19,
+  "clusters": [
+    {
+      "id": "C1",
+      "title": "bilah admin meluber 60px di ponsel",
+      "severity": "P1",
+      "decision": "B (dua baris) + graft A (label disembunyikan <576px)",
+      "status": "fixed",
+      "files": ["includes/navbar.php", "assets/css/style.css"]
+    },
+    {
+      "id": "C2",
+      "title": "kontras aksen di bawah 4,5:1",
+      "severity": "P1",
+      "decision": "C (token aksen semantik) dengan nilai dari A",
+      "status": "fixed",
+      "files": ["assets/css/style.css", "pages/detail-gunung.php", "pages/kredit-foto.php"]
+    },
+    {
+      "id": "C3",
+      "title": "target sentuh di bawah 44px",
+      "severity": "P1",
+      "decision": "C (perluas area ketuk) + graft A (baris daftar peta 44px)",
+      "status": "fixed-partial",
+      "note": "pin SVG tidak bisa 44px tanpa merusak peta; daftar penanda menjadi target utama 63–64px",
+      "files": ["assets/css/style.css"]
+    }
+  ],
+  "deferred": [
+    { "id": "C4", "title": "tabel admin tanpa paginasi / aksi ringkas", "reason": "butuh keputusan produk (paginasi server + kolom aksi), di luar 3 klaster teratas" },
+    { "id": "C5", "title": "skala tipografi & spacing tidak terpusat", "reason": "menyentuh hampir semua halaman; perlu pemetaan style inline satu per satu" },
+    { "id": "C6", "title": "keadaan kosong tabel admin tampak gagal muat", "reason": "P3, menunggu perbaikan C4" }
+  ],
+  "not_verified": [
+    "batas sesi admin 120 menit (tidak menunggu 2 jam)",
+    "tampilan di Safari/Firefox (hanya Chromium via agent-browser)",
+    "keadaan booking terisi & dokumen terunggah (data operasional tidak dibuat)"
+  ]
+}

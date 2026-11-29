@@ -1,0 +1,203 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 0,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    5,
+    6,
+    8,
+    10,
+    12,
+    13,
+    16,
+    18,
+    20,
+    22,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    5,
+    6,
+    10,
+    13,
+    18,
+    22
+   ],
+   "nearDupes": [
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "15px",
+    "14px",
+    "24px",
+    "13px",
+    "12px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "15px/400": 5,
+    "14px/600": 3,
+    "24px/500": 1,
+    "14px/400": 8,
+    "15px/600": 1,
+    "13px/400": 2,
+    "12px/400": 2
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Ajukan pemesanan\"",
+    "w": 128,
+    "h": 19
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "button.btn.btn-muncak \"Buka pemesanan\"",
+    "ratio": 2.66
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "ul.navbar-nav.ms-auto \"Beranda Gunung Jalur Peta Pesa\"",
+    "children": 6,
+    "widths": [
+     79,
+     75,
+     52,
+     49,
+     98,
+     128
+    ],
+    "gaps": [
+     8,
+     8,
+     8,
+     8,
+     16
+    ]
+   },
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [],
+  "wrappedControls": []
+ }
+}

@@ -1,0 +1,513 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 4235,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-muncak \"Simpan\"",
+    "top": 899,
+    "bottom": 943
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 919,
+    "bottom": 950
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 984,
+    "bottom": 1015
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1050,
+    "bottom": 1081
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1116,
+    "bottom": 1147
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1181,
+    "bottom": 1212
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1247,
+    "bottom": 1278
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1312,
+    "bottom": 1343
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1378,
+    "bottom": 1409
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1444,
+    "bottom": 1475
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1509,
+    "bottom": 1540
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 1575,
+    "bottom": 1606
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 1640,
+    "bottom": 1671
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 1706,
+    "bottom": 1737
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1772,
+    "bottom": 1803
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1848,
+    "bottom": 1879
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1924,
+    "bottom": 1955
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2000,
+    "bottom": 2031
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2087,
+    "bottom": 2118
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2163,
+    "bottom": 2194
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2228,
+    "bottom": 2259
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2294,
+    "bottom": 2325
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2360,
+    "bottom": 2391
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2425,
+    "bottom": 2456
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2491,
+    "bottom": 2522
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2556,
+    "bottom": 2587
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2622,
+    "bottom": 2653
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2688,
+    "bottom": 2719
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2753,
+    "bottom": 2784
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2819,
+    "bottom": 2850
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2884,
+    "bottom": 2915
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2950,
+    "bottom": 2981
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3016,
+    "bottom": 3047
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3081,
+    "bottom": 3112
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3147,
+    "bottom": 3178
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3212,
+    "bottom": 3243
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3278,
+    "bottom": 3309
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3344,
+    "bottom": 3375
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3409,
+    "bottom": 3440
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3475,
+    "bottom": 3506
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3540,
+    "bottom": 3571
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3606,
+    "bottom": 3637
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3671,
+    "bottom": 3702
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3737,
+    "bottom": 3768
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3803,
+    "bottom": 3834
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3868,
+    "bottom": 3899
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3934,
+    "bottom": 3965
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3999,
+    "bottom": 4030
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4065,
+    "bottom": 4096
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4131,
+    "bottom": 4162
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4196,
+    "bottom": 4227
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4262,
+    "bottom": 4293
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4327,
+    "bottom": 4358
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4393,
+    "bottom": 4424
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4459,
+    "bottom": 4490
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4524,
+    "bottom": 4555
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4590,
+    "bottom": 4621
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4655,
+    "bottom": 4686
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4721,
+    "bottom": 4752
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4787,
+    "bottom": 4818
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4852,
+    "bottom": 4883
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "div.col-xl-5 \"Tambah jalur Gunung Gunung Sla\"",
+    "w": 550,
+    "h": 4689,
+    "fillPct": 7,
+    "pctOfViewport": 199
+   },
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    20,
+    22,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    14,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "30px",
+    "12px",
+    "13px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 4,
+    "14px/400": 9,
+    "30px/600": 1,
+    "20px/500": 1,
+    "14px/600": 78,
+    "15px/600": 1,
+    "12px/600": 5,
+    "12px/400": 71,
+    "13px/400": 138,
+    "11px/700": 69,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Gunung Gunung Slamet Gunung Su\"",
+    "spillPx": 8
+   }
+  ],
+  "wrappedControls": []
+ }
+}

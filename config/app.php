@@ -1,0 +1,177 @@
+<?php
+/**
+ * MUNCAK — Konfigurasi aplikasi (terpusat).
+ *
+ * File ini TIDAK menyimpan kredensial. Kredensial database ada di
+ * config/database.local.php (tidak di-commit) atau config/database.php.
+ *
+ * Portabel: tidak ada absolute path. Semua path diturunkan dari __DIR__.
+ */
+
+// ---------------------------------------------------------------------------
+// Identitas aplikasi
+// ---------------------------------------------------------------------------
+define('APP_NAME', 'MUNCAK');
+define('APP_TAGLINE', 'Informasi & Pemesanan Pendakian Gunung');
+
+// ---------------------------------------------------------------------------
+// Lingkungan
+// ---------------------------------------------------------------------------
+// true  = tampilkan detail error (HANYA untuk development lokal)
+// false = sembunyikan detail error dari pengunjung (untuk hosting)
+define('APP_DEBUG', false);
+
+date_default_timezone_set('Asia/Jakarta');
+
+// Matikan tampilan error mentah bila tidak debug (cegah kebocoran path/query).
+if (APP_DEBUG) {
+    error_reporting(E_ALL);
+    ini_set('display_errors', '1');
+} else {
+    error_reporting(E_ALL);
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+}
+
+// ---------------------------------------------------------------------------
+// Path proyek (relatif, tanpa absolute path Windows)
+// ---------------------------------------------------------------------------
+define('APP_ROOT', dirname(__DIR__));
+define('APP_UPLOAD_REL', 'uploads/dokumen-pendaki');   // relatif ke root proyek
+define('APP_UPLOAD_DIR', APP_ROOT . '/uploads/dokumen-pendaki');
+
+// ---------------------------------------------------------------------------
+// Batas unggahan dokumen
+// ---------------------------------------------------------------------------
+define('UPLOAD_MAX_BYTES', 2 * 1024 * 1024); // 2 MB
+define('UPLOAD_ALLOWED_MIME', [
+    'application/pdf' => 'pdf',
+    'image/jpeg'      => 'jpg',
+    'image/png'       => 'png',
+]);
+
+// ---------------------------------------------------------------------------
+// Aturan booking & kuota
+// ---------------------------------------------------------------------------
+// Status yang MENAHAN kuota (lihat docs/desain-database-muncak.md §5).
+define('BOOKING_AKTIF', ['menunggu', 'dikonfirmasi', 'selesai']);
+
+// Label status untuk tampilan.
+define('BOOKING_LABEL', [
+    'menunggu'     => 'Menunggu Verifikasi',
+    'dikonfirmasi' => 'Dikonfirmasi',
+    'selesai'      => 'Selesai',
+    'ditolak'      => 'Ditolak',
+    'dibatalkan'   => 'Dibatalkan',
+    'kedaluwarsa'  => 'Kedaluwarsa',
+]);
+
+// Batas waktu verifikasi booking "menunggu" (jam). Tanpa cron: dihitung logis.
+define('BATAS_TUNGGU_JAM', 24);
+
+// Batas peserta per booking (pagar validasi server).
+// Batas pemesanan yang bisa dibuat orang yang sama
+define('BOOKING_MAKS_AKTIF_PER_EMAIL', 2);
+define('BOOKING_JEDA_DETIK', 45);
+
+define('MAX_PESERTA_PER_BOOKING', 10);
+
+// ---------------------------------------------------------------------------
+// Dokumen pendaki
+// ---------------------------------------------------------------------------
+define('DOKUMEN_JENIS', [
+    'ktp'          => 'KTP / Identitas',
+    'surat_sehat'  => 'Surat Keterangan Sehat',
+    'surat_izin'   => 'Surat Izin (orang tua/instansi)',
+    'lainnya'      => 'Dokumen Lainnya',
+]);
+
+// Jenis yang WAJIB lengkap sebelum booking difinalisasi.
+define('DOKUMEN_WAJIB', ['ktp', 'surat_sehat']);
+
+// Sesi admin berakhir bila tidak ada aktivitas selama N menit.
+define('SESSION_IDLE_MENIT', 120);
+
+// ---------------------------------------------------------------------------
+// Batas percobaan login admin
+// ---------------------------------------------------------------------------
+// Dihitung per kombinasi username + alamat IP dan disimpan di berkas
+// (storage/login), bukan di session, supaya menghapus cookie tidak
+// mengembalikan jatah percobaan.
+define('LOGIN_JENDELA_MENIT', 15);         // rentang hitung kegagalan
+// Belum dipakai langsung: nilai ini dokumentasi ambang, dipakai di fungsi.
+define('LOGIN_BATAS_SEDANG', 5);           // gagal → jeda pendek
+define('LOGIN_BATAS_BERAT', 10);           // gagal → jeda panjang
+define('LOGIN_JEDA_PENDEK_MENIT', 5);
+define('LOGIN_JEDA_PANJANG_MENIT', 30);
+
+// ---------------------------------------------------------------------------
+// Kategori gunung
+// ---------------------------------------------------------------------------
+define('GUNUNG_KATEGORI', [
+    'gunung_tinggi' => 'Gunung Tinggi (3.000+ mdpl)',
+    'dieng'         => 'Dataran Tinggi Dieng',
+    'ramah_pemula'  => 'Menengah & Ramah Pemula',
+    'lainnya'       => 'Lainnya',
+]);
+
+// ---------------------------------------------------------------------------
+// Base URL otomatis (portabel: /muncak/ di XAMPP, / di hosting)
+// ---------------------------------------------------------------------------
+
+/**
+ * Menghitung base path aplikasi relatif terhadap document root.
+ * Bekerja di subfolder (XAMPP /muncak) maupun root domain (hosting).
+ */
+function muncak_base_path(): string
+{
+    static $base = null;
+    if ($base !== null) {
+        return $base;
+    }
+
+    $root    = str_replace('\\', '/', realpath(APP_ROOT) ?: APP_ROOT);
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT'] !== ''
+        ? str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']) ?: $_SERVER['DOCUMENT_ROOT'])
+        : '';
+
+    if ($docRoot !== '' && str_starts_with($root, $docRoot)) {
+        $sub  = substr($root, strlen($docRoot));
+        $base = rtrim($sub, '/') . '/';
+        // Normalisasi: selalu diawali dan diakhiri "/"
+        $base = '/' . ltrim($base, '/');
+    } else {
+        $base = '/';
+    }
+
+    return $base;
+}
+
+define('BASE_PATH', muncak_base_path());
+
+/**
+ * URL absolut-path untuk aset/halaman di dalam proyek.
+ * Contoh: base_url('pages/gunung.php') => /muncak/pages/gunung.php
+ */
+function base_url(string $path = ''): string
+{
+    return BASE_PATH . ltrim($path, '/');
+}
+
+/**
+ * Alamat lengkap (dengan skema + host) untuk keperluan canonical, Open Graph,
+ * dan sitemap. Host diambil dari permintaan yang sedang berjalan.
+ */
+function base_url_penuh(string $path = ''): string
+{
+    $https = $_SERVER['HTTPS'] ?? '';
+    $skema = ($https !== '' && strtolower((string) $https) !== 'off') ? 'https' : 'http';
+    $host  = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+
+    $relatif = ltrim($path, '/');
+    $sudahAdaBase = rtrim(BASE_PATH, '/') !== ''
+        && str_starts_with('/' . $relatif, rtrim(BASE_PATH, '/') . '/');
+
+    return $skema . '://' . $host
+        . ($sudahAdaBase ? '/' . $relatif : base_url($relatif));
+}

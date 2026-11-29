@@ -1,0 +1,434 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 4664,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-muncak \"Simpan\"",
+    "top": 811,
+    "bottom": 855
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1031,
+    "bottom": 1062
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1127,
+    "bottom": 1158
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1233,
+    "bottom": 1264
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1329,
+    "bottom": 1360
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1425,
+    "bottom": 1456
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1532,
+    "bottom": 1563
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1628,
+    "bottom": 1659
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1724,
+    "bottom": 1755
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1831,
+    "bottom": 1862
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1927,
+    "bottom": 1958
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2023,
+    "bottom": 2054
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2129,
+    "bottom": 2160
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2225,
+    "bottom": 2256
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2322,
+    "bottom": 2353
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2428,
+    "bottom": 2459
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2524,
+    "bottom": 2555
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2620,
+    "bottom": 2651
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2727,
+    "bottom": 2758
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2823,
+    "bottom": 2854
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2919,
+    "bottom": 2950
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3026,
+    "bottom": 3057
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3122,
+    "bottom": 3153
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3218,
+    "bottom": 3249
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3324,
+    "bottom": 3355
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3420,
+    "bottom": 3451
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3517,
+    "bottom": 3548
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3623,
+    "bottom": 3654
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3719,
+    "bottom": 3750
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3815,
+    "bottom": 3846
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 3922,
+    "bottom": 3953
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4018,
+    "bottom": 4049
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4114,
+    "bottom": 4145
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4220,
+    "bottom": 4251
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4317,
+    "bottom": 4348
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4413,
+    "bottom": 4444
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4519,
+    "bottom": 4550
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4615,
+    "bottom": 4646
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4712,
+    "bottom": 4743
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4818,
+    "bottom": 4849
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 4914,
+    "bottom": 4945
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 5010,
+    "bottom": 5041
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 5117,
+    "bottom": 5148
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    22,
+    24,
+    36
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "22px",
+    "15px",
+    "14px",
+    "12px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "22px/600": 1,
+    "15px/400": 1,
+    "14px/400": 176,
+    "20px/500": 1,
+    "14px/600": 48,
+    "15px/600": 1,
+    "12px/600": 7,
+    "12px/400": 44,
+    "11px/700": 42,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Jalur Gunung Andong — Jalur Go\"",
+    "spillPx": 8
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

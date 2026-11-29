@@ -1,0 +1,325 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 4275,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    18,
+    20,
+    22,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    18,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "15px",
+    "14px",
+    "30px",
+    "12px",
+    "13px",
+    "11px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "15px/400": 5,
+    "14px/600": 71,
+    "30px/600": 1,
+    "16px/400": 1,
+    "14px/400": 491,
+    "12px/600": 8,
+    "13px/400": 64,
+    "11px/700": 69,
+    "15px/600": 3,
+    "12px/400": 2
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Slamet\"",
+    "w": 110,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sumbing\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Lawu\"",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Merbabu\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Merbabu\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Merbabu\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Merbabu\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Merbabu\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "el": "a \"Gunung Sindoro\"",
+    "w": 114,
+    "h": 20
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "ul.navbar-nav.ms-auto \"Beranda Gunung Jalur Peta Pesa\"",
+    "children": 6,
+    "widths": [
+     79,
+     75,
+     52,
+     49,
+     98,
+     128
+    ],
+    "gaps": [
+     8,
+     8,
+     8,
+     8,
+     16
+    ]
+   },
+   {
+    "container": "div.filter-chips.mb-4 \"Semua status Buka Tutup\"",
+    "children": 3,
+    "widths": [
+     128,
+     67,
+     73
+    ]
+   },
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [],
+  "wrappedControls": []
+ }
+}

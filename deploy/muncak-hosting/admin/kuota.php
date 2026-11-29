@@ -1,0 +1,395 @@
+<?php
+/**
+ * MUNCAK — Admin: kelola kuota harian per jalur.
+ *
+ * Aturan (lihat docs/desain-database-muncak.md §4.4 & §6):
+ *  - Kuota unik per (jalur, tanggal).
+ *  - Kuota terpakai dihitung dari agregat booking aktif, tidak disimpan.
+ *  - kuota_maks tidak boleh diturunkan di bawah jumlah terpakai.
+ */
+
+require_once __DIR__ . '/../includes/functions.php';
+
+require_role('superadmin');
+
+$pdo    = db();
+$errors = [];
+
+$filterGunung = isset($_GET['gunung']) ? (int) $_GET['gunung'] : 0;
+$editId       = isset($_GET['edit']) ? (int) $_GET['edit'] : 0;
+
+$daftarGunung = $pdo->query('SELECT id, nama FROM gunung ORDER BY nama ASC')->fetchAll();
+$daftarJalur  = $pdo->query(
+    'SELECT j.id, j.nama, j.gunung_id, g.nama AS gunung_nama
+       FROM jalur j
+       JOIN gunung g ON g.id = j.gunung_id
+      ORDER BY g.nama ASC, j.nama ASC'
+)->fetchAll();
+
+// ---------------------------------------------------------------------------
+// Aksi POST
+// ---------------------------------------------------------------------------
+if (is_post()) {
+    csrf_require();
+    $aksi = (string) input('aksi', '');
+
+    if ($aksi === 'status') {
+        $id   = (int) input('id', '0');
+        $baru = input('status', '') === 'buka' ? 'buka' : 'tutup';
+
+        $stmt = $pdo->prepare('UPDATE kuota SET status = ? WHERE id = ?');
+        $stmt->execute([$baru, $id]);
+
+        flash('sukses', 'Status kuota diperbarui menjadi "' . $baru . '".');
+        redirect('admin/kuota.php' . ($filterGunung > 0 ? '?gunung=' . $filterGunung : ''));
+    }
+
+    if ($aksi === 'simpan') {
+        $id        = (int) input('id', '0');
+        $jalurId   = (int) input('jalur_id', '0');
+        $tanggal   = (string) input('tanggal', '');
+        $maksRaw   = (string) input('kuota_maks', '');
+        $status    = input('status', 'buka') === 'tutup' ? 'tutup' : 'buka';
+        $catatan   = (string) input('catatan', '');
+
+        // Jalur harus ada.
+        $cek = $pdo->prepare('SELECT id FROM jalur WHERE id = ? LIMIT 1');
+        $cek->execute([$jalurId]);
+        if (!$cek->fetchColumn()) {
+            $errors[] = 'Pilih jalur yang valid.';
+        }
+
+        // Tanggal harus valid dan tidak di masa lalu.
+        $dt = DateTime::createFromFormat('Y-m-d', $tanggal);
+        if (!$dt || $dt->format('Y-m-d') !== $tanggal) {
+            $errors[] = 'Tanggal tidak valid.';
+        } elseif ($tanggal < date('Y-m-d')) {
+            $errors[] = 'Tanggal kuota tidak boleh di masa lalu.';
+        }
+
+        if (!ctype_digit($maksRaw) || (int) $maksRaw < 1 || (int) $maksRaw > 5000) {
+            $errors[] = 'Kuota maksimal harus angka 1–5000.';
+        }
+
+        if (mb_strlen($catatan) > 255) {
+            $errors[] = 'Catatan maksimal 255 karakter.';
+        }
+
+        $maks = (int) $maksRaw;
+
+        if ($errors === []) {
+            try {
+                $pdo->beginTransaction();
+
+                if ($id > 0) {
+                    // Kunci baris kuota sebelum menghitung & mengubah.
+                    $lock = $pdo->prepare('SELECT jalur_id, tanggal FROM kuota WHERE id = ? FOR UPDATE');
+                    $lock->execute([$id]);
+                    $lama = $lock->fetch();
+
+                    if (!$lama) {
+                        $pdo->rollBack();
+                        $errors[] = 'Data kuota tidak ditemukan.';
+                    } else {
+                        $terpakai = kuota_terpakai($pdo, (int) $lama['jalur_id'], (string) $lama['tanggal']);
+
+                        if ($maks < $terpakai) {
+                            $pdo->rollBack();
+                            $errors[] = 'Kuota maksimal (' . $maks . ') lebih kecil dari jumlah peserta terdaftar (' . $terpakai . ').';
+                        } else {
+                            $upd = $pdo->prepare(
+                                'UPDATE kuota SET jalur_id=:jalur_id, tanggal=:tanggal, kuota_maks=:maks,
+                                        status=:status, catatan=:catatan
+                                  WHERE id=:id'
+                            );
+                            $upd->execute([
+                                'jalur_id' => $jalurId,
+                                'tanggal'  => $tanggal,
+                                'maks'     => $maks,
+                                'status'   => $status,
+                                'catatan'  => $catatan === '' ? null : $catatan,
+                                'id'       => $id,
+                            ]);
+                            $pdo->commit();
+                            flash('sukses', 'Kuota diperbarui.');
+                            redirect('admin/kuota.php?gunung=' . (int) input('gunung_kembali', '0'));
+                        }
+                    }
+                } else {
+                    $ins = $pdo->prepare(
+                        'INSERT INTO kuota (jalur_id, tanggal, kuota_maks, status, catatan)
+                         VALUES (:jalur_id, :tanggal, :maks, :status, :catatan)'
+                    );
+                    $ins->execute([
+                        'jalur_id' => $jalurId,
+                        'tanggal'  => $tanggal,
+                        'maks'     => $maks,
+                        'status'   => $status,
+                        'catatan'  => $catatan === '' ? null : $catatan,
+                    ]);
+                    $pdo->commit();
+                    flash('sukses', 'Kuota baru ditambahkan.');
+                    redirect('admin/kuota.php?gunung=' . (int) input('gunung_kembali', '0'));
+                }
+            } catch (PDOException $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+
+                if ($e->getCode() === '23000') {
+                    $errors[] = 'Kuota untuk jalur dan tanggal itu sudah ada. Ubah dari daftar.';
+                } else {
+                    error_log('[MUNCAK][KUOTA] ' . $e->getMessage());
+                    $errors[] = 'Kuota gagal disimpan. Coba lagi.';
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Data tampilan
+// ---------------------------------------------------------------------------
+$edit = null;
+if ($editId > 0) {
+    $stmt = $pdo->prepare('SELECT * FROM kuota WHERE id = ? LIMIT 1');
+    $stmt->execute([$editId]);
+    $edit = $stmt->fetch() ?: null;
+}
+
+$form = [
+    'id'         => $edit['id'] ?? 0,
+    'jalur_id'   => $edit['jalur_id'] ?? ($daftarJalur[0]['id'] ?? 0),
+    'tanggal'    => $edit['tanggal'] ?? date('Y-m-d', strtotime('+1 day')),
+    'kuota_maks' => $edit['kuota_maks'] ?? '',
+    'status'     => $edit['status'] ?? 'buka',
+    'catatan'    => $edit['catatan'] ?? '',
+];
+
+if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
+    $form = array_merge($form, [
+        'id'         => (int) input('id', '0'),
+        'jalur_id'   => (int) input('jalur_id', '0'),
+        'tanggal'    => (string) input('tanggal', ''),
+        'kuota_maks' => (string) input('kuota_maks', ''),
+        'status'     => input('status', 'buka') === 'tutup' ? 'tutup' : 'buka',
+        'catatan'    => (string) input('catatan', ''),
+    ]);
+}
+
+$sqlDaftar = 'SELECT k.*, j.nama AS jalur_nama, g.nama AS gunung_nama, g.id AS gunung_id,
+                     COALESCE((
+                         SELECT SUM(b.jumlah_peserta)
+                           FROM booking b
+                          WHERE b.jalur_id = k.jalur_id
+                            AND b.tanggal = k.tanggal
+                            AND ' . sql_menahan_kuota('b') . '
+                     ), 0) AS terpakai
+                FROM kuota k
+                JOIN jalur j ON j.id = k.jalur_id
+                JOIN gunung g ON g.id = j.gunung_id';
+$param = [];
+if ($filterGunung > 0) {
+    $sqlDaftar .= ' WHERE g.id = ?';
+    $param[] = $filterGunung;
+}
+$sqlDaftar .= ' ORDER BY k.tanggal ASC, g.nama ASC, j.nama ASC LIMIT 300';
+
+$stmt = $pdo->prepare($sqlDaftar);
+$stmt->execute($param);
+$daftar = $stmt->fetchAll();
+
+$page_title = 'Kelola Kuota';
+$layout     = 'admin';
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<section class="section">
+    <div class="container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <h1 class="section-title mb-1">Kelola Kuota</h1>
+                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                    Kuota ditetapkan per jalur per tanggal. Sisa dihitung otomatis
+                    dari booking aktif.
+                </p>
+            </div>
+            <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('admin/dashboard.php')) ?>">
+                <i class="ri-arrow-left-line me-1"></i>Dashboard
+            </a>
+        </div>
+
+        <?php if ($errors !== []): ?>
+            <div class="alert alert-danger">
+                <strong class="d-block mb-1">Data belum tersimpan:</strong>
+                <ul class="mb-0 ps-3">
+                    <?php foreach ($errors as $err): ?>
+                        <li><?= e($err) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
+        <div class="row g-4">
+
+            <!-- FORM -->
+            <div class="col-xl-5">
+                <div class="card-muncak">
+                    <h2 class="h5 mb-3"><?= $form['id'] > 0 ? 'Ubah kuota' : 'Tambah kuota' ?></h2>
+
+                    <?php if ($daftarJalur === []): ?>
+                        <div class="alert alert-warning mb-0">
+                            Belum ada jalur. Tambahkan jalur lebih dulu di menu Jalur.
+                        </div>
+                    <?php else: ?>
+                        <form method="post" action="<?= e(base_url('admin/kuota.php')) ?>" novalidate>
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="aksi" value="simpan">
+                            <input type="hidden" name="id" value="<?= e((string) $form['id']) ?>">
+                            <input type="hidden" name="gunung_kembali" value="<?= (int) $filterGunung ?>">
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="jalur_id">Jalur</label>
+                                    <select class="form-select" id="jalur_id" name="jalur_id" required>
+                                        <?php foreach ($daftarJalur as $j): ?>
+                                            <option value="<?= (int) $j['id'] ?>" <?= (int) $form['jalur_id'] === (int) $j['id'] ? 'selected' : '' ?>>
+                                                <?= e((string) $j['gunung_nama']) ?> &mdash; <?= e((string) $j['nama']) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="tanggal">Tanggal</label>
+                                    <input class="form-control" id="tanggal" name="tanggal" type="date"
+                                           min="<?= e(date('Y-m-d')) ?>" required
+                                           value="<?= e((string) $form['tanggal']) ?>">
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="kuota_maks">Kuota maksimal</label>
+                                    <input class="form-control" id="kuota_maks" name="kuota_maks" type="number"
+                                           min="1" max="5000" required value="<?= e((string) $form['kuota_maks']) ?>">
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="status">Status</label>
+                                    <select class="form-select" id="status" name="status">
+                                        <option value="buka" <?= $form['status'] === 'buka' ? 'selected' : '' ?>>Buka</option>
+                                        <option value="tutup" <?= $form['status'] === 'tutup' ? 'selected' : '' ?>>Tutup</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="catatan">Catatan</label>
+                                    <input class="form-control" id="catatan" name="catatan" type="text" maxlength="255"
+                                           placeholder="mis. libur nasional" value="<?= e((string) $form['catatan']) ?>">
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-4">
+                                <button class="btn btn-muncak" type="submit">
+                                    <i class="ri-check-line me-1"></i>Simpan
+                                </button>
+                                <?php if ($form['id'] > 0): ?>
+                                    <a class="btn btn-outline-secondary" href="<?= e(base_url('admin/kuota.php')) ?>">Batal</a>
+                                <?php endif; ?>
+                            </div>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <!-- DAFTAR -->
+            <div class="col-xl-7">
+                <form class="d-flex flex-wrap align-items-center gap-2 mb-3" method="get" action="<?= e(base_url('admin/kuota.php')) ?>">
+                    <label class="form-label mb-0" for="gunung">Saring gunung</label>
+                    <select class="form-select form-select-sm w-auto" id="gunung" name="gunung" onchange="this.form.submit()">
+                        <option value="0">Semua gunung</option>
+                        <?php foreach ($daftarGunung as $g): ?>
+                            <option value="<?= (int) $g['id'] ?>" <?= $filterGunung === (int) $g['id'] ? 'selected' : '' ?>>
+                                <?= e((string) $g['nama']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+
+                <div class="card-muncak p-0">
+                    <div class="table-responsive">
+                        <table class="table table-admin align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jalur</th>
+                                    <th class="text-end">Kuota</th>
+                                    <th class="text-end">Terpakai</th>
+                                    <th class="text-end">Sisa</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <?php if ($daftar === []): ?>
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted-muncak py-4">
+                                        Belum ada kuota. Tetapkan lewat form di samping.
+                                    </td>
+                                </tr>
+                            <?php else: ?>
+                                <?php foreach ($daftar as $k): ?>
+                                    <?php
+                                    $terpakai = (int) $k['terpakai'];
+                                    $sisa     = (int) $k['kuota_maks'] - $terpakai;
+                                    ?>
+                                    <tr>
+                                        <td style="white-space:nowrap"><?= e(tanggal_indo((string) $k['tanggal'])) ?></td>
+                                        <td>
+                                            <span class="d-block fw-semibold" style="font-size:.85rem"><?= e((string) $k['jalur_nama']) ?></span>
+                                            <span class="text-muted-muncak" style="font-size:.76rem"><?= e((string) $k['gunung_nama']) ?></span>
+                                        </td>
+                                        <td class="text-end"><?= e((string) $k['kuota_maks']) ?></td>
+                                        <td class="text-end"><?= e((string) $terpakai) ?></td>
+                                        <td class="text-end <?= $sisa <= 0 ? 'text-danger fw-semibold' : '' ?>">
+                                            <?= e((string) $sisa) ?>
+                                        </td>
+                                        <td>
+                                            <span class="badge <?= $k['status'] === 'buka' ? 'text-bg-success' : 'text-bg-secondary' ?>">
+                                                <?= e((string) $k['status']) ?>
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="d-inline-flex gap-1">
+                                                <a class="btn btn-sm btn-outline-secondary"
+                                                   href="<?= e(base_url('admin/kuota.php?edit=' . (int) $k['id'])) ?>">
+                                                    <i class="ri-pencil-line"></i>
+                                                </a>
+                                                <form method="post" action="<?= e(base_url('admin/kuota.php')) ?>" class="m-0">
+                                                    <?= csrf_field() ?>
+                                                    <input type="hidden" name="aksi" value="status">
+                                                    <input type="hidden" name="id" value="<?= e((string) $k['id']) ?>">
+                                                    <input type="hidden" name="status" value="<?= $k['status'] === 'buka' ? 'tutup' : 'buka' ?>">
+                                                    <button class="btn btn-sm btn-outline-secondary" type="submit"
+                                                            title="<?= $k['status'] === 'buka' ? 'Tutup tanggal' : 'Buka tanggal' ?>"
+                                                            aria-label="<?= $k['status'] === 'buka' ? 'Tutup tanggal' : 'Buka tanggal' ?>">
+                                                        <i class="<?= $k['status'] === 'buka' ? 'ri-lock-line' : 'ri-lock-unlock-line' ?>"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,0 +1,1546 @@
+/* ==========================================================================
+   MUNCAK — Gaya utama
+   Gaya mengikuti referensi desain: foto hero hangat, judul script, seksi gelap
+   hijau dengan aksen oranye. Font & Bootstrap dimuat lokal (tanpa CDN).
+   ========================================================================== */
+
+/* --- Font lokal -------------------------------------------------------- */
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/caveat-latin-700-normal.woff2') format('woff2');
+}
+
+/* --- Token -------------------------------------------------------------- */
+
+:root {
+    --muncak-hutan: #0b1d12;
+    --muncak-hutan-2: #12281a;
+    --muncak-hutan-3: #173324;
+    --muncak-moss: #3d7a5c;
+    --muncak-pasir: #f6f4ee;
+    --muncak-pasir-tua: #e6e1d5;
+    --muncak-oranye: #e8862e;
+    --muncak-oranye-terang: #f5a75b;
+    --muncak-tinta: #16211c;
+    --muncak-abu: #5c6a63;
+    --muncak-terang: rgba(255, 255, 255, .68);
+    --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-script: 'Caveat', 'Segoe Script', cursive;
+
+    /* Aksen dengan peran jelas (UX-VISUAL C2) */
+    --accent: #e8862e;            /* dekorasi: garis, ikon besar */
+    --accent-strong: #8a4a10;     /* teks/tautan di atas permukaan terang (6,2:1) */
+    --accent-fill: #a9570f;       /* latar tombol, teks putih (5,2:1) */
+    --accent-fill-hover: #8f480b;
+    --accent-on-dark: #f5a75b;    /* teks di atas hutan (8,8:1) */
+    --on-photo-scrim: linear-gradient(180deg, rgba(11, 29, 18, .30) 0%, rgba(11, 29, 18, .62) 55%, rgba(11, 29, 18, .92) 100%);
+}
+
+/* --- Dasar -------------------------------------------------------------- */
+
+body {
+    font-family: var(--font-body);
+    color: var(--muncak-tinta);
+    background-color: var(--muncak-pasir);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    letter-spacing: -.015em;
+}
+
+a {
+    text-decoration: none;
+}
+
+.page-landing {
+    background-color: var(--muncak-hutan);
+    color: #fff;
+}
+
+/* --- Header & navbar ---------------------------------------------------- */
+
+.site-header {
+    background-color: var(--muncak-hutan);
+    transition: background-color .2s ease, box-shadow .2s ease;
+    z-index: 1030;
+}
+
+.site-header.is-scrolled {
+    background-color: rgba(11, 29, 18, .96);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .28);
+}
+
+.page-landing .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+}
+
+.page-landing .site-header.is-scrolled {
+    position: fixed;
+    background-color: rgba(11, 29, 18, .94);
+    backdrop-filter: blur(8px);
+}
+
+.site-header .navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Merek */
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: #fff;
+}
+
+.brand-mark:hover {
+    color: #fff;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .45);
+    background-color: rgba(255, 255, 255, .1);
+    font-size: .95rem;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.brand-name {
+    font-weight: 600;
+    letter-spacing: .16em;
+    font-size: 1rem;
+}
+
+.brand-sub {
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muncak-terang);
+}
+
+/* Menu */
+.site-header .nav-link {
+    color: rgba(255, 255, 255, .78);
+    font-size: .92rem;
+    font-weight: 400;
+    padding: .4rem .85rem;
+    border-radius: .5rem;
+}
+
+.site-header .nav-link:hover {
+    color: #fff;
+}
+
+.site-header .nav-link.active {
+    color: #fff;
+}
+
+.page-landing .site-header .nav-link.active {
+    color: #fff;
+    box-shadow: inset 0 -2px 0 var(--muncak-oranye);
+}
+
+.btn-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    background-color: #fff;
+    color: var(--muncak-hutan);
+    font-size: .88rem;
+    font-weight: 600;
+    padding: .5rem 1.1rem;
+    border-radius: 999px;
+    transition: background-color .16s ease, transform .16s ease;
+}
+
+.btn-nav-cta:hover {
+    background-color: var(--muncak-oranye-terang);
+    color: var(--muncak-hutan);
+    transform: translateY(-1px);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, .3);
+}
+
+/* --- Hero (landing) ----------------------------------------------------- */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(92vh, 780px);
+    padding: clamp(7rem, 16vw, 11rem) 0 clamp(4rem, 9vw, 7rem);
+    color: #fff;
+    overflow: hidden;
+    background-color: #0b1d12;
+}
+
+/* Lapisan foto gunung yang bergerak lebih lambat saat halaman digulir.
+   Tinggi lapisan dilebihkan 18% di atas dan bawah supaya tepi gambar tidak
+   pernah terlihat saat digeser. */
+.hero-parallax {
+    position: absolute;
+    top: -18%;
+    left: 0;
+    right: 0;
+    height: 136%;
+    z-index: 0;
+    background-image: url('../img/hero-gunung.jpg');
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    pointer-events: none;
+}
+
+/* Lapisan gelap di atas foto agar teks tetap terbaca. */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(11, 29, 18, .58) 0%, rgba(11, 29, 18, .46) 45%, rgba(11, 29, 18, .9) 100%);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-parallax {
+        transform: none !important;
+    }
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero-script {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: clamp(2.9rem, 8.2vw, 6rem);
+    line-height: .95;
+    letter-spacing: .005em;
+    margin-bottom: 1.15rem;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+
+.hero-lead {
+    color: rgba(255, 255, 255, .9);
+    font-size: clamp(.98rem, 1.6vw, 1.1rem);
+    line-height: 1.6;
+    max-width: 46ch;
+    margin: 0 auto;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 1.9rem;
+}
+
+.btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background-color: rgba(255, 255, 255, .78);
+    color: var(--muncak-hutan);
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .7rem 1.6rem;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+    transition: background-color .16s ease, transform .16s ease;
+}
+
+.btn-pill:hover {
+    background-color: #fff;
+    color: var(--muncak-hutan);
+    transform: translateY(-2px);
+}
+
+.hero-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .4);
+    color: rgba(255, 255, 255, .85);
+    font-size: .85rem;
+    animation: heroBounce 2.4s ease-in-out infinite;
+}
+
+.hero-scroll:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+@keyframes heroBounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%      { transform: translate(-50%, 6px); }
+}
+
+/* Dekorasi garis bidik di kiri judul */
+.hero-deco {
+    position: absolute;
+    left: clamp(1rem, 8vw, 9rem);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 90px;
+    height: 90px;
+    opacity: .45;
+    pointer-events: none;
+}
+
+.hero-deco-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.hero-deco-line,
+.hero-deco-dash {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 70px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, .55);
+}
+
+.hero-deco-dash {
+    left: 2px;
+    top: 0;
+    width: 1px;
+    height: 70px;
+    border-left: 1px dashed rgba(255, 255, 255, .55);
+    background: none;
+}
+
+@media (max-width: 767.98px) {
+    .hero-deco {
+        display: none;
+    }
+}
+
+/* --- Seksi landing ------------------------------------------------------ */
+
+.mn-section {
+    padding: clamp(3rem, 6.5vw, 5.5rem) 0;
+}
+
+.mn-section--tight {
+    padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.mn-title {
+    font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.mn-title--sm {
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+
+.mn-lead {
+    color: var(--muncak-terang);
+    font-size: .96rem;
+    line-height: 1.7;
+    max-width: 46ch;
+}
+
+.mn-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.link-aksen {
+    color: var(--accent-strong);
+    font-size: .86rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* Tautan aksen pada permukaan gelap memakai warna terang */
+.popular-card .link-aksen,
+.section-gelap .link-aksen {
+    color: var(--accent-on-dark);
+}
+
+.detail-hero .link-aksen,
+.admin-bar .link-aksen {
+    color: var(--accent-on-dark);
+}
+
+.link-aksen:hover {
+    color: #fff;
+}
+
+/* Statistik bertumpuk */
+
+.stat-stack {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: var(--muncak-hutan-2);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-left: 2px solid var(--muncak-oranye);
+    border-radius: .6rem;
+    padding: 1rem 1.25rem;
+}
+
+.stat-item-label {
+    font-size: .82rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muncak-terang);
+}
+
+.stat-item-value {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+}
+
+/* Kartu gunung populer */
+
+.popular-card {
+    background-color: var(--muncak-hutan-2);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 3vw, 1.9rem);
+}
+
+.popular-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-bottom: 1.35rem;
+}
+
+.popular-title {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: .25rem;
+}
+
+.popular-sub {
+    font-size: .82rem;
+    color: var(--muncak-terang);
+    margin: 0;
+    max-width: 40ch;
+}
+
+.popular-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .6rem;
+}
+
+.popular-item {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    background-color: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: .75rem;
+    padding: .7rem .9rem;
+}
+
+.popular-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: .6rem;
+    overflow: hidden;
+    background: linear-gradient(150deg, var(--muncak-hutan-3), #2c5b41);
+    color: rgba(255, 255, 255, .8);
+    font-size: 1rem;
+}
+
+.popular-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popular-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.popular-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: .95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.popular-meta {
+    color: var(--muncak-terang);
+    font-size: .78rem;
+}
+
+.popular-count {
+    flex: 0 0 auto;
+    color: var(--muncak-terang);
+    font-size: .75rem;
+    text-align: right;
+}
+
+.popular-count strong {
+    display: block;
+    color: var(--muncak-oranye-terang);
+    font-size: 1rem;
+}
+
+.popular-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed rgba(255, 255, 255, .16);
+    border-radius: .75rem;
+    color: var(--muncak-terang);
+    font-size: .9rem;
+}
+
+.popular-empty i {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: .6rem;
+    color: rgba(255, 255, 255, .35);
+}
+
+/* Tips */
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    position: relative;
+}
+
+.tips-grid::before {
+    content: "";
+    position: absolute;
+    top: 2.6rem;
+    left: 6%;
+    right: 6%;
+    border-top: 1px dashed rgba(255, 255, 255, .18);
+    z-index: 0;
+}
+
+.tip-card {
+    position: relative;
+    z-index: 1;
+    background-color: var(--muncak-hutan-2);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: .9rem;
+    padding: 1.25rem;
+}
+
+.tip-step {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    color: rgba(255, 255, 255, .3);
+}
+
+.tip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background-color: rgba(232, 134, 46, .16);
+    color: var(--muncak-oranye-terang);
+    font-size: 1rem;
+    margin-bottom: .8rem;
+}
+
+.tip-title {
+    font-size: .97rem;
+    color: #fff;
+    margin-bottom: .35rem;
+}
+
+.tip-text {
+    font-size: .84rem;
+    line-height: 1.6;
+    color: var(--muncak-terang);
+    margin: 0;
+}
+
+/* Paket / CTA */
+
+.pack-card {
+    background: linear-gradient(150deg, var(--muncak-hutan-3), var(--muncak-hutan-2));
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.pack-eyebrow {
+    display: inline-block;
+    font-size: .74rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muncak-oranye-terang);
+    margin-bottom: .65rem;
+}
+
+.pack-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: .55rem;
+}
+
+.pack-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-size: .9rem;
+    color: rgba(255, 255, 255, .8);
+}
+
+.pack-list i {
+    color: var(--muncak-oranye-terang);
+    font-size: .95rem;
+    margin-top: .12rem;
+}
+
+.pack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+/* --- Tombol tema -------------------------------------------------------- */
+
+.btn-muncak {
+    background-color: var(--accent-fill);
+    border: 1px solid var(--accent-fill);
+    color: #fff;
+    font-weight: 600;
+    font-size: .92rem;
+    padding: .62rem 1.35rem;
+    border-radius: 999px;
+}
+
+.btn-muncak:hover,
+.btn-muncak:focus {
+    background-color: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
+    background-color: #d2761f;
+    border-color: #d2761f;
+    color: #fff;
+}
+
+.btn-outline-light {
+    font-size: .92rem;
+    border-radius: 999px;
+    padding: .62rem 1.25rem;
+}
+
+/* --- Footer ------------------------------------------------------------- */
+
+.site-footer {
+    background-color: var(--muncak-hutan);
+    color: var(--muncak-terang);
+    padding: clamp(2.25rem, 4.5vw, 3rem) 0 1.75rem;
+    font-size: .88rem;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.footer-nav a {
+    color: rgba(255, 255, 255, .75);
+    font-size: .88rem;
+}
+
+.footer-nav a:hover {
+    color: #fff;
+}
+
+.footer-rule {
+    border-color: rgba(255, 255, 255, .1);
+    margin: 1.5rem 0 1.1rem;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: .78rem;
+    color: rgba(255, 255, 255, .62);
+}
+
+.footer-bottom a {
+    color: rgba(255, 255, 255, .75);
+}
+
+.footer-bottom a:hover {
+    color: #fff;
+}
+
+/* --- Form --------------------------------------------------------------- */
+
+.form-label {
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--muncak-tinta);
+    margin-bottom: .35rem;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--muncak-pasir-tua);
+    border-radius: .55rem;
+    padding: .6rem .8rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--muncak-moss);
+    box-shadow: 0 0 0 .2rem rgba(61, 122, 92, .18);
+}
+
+/* --- Halaman dalam (latar terang) --------------------------------------- */
+
+.section {
+    padding: clamp(2.25rem, 5vw, 3.75rem) 0;
+}
+
+.section-title {
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    color: var(--muncak-tinta);
+}
+
+.section-lead {
+    color: var(--muncak-abu);
+    max-width: 60ch;
+}
+
+.halaman-kosong {
+    padding: clamp(2.75rem, 7vw, 5rem) 0;
+}
+
+.text-muted-muncak {
+    color: var(--muncak-abu);
+}
+
+.card-muncak {
+    background-color: #fff;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    /* Jangan height:100% — bila satu kolom memuat dua kartu, kartu kedua
+       akan meluber melewati kolom dan menimpa footer. */
+}
+
+.icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .75rem;
+    background-color: rgba(61, 122, 92, .12);
+    color: var(--muncak-hutan);
+    font-size: 1.15rem;
+}
+
+/* --- Autentikasi -------------------------------------------------------- */
+
+.auth-card {
+    background-color: #fff;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
+    box-shadow: 0 18px 44px rgba(24, 36, 32, .08);
+}
+
+.auth-head {
+    margin-bottom: 1.25rem;
+}
+
+/* --- Bilah admin -------------------------------------------------------- */
+
+.admin-bar .navbar {
+    padding-top: .7rem;
+    padding-bottom: .7rem;
+}
+
+.admin-tag {
+    display: inline-block;
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background-color: rgba(245, 167, 91, .16);
+    border: 1px solid rgba(245, 167, 91, .38);
+    color: var(--accent-on-dark);
+    border-radius: .35rem;
+    padding: .12rem .4rem;
+    margin-left: .5rem;
+    vertical-align: middle;
+}
+
+.admin-user {
+    color: rgba(255, 255, 255, .72);
+    font-size: .88rem;
+}
+
+.stat-card {
+    background-color: #fff;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: .85rem;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+
+.stat-label {
+    font-size: .74rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muncak-abu);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--muncak-hutan);
+}
+
+/* --- Responsif ---------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    .page-landing .site-header {
+        background-color: rgba(11, 29, 18, .94);
+    }
+
+    .tips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tips-grid::before {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .popular-item {
+        flex-wrap: wrap;
+    }
+
+    .popular-count {
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: .35rem;
+    }
+
+    .popular-count strong {
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-scroll,
+    .btn-pill,
+    .btn-nav-cta {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* --- Tabel admin -------------------------------------------------------- */
+
+.table-admin {
+    font-size: .88rem;
+    margin: 0;
+}
+
+.table-admin thead th {
+    background-color: var(--muncak-pasir);
+    color: var(--muncak-abu);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-bottom: 1px solid var(--muncak-pasir-tua);
+    padding: .7rem 1rem;
+    white-space: nowrap;
+}
+
+.table-admin tbody td {
+    padding: .7rem 1rem;
+    border-bottom: 1px solid rgba(230, 225, 213, .6);
+    vertical-align: middle;
+}
+
+.table-admin tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.thumb-xs {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: .45rem;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+
+.thumb-xs--kosong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(61, 122, 92, .12);
+    color: var(--muncak-hutan);
+    font-size: .8rem;
+}
+
+.preview-gambar {
+    max-width: 220px;
+    border-radius: .6rem;
+    border: 1px solid var(--muncak-pasir-tua);
+}
+
+/* --- Kartu gunung (publik) ---------------------------------------------- */
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .85rem;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--muncak-pasir-tua);
+    background-color: #fff;
+    color: var(--muncak-tinta);
+}
+
+.chip:hover {
+    border-color: var(--muncak-moss);
+    color: var(--muncak-hutan);
+}
+
+.chip.is-active {
+    background-color: var(--muncak-hutan);
+    border-color: var(--muncak-hutan);
+    color: #fff;
+}
+
+.gunung-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 100%;
+    color: inherit;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.gunung-card:hover {
+    color: inherit;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(24, 36, 32, .1);
+}
+
+.gunung-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(150deg, var(--muncak-hutan-3), #2c5b41);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, .55);
+    font-size: 1.6rem;
+    overflow: hidden;
+}
+
+.gunung-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gunung-badge {
+    position: absolute;
+    top: .7rem;
+    left: .7rem;
+    font-size: .68rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: .25rem .55rem;
+    border-radius: .35rem;
+    background-color: rgba(11, 29, 18, .82);
+    color: #fff;
+}
+
+.gunung-body {
+    padding: 1rem 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    flex: 1 1 auto;
+}
+
+.gunung-name {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.gunung-meta {
+    font-size: .82rem;
+    color: var(--muncak-abu);
+}
+
+.gunung-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .82rem;
+    color: var(--muncak-tinta);
+}
+
+.gunung-rating i {
+    color: var(--muncak-oranye);
+    font-size: .8rem;
+}
+
+.gunung-footer {
+    margin-top: auto;
+    padding-top: .75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    color: var(--muncak-abu);
+}
+
+/* --- Halaman detail gunung ---------------------------------------------- */
+
+.detail-hero {
+    background: linear-gradient(160deg, var(--muncak-hutan-tua, #143028), var(--muncak-hutan) 60%, var(--muncak-hutan-3));
+    color: #fff;
+    padding: clamp(2.25rem, 5vw, 3.5rem) 0;
+}
+
+.detail-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: .5rem;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: .88rem;
+    color: rgba(255, 255, 255, .75);
+}
+
+.jalur-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .6rem;
+}
+
+.jalur-item {
+    background-color: #fff;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-left: 3px solid var(--muncak-moss);
+    border-radius: .7rem;
+    padding: .9rem 1.1rem;
+}
+
+.jalur-item.is-tutup {
+    border-left-color: #b3aaa0;
+    opacity: .75;
+}
+
+.jalur-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    align-items: baseline;
+}
+
+.jalur-item-name {
+    font-weight: 600;
+    font-size: .97rem;
+}
+
+.jalur-item-desc {
+    font-size: .86rem;
+    color: var(--muncak-abu);
+    margin: .3rem 0 0;
+    line-height: 1.6;
+}
+
+/* Warna teks footer kartu dibuat eksplisit agar konsisten di semua kartu. */
+.gunung-footer,
+.gunung-footer span,
+.gunung-footer span > i {
+    color: var(--muncak-abu);
+}
+
+.gunung-footer span > i {
+    opacity: .75;
+}
+
+/* --- Panel sisa kuota --------------------------------------------------- */
+
+.kuota-angka {
+    background-color: var(--muncak-pasir);
+    border-radius: .7rem;
+    padding: .85rem .5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.kuota-nilai {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--muncak-hutan);
+}
+
+.kuota-label {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muncak-abu);
+}
+
+.kuota-angka--aksen {
+    background-color: rgba(232, 134, 46, .12);
+}
+
+.kuota-angka--aksen .kuota-nilai {
+    color: #b4661d;
+}
+
+/* Kartu berisi tabel tidak dipaksa setinggi kolom (hindari ruang kosong besar). */
+.card-muncak.p-0 {
+    height: auto;
+}
+
+.table-admin .badge {
+    vertical-align: middle;
+    line-height: 1.15;
+}
+
+/* Footer menempel di dasar halaman walau konten pendek. */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
+}
+
+/* Kartu tabel mengikuti sudut membulat kartu. */
+.card-muncak.p-0 {
+    overflow: hidden;
+}
+
+/* --- Form booking & konfirmasi ------------------------------------------ */
+
+.langkah-nomor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--muncak-hutan);
+    color: #fff;
+    font-size: .74rem;
+    font-weight: 600;
+    margin-right: .35rem;
+    vertical-align: middle;
+}
+
+.peserta-kartu {
+    background-color: var(--muncak-pasir);
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: .7rem;
+    padding: .85rem .9rem;
+    margin-bottom: .6rem;
+}
+
+.peserta-kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .5rem;
+}
+
+.peserta-nomor {
+    font-size: .74rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muncak-abu);
+    font-weight: 600;
+}
+
+.kode-booking {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--muncak-hutan);
+    line-height: 1.1;
+}
+
+.label-kecil {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muncak-abu);
+    margin-bottom: .1rem;
+}
+
+.dokumen-baris {
+    border-top: 1px solid var(--muncak-pasir-tua);
+    padding: .75rem 0;
+}
+
+.dokumen-baris:first-of-type {
+    border-top: 0;
+}
+
+@media print {
+    .site-header,
+    .site-footer,
+    form,
+    button {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .card-muncak {
+        border-color: #ccc;
+        box-shadow: none;
+    }
+}
+
+/* --- Daftar dokumen & laporan ------------------------------------------- */
+
+.dokumen-admin-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dokumen-admin-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem 0;
+    border-top: 1px solid var(--muncak-pasir-tua);
+}
+
+.dokumen-admin-list li:first-child {
+    border-top: 0;
+}
+
+.laporan-baris {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.laporan-baris li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .55rem 0;
+    border-top: 1px solid var(--muncak-pasir-tua);
+    font-size: .88rem;
+}
+
+.laporan-baris li:first-child {
+    border-top: 0;
+}
+
+/* --- Kredit foto -------------------------------------------------------- */
+
+.thumb-kredit {
+    width: 5.5rem;
+    height: 4rem;
+    border-radius: .6rem;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+
+.thumb-kredit--kosong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--muncak-pasir);
+    border: 1px dashed var(--muncak-pasir-tua);
+    color: var(--muncak-abu);
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   Peta sketsa (pages/peta.php) — SVG tanpa tile eksternal
+   ========================================================================== */
+.peta-sketsa {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.peta-sketsa .peta-pin circle {
+    transition: transform .15s ease, fill .15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.peta-sketsa .peta-pin:hover circle,
+.peta-sketsa .peta-pin:focus circle {
+    fill: #ffa552;
+    transform: scale(1.18);
+}
+
+.peta-sketsa .peta-pin:focus {
+    outline: none;
+}
+
+.peta-pin-nomor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--muncak-oranye);
+    color: #0b1d12;
+    font-weight: 700;
+    font-size: .8rem;
+}
+
+/* ==========================================================================
+   UX-VISUAL C1 — bilah admin dua baris di layar sempit
+   ========================================================================== */
+.admin-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-left: auto;
+}
+
+@media (max-width: 767.98px) {
+    .admin-bar .navbar .container {
+        flex-wrap: wrap;
+        row-gap: .4rem;
+    }
+
+    .admin-bar-actions {
+        flex: 1 1 100%;
+        margin-left: 0;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-bar .btn-label {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   UX-VISUAL C3 — area sentuh minimal 44px pada perangkat sentuh
+   (tampilan tidak berubah; hanya area ketuk yang diperluas)
+   ========================================================================== */
+@media (pointer: coarse), (max-width: 820px) {
+    .footer-nav a,
+    .link-aksen,
+    .table-admin td a,
+    .admin-user,
+    .hero-scroll {
+        position: relative;
+    }
+
+    .footer-nav a::before,
+    .link-aksen::before,
+    .table-admin td a::before {
+        content: "";
+        display: block;
+        position: absolute;
+        left: -10px;
+        right: -10px;
+        top: 50%;
+        min-height: 44px;
+        transform: translateY(-50%);
+    }
+
+    /* Daftar penanda peta: baris nyata 44px */
+    .peta-daftar td {
+        padding-top: .7rem;
+        padding-bottom: .7rem;
+    }
+
+    .peta-pin-nomor {
+        min-width: 30px;
+        min-height: 30px;
+    }
+}
+
+/* Penanda SVG diperbesar di layar sempit (ruang ketuk ikut membesar) */
+@media (max-width: 820px) {
+    .peta-sketsa .peta-pin circle {
+        r: 30px;
+    }
+
+    .peta-sketsa .peta-pin text {
+        font-size: 16px;
+    }
+}
+
+/* UX-VISUAL C2 — outline sekunder lolos 4,5:1 di atas pasir */
+.btn-outline-secondary {
+    --bs-btn-color: #4d5a53;
+    --bs-btn-border-color: #b9c0b9;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #4d5a53;
+    --bs-btn-hover-border-color: #4d5a53;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #3f4a45;
+    --bs-btn-active-border-color: #3f4a45;
+}
+
+/* UX-VISUAL C2 — tautan di dalam tabel memakai token aksen, bukan biru bawaan */
+.table-admin a {
+    color: var(--accent-strong);
+}
+
+.table-admin a:hover {
+    color: var(--accent-fill);
+}

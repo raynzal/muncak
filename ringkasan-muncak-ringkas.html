@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MUNCAK — Ringkasan Satu Halaman</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  :root { --hutan:#0b1d12; --hutan2:#12281a; --tinta:#16211c; --abu:#5c6a63;
+          --garis:#ddd8cb; --pasir:#f6f4ee; --oranye:#a9570f; --emas:#f5a75b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e8e5dc; color:var(--tinta);
+         font:14.5px/1.62 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .lembar { width:210mm; min-height:297mm; margin:8px auto; background:#fff;
+            padding:10mm; box-shadow:0 2px 12px rgba(0,0,0,.15); }
+  .bar { width:210mm; margin:0 auto; display:flex; gap:.5rem; justify-content:flex-end; padding:6px 2px; }
+  .bar button { font:inherit; font-size:11px; padding:.4rem .9rem; border-radius:999px; cursor:pointer;
+                border:1px solid #9a958a; background:#fff; color:#333; }
+  .bar button.utama { background:var(--hutan); color:#fff; border-color:var(--hutan); }
+
+  header.kepala { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem;
+                  border-bottom:3px solid var(--oranye); padding-bottom:8px; margin-bottom:10px; }
+  .merek { font-size:34px; font-weight:800; letter-spacing:.02em; color:var(--hutan); line-height:1; }
+  .merek span { color:var(--oranye); }
+  .sub { font-size:11.5px; color:var(--abu); margin-top:3px; }
+  .meta { text-align:right; font-size:10px; color:var(--abu); line-height:1.45; }
+
+  .angka { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px; }
+  .angka div { background:var(--pasir); border:1px solid var(--garis); border-left:4px solid var(--oranye);
+               border-radius:6px; padding:10px 12px; }
+  .angka b { display:block; font-size:30px; line-height:1.1; color:var(--hutan); }
+  .angka small { font-size:9.5px; color:var(--abu); letter-spacing:.04em; text-transform:uppercase; }
+
+  .dua { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  section { border:1px solid var(--garis); border-radius:6px; padding:12px 14px; }
+  section.gelap { background:var(--hutan2); border-color:var(--hutan2); color:#f3f0e8; }
+  h2 { font-size:12.5px; margin:0 0 5px; letter-spacing:.08em; text-transform:uppercase; color:var(--oranye); }
+  section.gelap h2 { color:var(--emas); }
+  ol, ul { margin:0; padding-left:14px; }
+  li { margin-bottom:5px; }
+  p { margin:0 0 4px; }
+  .kecil { font-size:10.5px; color:var(--abu); }
+  section.gelap .kecil { color:rgba(243,240,232,.72); }
+  .penutup { margin-top:10px; background:var(--hutan); color:#f3f0e8; border-radius:8px;
+              padding:11px 14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  .penutup .ajak { font-size:14px; font-weight:700; letter-spacing:.01em; }
+  .penutup .ajak span { color:var(--emas); }
+  .penutup .teknis { font-size:10px; color:rgba(243,240,232,.92); text-align:right; line-height:1.45; }
+
+  .lembar > .catatan { margin-top:auto; }
+  .catatan { margin-top:12px; border-top:1px dashed var(--garis); padding-top:6px;
+             font-size:10.5px; color:#4d5a53; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 14px; }
+  .cetak-hanya { display:none; }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .lembar { margin:0; box-shadow:none; width:auto; padding:0 4mm;
+              min-height:271mm; display:flex; flex-direction:column; }
+    .angka b { font-size:17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button class="utama" id="salin" type="button">Salin ringkasan</button>
+  <button type="button" onclick="window.print()">Cetak A4 / PDF</button>
+</div>
+
+<div class="lembar">
+
+  <header class="kepala">
+    <div>
+      <div class="merek">MUN<span>CAK</span></div>
+      <div class="sub">Informasi &amp; Pemesanan Pendakian Gunung — Jawa Tengah</div>
+    </div>
+    <div class="meta">Jawa Tengah · <strong>Expo</strong><br>Informasi &amp; pemesanan</div>
+  </header>
+
+  <div class="angka">
+    <div><b>15</b><small>Gunung</small></div>
+    <div><b>69</b><small>Jalur</small></div>
+    <div><b>42</b><small>Jadwal kuota</small></div>
+    <div><b>15</b><small>Foto gunung</small></div>
+  </div>
+
+  <div class="dua">
+    <section>
+      <h2>Yang bisa dilakukan pengunjung</h2>
+      <ul>
+        <li>Melihat 15 gunung berfoto dan 69 jalur: titik awal, jarak, estimasi, status.</li>
+        <li>Melihat peta sketsa posisi gunung dari koordinat asli.</li>
+        <li>Mengecek sisa kuota per jalur per tanggal, bisa disegarkan tanpa reload.</li>
+        <li>Memesan tiket: data pemesan + peserta (NIK, kontak darurat).</li>
+        <li>Mengunggah KTP &amp; surat sehat, lalu memantau status dengan kode booking.</li>
+        <li>Membatalkan pemesanan sendiri selama masih menunggu verifikasi.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Yang bisa dilakukan pengelola</h2>
+      <ul>
+        <li>Membuka kuota per jalur dan tanggal, memantau terpakai dan sisa.</li>
+        <li>Memverifikasi booking dan dokumen: setujui, tolak, atau minta perbaikan.</li>
+        <li>Mengedit data peserta bila ada salah ketik NIK.</li>
+        <li>Mengelola data gunung &amp; jalur, termasuk unggah foto dan koordinat.</li>
+        <li>Melihat laporan per periode dan mengekspor CSV.</li>
+        <li>Dua peran: superadmin (data induk) dan admin (verifikasi).</li>
+      </ul>
+    </section>
+
+    <section class="gelap">
+      <h2>Cara pesan — 5 langkah</h2>
+      <ol>
+        <li>Pilih gunung, buka detail, pilih jalur.</li>
+        <li><strong>Cek kuota</strong>: tentukan tanggal, lihat sisa tempat.</li>
+        <li>Isi formulir pemesan dan data setiap peserta.</li>
+        <li>Simpan <strong>kode MNC-XXXXXXXX</strong> + email yang dipakai.</li>
+        <li>Buka <strong>Konfirmasi</strong>, unggah KTP &amp; surat sehat, tunggu verifikasi.</li>
+      </ol>
+      <p class="kecil">Pemesanan di MUNCAK bukan izin masuk kawasan. SIMAKSI tetap dari pengelola taman nasional.</p>
+    </section>
+
+    <section>
+      <h2>Sistem menahan kesalahan</h2>
+      <ul>
+        <li>Anti over-booking: kunci baris database saat memesan.</li>
+        <li>Kuota dihitung dari peserta booking aktif, bukan hitungan manual.</li>
+        <li>Booking tak diverifikasi 24 jam otomatis melepas kuota.</li>
+        <li>Batas 2 pemesanan aktif per email dan jeda 45 detik.</li>
+        <li>Konfirmasi admin ditolak bila KTP/surat sehat belum masuk.</li>
+        <li>Login dibatasi 5 gagal → 5 menit, 10 gagal → 30 menit.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="penutup">
+    <div class="ajak">Mulai dari <span>MUNCAK</span> — cek kuota sebelum berangkat.</div>
+    <div class="teknis">PHP Native · MySQL (PDO) · Bootstrap 5<br>Tanpa framework · tanpa cron · bisa shared hosting</div>
+  </div>
+
+  <div class="catatan">
+    <span>Data Merbabu mengikuti situs resmi BTNGM (kuota 578 Selo · 164 Suwanting · 118 Thekelan per hari).</span>
+    <span>Belum ada: pembayaran online, email otomatis, SIMAKSI.</span>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('salin').addEventListener('click', function () {
+    var teks = [
+      'MUNCAK — Informasi & Pemesanan Pendakian Gunung (Jawa Tengah)',
+      'PHP Native · MySQL (PDO) · Bootstrap 5 · tanpa framework, tanpa cron, bisa shared hosting',
+      '',
+      'Skala: 15 gunung · 69 jalur · 11 halaman publik · 9 halaman admin · 15 foto',
+      '',
+      'PENGUNJUNG: daftar gunung & jalur (titik awal, jarak, estimasi, status) · peta sketsa dari koordinat ·',
+      'cek sisa kuota per tanggal (bisa disegarkan) · pemesanan dengan data peserta (NIK, kontak darurat) ·',
+      'unggah KTP & surat sehat · pantau status dengan kode booking · batalkan sendiri saat masih menunggu.',
+      '',
+      'CARA PESAN: 1) pilih gunung & jalur  2) cek kuota & tanggal  3) isi data pemesan + peserta  ',
+      '4) simpan kode MNC-XXXXXXXX + email  5) buka Konfirmasi, unggah dokumen, tunggu verifikasi.',
+      'Catatan: pemesanan di MUNCAK bukan izin masuk kawasan; SIMAKSI tetap dari pengelola taman nasional.',
+      '',
+      'PENGELOLA: buka kuota per jalur/tanggal · verifikasi booking & dokumen · edit data peserta ·',
+      'kelola gunung & jalur (foto, koordinat) · laporan + ekspor CSV · peran superadmin dan admin.',
+      '',
+      'PENGAMAN: anti over-booking (kunci baris DB) · kuota dari agregat peserta aktif · booking 24 jam',
+      'otomatis melepas kuota · maks 2 pemesanan aktif per email & jeda 45 detik · konfirmasi ditolak bila',
+      'dokumen wajib belum ada · login dibatasi 5 gagal/5 menit dan 10 gagal/30 menit · CSRF, escaping,',
+      'upload tervalidasi, dokumen tidak bisa diakses publik.',
+      '',
+      'Data Merbabu mengikuti situs resmi BTNGM: kuota 578 (Selo), 164 (Suwanting), 118 (Thekelan) per hari.',
+      'Belum ada: pembayaran online, email otomatis, penerbitan SIMAKSI.'
+    ].join('\n');
+
+    var info = this;
+    var selesai = function (ok) { info.textContent = ok ? 'Ringkasan tersalin' : 'Salin manual: pilih teks lalu Ctrl+C';
+      setTimeout(function () { info.textContent = 'Salin ringkasan'; }, 2000); };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teks).then(function () { selesai(true); }).catch(function () { selesai(false); });
+    } else {
+      var a = document.createElement('textarea');
+      a.value = teks; a.style.position = 'fixed'; a.style.top = '-1000px';
+      document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); selesai(true); } catch (e) { selesai(false); }
+      document.body.removeChild(a);
+    }
+  });
+</script>
+</body>
+</html>

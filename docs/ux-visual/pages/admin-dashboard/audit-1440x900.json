@@ -1,0 +1,185 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 0,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    20,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    3,
+    5,
+    6,
+    10,
+    11,
+    14,
+    18
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "30px",
+    "16px",
+    "12px",
+    "28px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 6,
+    "14px/400": 14,
+    "30px/600": 1,
+    "16px/400": 1,
+    "12px/700": 1,
+    "12px/400": 6,
+    "28px/600": 4,
+    "20px/500": 2,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [],
+  "wrappedControls": []
+ }
+}

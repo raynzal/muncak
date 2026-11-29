@@ -1,0 +1,181 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 523,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    16,
+    18,
+    20,
+    24,
+    36
+   ],
+   "offScale": [
+    3,
+    5,
+    6,
+    10,
+    11,
+    18
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "22px",
+    "16px",
+    "12px",
+    "28px",
+    "15px",
+    "14px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 1,
+    "12px/700": 1,
+    "12px/400": 6,
+    "28px/600": 4,
+    "20px/500": 2,
+    "15px/400": 3,
+    "14px/400": 13,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [],
+  "overflowSpills": [
+   {
+    "el": "a \"Beranda\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Jalur\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Peta\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": []
+ }
+}

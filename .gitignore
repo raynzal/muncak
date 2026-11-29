@@ -1,0 +1,21 @@
+# ============================================================
+# MUNCAK — File yang tidak boleh masuk repository
+# ============================================================
+
+# Kredensial database (lokal maupun hosting)
+/config/database.local.php
+
+# Dokumen unggahan pendaki (data pribadi)
+/uploads/dokumen-pendaki/*
+!/uploads/dokumen-pendaki/.htaccess
+!/uploads/dokumen-pendaki/.gitkeep
+
+# Berkas sementara / log
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Status percobaan login admin (berisi data runtime, bukan kode)
+/storage/login/*
+!/storage/login/.htaccess

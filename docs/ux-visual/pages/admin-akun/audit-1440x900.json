@@ -1,0 +1,199 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 0,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    20,
+    22,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    14,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "30px",
+    "16px",
+    "11px",
+    "12px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 3,
+    "14px/400": 15,
+    "30px/600": 1,
+    "16px/400": 1,
+    "16px/500": 2,
+    "14px/700": 6,
+    "11px/700": 1,
+    "14px/600": 3,
+    "15px/600": 1,
+    "16px/600": 1,
+    "12px/400": 2
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Kembali ke dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form \"Password lama Password baru Ul\"",
+    "spillPx": 8
+   }
+  ],
+  "wrappedControls": []
+ }
+}

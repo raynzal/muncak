@@ -1,0 +1,247 @@
+<?php
+/**
+ * MUNCAK — Admin: verifikasi dokumen pendaki.
+ * Berkas TIDAK dapat diakses langsung; unduhan lewat admin/dokumen-unduh.php.
+ */
+
+require_once __DIR__ . '/../includes/functions.php';
+
+require_admin();
+
+$pdo    = db();
+$admin  = current_admin();
+$errors = [];
+
+if (is_post()) {
+    csrf_require();
+    $aksi = (string) input('aksi', '');
+
+    if ($aksi === 'verifikasi') {
+        $id      = (int) input('id', '0');
+        $status  = (string) input('status_dokumen', '');
+        $catatan = (string) input('catatan_admin', '');
+
+        if (!in_array($status, ['disetujui', 'ditolak'], true)) {
+            $errors[] = 'Status dokumen tidak dikenal.';
+        }
+
+        if (mb_strlen($catatan) > 255) {
+            $errors[] = 'Catatan maksimal 255 karakter.';
+        }
+
+        if ($status === 'ditolak' && $catatan === '') {
+            $errors[] = 'Alasan wajib diisi bila menolak dokumen.';
+        }
+
+        if ($errors === []) {
+            $stmt = $pdo->prepare('SELECT id FROM dokumen WHERE id = ? LIMIT 1');
+            $stmt->execute([$id]);
+
+            if (!$stmt->fetchColumn()) {
+                $errors[] = 'Dokumen tidak ditemukan.';
+            } else {
+                $upd = $pdo->prepare(
+                    'UPDATE dokumen SET status = :status, catatan_admin = :catatan WHERE id = :id'
+                );
+                $upd->execute([
+                    'status'  => $status,
+                    'catatan' => $catatan === '' ? null : $catatan,
+                    'id'      => $id,
+                ]);
+
+                flash('sukses', 'Dokumen #' . $id . ' ditandai "' . $status . '".');
+                redirect('admin/dokumen.php' . (input('kembali', '') !== '' ? '?' . input('kembali', '') : ''));
+            }
+        }
+    }
+}
+
+$fStatus = (string) input('status', 'menunggu', $_GET);
+if (!in_array($fStatus, ['menunggu', 'disetujui', 'ditolak', ''], true)) {
+    $fStatus = 'menunggu';
+}
+
+$sql = 'SELECT d.*, b.kode_booking, b.nama_pemesan, b.id AS booking_id,
+               j.nama AS jalur_nama, g.nama AS gunung_nama, p.nama AS peserta_nama
+          FROM dokumen d
+          JOIN booking b ON b.id = d.booking_id
+          JOIN jalur j ON j.id = b.jalur_id
+          JOIN gunung g ON g.id = j.gunung_id
+     LEFT JOIN peserta p ON p.id = d.peserta_id';
+$param = [];
+
+if ($fStatus !== '') {
+    $sql .= ' WHERE d.status = ?';
+    $param[] = $fStatus;
+}
+
+$sql .= ' ORDER BY d.created_at DESC LIMIT 200';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($param);
+$daftar = $stmt->fetchAll();
+
+$hitung = [];
+foreach ($pdo->query('SELECT status, COUNT(*) AS jumlah FROM dokumen GROUP BY status')->fetchAll() as $r) {
+    $hitung[(string) $r['status']] = (int) $r['jumlah'];
+}
+
+$page_title = 'Kelola Dokumen';
+$layout     = 'admin';
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<section class="section">
+    <div class="container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <h1 class="section-title mb-1">Kelola Dokumen</h1>
+                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                    Menunggu: <?= e((string) ($hitung['menunggu'] ?? 0)) ?> &middot;
+                    Disetujui: <?= e((string) ($hitung['disetujui'] ?? 0)) ?> &middot;
+                    Ditolak: <?= e((string) ($hitung['ditolak'] ?? 0)) ?>
+                </p>
+            </div>
+            <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('admin/dashboard.php')) ?>">
+                <i class="ri-arrow-left-line me-1"></i>Dashboard
+            </a>
+        </div>
+
+        <?php if ($errors !== []): ?>
+            <div class="alert alert-danger">
+                <ul class="mb-0 ps-3">
+                    <?php foreach ($errors as $err): ?>
+                        <li><?= e($err) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
+        <div class="filter-chips mb-3">
+            <?php
+            $tab = [
+                'menunggu'  => 'Menunggu',
+                'disetujui' => 'Disetujui',
+                'ditolak'   => 'Ditolak',
+                ''          => 'Semua',
+            ];
+            foreach ($tab as $nilai => $label):
+                ?>
+                <a class="chip <?= $fStatus === $nilai ? 'is-active' : '' ?>"
+                   href="<?= e(base_url('admin/dokumen.php' . ($nilai === '' ? '' : '?status=' . $nilai))) ?>">
+                    <?= e($label) ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="card-muncak p-0">
+            <div class="table-responsive">
+                <table class="table table-admin align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Berkas</th>
+                            <th>Booking</th>
+                            <th>Gunung / Jalur</th>
+                            <th class="text-end">Ukuran</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php if ($daftar === []): ?>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted-muncak py-4">
+                                Tidak ada dokumen pada saringan ini.
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($daftar as $d): ?>
+                            <tr>
+                                <td>
+                                    <span class="d-block" style="font-size:.85rem;font-weight:600">
+                                        <?= e(DOKUMEN_JENIS[$d['jenis']] ?? (string) $d['jenis']) ?>
+                                    </span>
+                                    <span class="text-muted-muncak" style="font-size:.75rem">
+                                        <?= e((string) $d['nama_asli']) ?>
+                                    </span>
+                                    <?php if (!empty($d['peserta_nama'])): ?>
+                                        <span class="d-block text-muted-muncak" style="font-size:.72rem">
+                                            <i class="ri-user-line me-1"></i><?= e((string) $d['peserta_nama']) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                                <td style="font-size:.82rem">
+                                    <a href="<?= e(base_url('admin/booking.php?id=' . (int) $d['booking_id'])) ?>">
+                                        <?= e((string) $d['kode_booking']) ?>
+                                    </a>
+                                    <br><span class="text-muted-muncak"><?= e((string) $d['nama_pemesan']) ?></span>
+                                </td>
+                                <td style="font-size:.82rem">
+                                    <?= e((string) $d['gunung_nama']) ?><br>
+                                    <span class="text-muted-muncak"><?= e((string) $d['jalur_nama']) ?></span>
+                                </td>
+                                <td class="text-end" style="font-size:.82rem">
+                                    <?= e(number_format((int) $d['ukuran'] / 1024, 0, ',', '.')) ?> KB
+                                </td>
+                                <td>
+                                    <span class="badge <?= $d['status'] === 'disetujui' ? 'text-bg-success' : ($d['status'] === 'ditolak' ? 'text-bg-danger' : 'text-bg-warning') ?>">
+                                        <?= e((string) $d['status']) ?>
+                                    </span>
+                                    <?php if (!empty($d['catatan_admin'])): ?>
+                                        <span class="d-block text-muted-muncak" style="font-size:.72rem">
+                                            <?= e((string) $d['catatan_admin']) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           href="<?= e(base_url('admin/dokumen-unduh.php?id=' . (int) $d['id'])) ?>"
+                                           title="Unduh" aria-label="Unduh berkas">
+                                            <i class="ri-download-2-line"></i>
+                                        </a>
+
+                                        <form method="post" action="<?= e(base_url('admin/dokumen.php')) ?>" class="m-0">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="aksi" value="verifikasi">
+                                            <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
+                                            <input type="hidden" name="status_dokumen" value="disetujui">
+                                            <input type="hidden" name="kembali" value="status=<?= e($fStatus) ?>">
+                                            <button class="btn btn-sm btn-outline-success" type="submit" title="Setujui" aria-label="Setujui dokumen">
+                                                <i class="ri-check-line"></i>
+                                            </button>
+                                        </form>
+
+                                        <form method="post" action="<?= e(base_url('admin/dokumen.php')) ?>" class="m-0 d-flex gap-1">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="aksi" value="verifikasi">
+                                            <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
+                                            <input type="hidden" name="status_dokumen" value="ditolak">
+                                            <input type="hidden" name="kembali" value="status=<?= e($fStatus) ?>">
+                                            <input class="form-control form-control-sm" name="catatan_admin"
+                                                   type="text" maxlength="255" placeholder="alasan tolak"
+                                                   style="min-width:9rem">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit" title="Tolak" aria-label="Tolak dokumen">
+                                                <i class="ri-close-line"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="text-muted-muncak mt-2 mb-0" style="font-size:.78rem">
+            Berkas disimpan di folder terlindungi dan hanya dapat diunduh lewat panel ini.
+        </p>
+
+    </div>
+</section>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

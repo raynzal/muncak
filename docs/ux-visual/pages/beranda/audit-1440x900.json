@@ -1,0 +1,283 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 1519,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "div.hero-parallax",
+    "w": 1440,
+    "h": 1061,
+    "fillPct": 0,
+    "pctOfViewport": 118
+   },
+   {
+    "el": "div.container.hero-inner \"Jelajahi Gunungdi Indonesia Ja\"",
+    "w": 1320,
+    "h": 333,
+    "fillPct": 8,
+    "pctOfViewport": 34
+   },
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   },
+   {
+    "el": "h1.hero-script \"Jelajahi Gunungdi Indonesia\"",
+    "w": 1296,
+    "h": 182,
+    "fillPct": 0,
+    "pctOfViewport": 18
+   },
+   {
+    "el": "ul.stat-stack \"Gunung terdaftar 15 Jalur pend\"",
+    "w": 512,
+    "h": 227,
+    "fillPct": 12,
+    "pctOfViewport": 9
+   }
+  ],
+  "spacing": {
+   "observed": [
+    2,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    32,
+    44,
+    48,
+    88,
+    176
+   ],
+   "offScale": [
+    5,
+    6,
+    9,
+    10,
+    11,
+    14,
+    18,
+    22,
+    26,
+    30
+   ],
+   "nearDupes": [
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "15px",
+    "14px",
+    "96px",
+    "18px",
+    "38px",
+    "13px",
+    "34px",
+    "12px",
+    "28px"
+   ],
+   "sizes": {
+    "16px/600": 6,
+    "10px/400": 2,
+    "15px/400": 9,
+    "14px/600": 2,
+    "96px/700": 1,
+    "18px/400": 1,
+    "15px/600": 5,
+    "38px/600": 1,
+    "13px/400": 8,
+    "34px/600": 3,
+    "18px/600": 1,
+    "12px/400": 13,
+    "16px/700": 3,
+    "28px/600": 2,
+    "14px/400": 11
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a.link-aksen \"Lihat semua\"",
+    "w": 104,
+    "h": 22
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn-pill \"Yuk lihat\"",
+    "ratio": 1
+   },
+   {
+    "el": "a.link-aksen \"Lihat semua\"",
+    "ratio": 2.28
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "ul.navbar-nav.ms-auto \"Beranda Gunung Jalur Peta Pesa\"",
+    "children": 6,
+    "widths": [
+     79,
+     75,
+     52,
+     49,
+     98,
+     128
+    ],
+    "gaps": [
+     8,
+     8,
+     8,
+     8,
+     16
+    ]
+   },
+   {
+    "container": "div.row.g-4 \"Siap mendaki? Semua yang perlu\"",
+    "children": 2,
+    "heights": [
+     161,
+     193
+    ],
+    "topDriftPx": 16
+   },
+   {
+    "container": "div.pack-actions \"Mulai pendakian Cek kuota\"",
+    "children": 2,
+    "widths": [
+     194,
+     116
+    ]
+   },
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "div.container \"Gunung di Indonesiayang wajib \"",
+    "spillPx": 12
+   }
+  ],
+  "wrappedControls": []
+ }
+}

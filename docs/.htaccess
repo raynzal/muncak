@@ -1,0 +1,9 @@
+# MUNCAK — folder internal, tidak boleh diakses langsung.
+# Lapis kedua bila mod_rewrite di root tidak aktif.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

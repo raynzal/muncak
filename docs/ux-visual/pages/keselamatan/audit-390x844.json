@@ -1,0 +1,148 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 2011,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "li \"Pastikan izin masuk (SIMAKSI) \"",
+    "w": 284,
+    "h": 135,
+    "fillPct": 9,
+    "pctOfViewport": 12
+   },
+   {
+    "el": "li \"Ikuti jalur yang ditandai. Jik\"",
+    "w": 284,
+    "h": 135,
+    "fillPct": 0,
+    "pctOfViewport": 12
+   }
+  ],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    32,
+    36
+   ],
+   "offScale": [
+    5,
+    10
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     12
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "22px",
+    "20px",
+    "15px",
+    "13px",
+    "14px",
+    "12px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 1,
+    "20px/500": 5,
+    "15px/400": 19,
+    "15px/700": 2,
+    "13px/400": 1,
+    "14px/400": 7,
+    "12px/400": 2
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Jalur\"",
+    "w": 37,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek kuota\"",
+    "w": 75,
+    "h": 21
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [],
+  "overflowSpills": [],
+  "wrappedControls": []
+ }
+}

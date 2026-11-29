@@ -1,0 +1,230 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 768,
+   "height": 1024,
+   "pageScrollY": 1080,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-muncak \"Kirim pemesanan\"",
+    "top": 1797,
+    "bottom": 1841
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "div.alert.alert-warning \"Persyaratan Gunung Merbabu: 1)\"",
+    "w": 646,
+    "h": 181,
+    "fillPct": 3,
+    "pctOfViewport": 15
+   }
+  ],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    13,
+    14,
+    16,
+    20,
+    22,
+    24,
+    36,
+    38
+   ],
+   "offScale": [
+    5,
+    6,
+    10,
+    13,
+    14,
+    22,
+    38
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "22px",
+    "12px",
+    "14px",
+    "15px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 1,
+    "16px/500": 3,
+    "12px/600": 4,
+    "14px/600": 15,
+    "12px/700": 2,
+    "14px/400": 12,
+    "14px/700": 2,
+    "12px/400": 3,
+    "15px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a.small.ms-1 \"detail\"",
+    "w": 40,
+    "h": 20
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form#formBooking \"1 Jalur & tanggal Jalur pendak\"",
+    "spillPx": 12
+   },
+   {
+    "el": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Beranda\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Jalur\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Peta\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": []
+ }
+}

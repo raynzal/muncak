@@ -1,0 +1,34 @@
+# ============================================================
+# MUNCAK — Proteksi folder dokumen pendaki
+#
+# Dokumen pendaki adalah data pribadi (KTP, surat sehat).
+# Folder ini TIDAK boleh diakses langsung lewat browser.
+# File hanya disajikan oleh skrip PHP yang memeriksa hak akses
+# (lihat proses/upload-dokumen.php dan admin/dokumen.php).
+#
+# Jangan hapus file ini saat deploy.
+# ============================================================
+
+# Tolak semua akses langsung
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+# Matikan eksekusi skrip di folder ini (lapis kedua)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh|html?|svg|xml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

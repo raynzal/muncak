@@ -1,0 +1,308 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 1182,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "rect",
+    "w": 348,
+    "h": 271,
+    "fillPct": 0,
+    "pctOfViewport": 29
+   }
+  ],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    16,
+    20,
+    24,
+    36
+   ],
+   "offScale": [
+    5,
+    6,
+    10,
+    11
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "22px",
+    "12px",
+    "13px",
+    "14px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 2,
+    "12px/400": 11,
+    "13px/400": 17,
+    "16px/700": 15,
+    "14px/400": 23,
+    "16px/500": 1,
+    "13px/700": 15,
+    "14px/600": 15
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Gunung Muria — 1602 mdpl 1\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Ungaran — 2050 mdpl 2\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Bismo — 2365 mdpl 3\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Prau — 2565 mdpl 4\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Kembang 5\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Pakuwaja 6\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Slamet — 3428 mdpl 7\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Sindoro — 3136 mdpl 8\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Telomoyo — 1894 mdpl 9\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Sumbing — 3371 mdpl 10\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Andong — 1726 mdpl 11\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Merbabu — 3145 mdpl 12\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Tidar — 503 mdpl 13\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Merapi — 2930 mdpl 14\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a \"Gunung Lawu — 3265 mdpl 15\"",
+    "w": 17,
+    "h": 17
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Muria\"",
+    "w": 102,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Ungaran\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Bismo\"",
+    "w": 105,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Prau\"",
+    "w": 94,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Kembang\"",
+    "w": 132,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Pakuwaja\"",
+    "w": 131,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Slamet\"",
+    "w": 112,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Sindoro\"",
+    "w": 116,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Telomoyo\"",
+    "w": 132,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Sumbing\"",
+    "w": 126,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Andong\"",
+    "w": 118,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Merbabu\"",
+    "w": 126,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Tidar\"",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Merapi\"",
+    "w": 111,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Lawu\"",
+    "w": 98,
+    "h": 20
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Lihat daftar jalur\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [
+   {
+    "a": "a \"Gunung Kembang 5\"",
+    "b": "a \"Gunung Pakuwaja 6\"",
+    "w": 6,
+    "h": 9
+   },
+   {
+    "a": "a \"Gunung Telomoyo — 1894 mdpl 9\"",
+    "b": "a \"Gunung Andong — 1726 mdpl 11\"",
+    "w": 5,
+    "h": 9
+   },
+   {
+    "a": "a \"Gunung Andong — 1726 mdpl 11\"",
+    "b": "a \"Gunung Merbabu — 3145 mdpl 12\"",
+    "w": 4,
+    "h": 11
+   }
+  ],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [],
+  "overflowSpills": [
+   {
+    "el": "a \"Beranda\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Jalur\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Peta\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": []
+ }
+}

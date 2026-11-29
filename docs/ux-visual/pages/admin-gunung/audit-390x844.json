@@ -1,0 +1,301 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 3360,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-muncak \"Simpan\"",
+    "top": 1730,
+    "bottom": 1773
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1934,
+    "bottom": 1965
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2094,
+    "bottom": 2125
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2244,
+    "bottom": 2275
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2394,
+    "bottom": 2425
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2534,
+    "bottom": 2565
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2684,
+    "bottom": 2715
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2866,
+    "bottom": 2897
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3016,
+    "bottom": 3047
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3134,
+    "bottom": 3165
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3263,
+    "bottom": 3294
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3381,
+    "bottom": 3412
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3500,
+    "bottom": 3531
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3628,
+    "bottom": 3659
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3736,
+    "bottom": 3767
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 3823,
+    "bottom": 3854
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    22,
+    24,
+    36
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "22px",
+    "15px",
+    "14px",
+    "12px",
+    "13px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "22px/600": 1,
+    "15px/400": 1,
+    "14px/400": 24,
+    "20px/500": 1,
+    "14px/600": 30,
+    "15px/600": 1,
+    "12px/600": 5,
+    "12px/400": 17,
+    "13px/400": 15,
+    "11px/700": 15,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Nama gunung Slug URL Kategori \"",
+    "spillPx": 8
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

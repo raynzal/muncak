@@ -1,0 +1,19 @@
+# MUNCAK — folder database.
+# Skema SQL dan catatan tidak boleh diakses langsung dari browser.
+#
+# Pengecualian: seed-admin.php (pembuat akun admin sekali pakai).
+# Skrip itu hanya mau jalan bila tabel admin masih kosong.
+# HAPUS seed-admin.php setelah akun admin dibuat.
+
+<IfModule mod_authz_core.c>
+    # Tolak semua file KECUALI seed-admin.php
+    <FilesMatch "^(?!seed-admin\.php$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(?!seed-admin\.php$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

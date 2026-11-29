@@ -1,0 +1,317 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 768,
+   "height": 1024,
+   "pageScrollY": 1623,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-muncak \"Simpan\"",
+    "top": 1143,
+    "bottom": 1187
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1305,
+    "bottom": 1336
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1392,
+    "bottom": 1423
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1478,
+    "bottom": 1509
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1565,
+    "bottom": 1596
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1652,
+    "bottom": 1683
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1738,
+    "bottom": 1769
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1825,
+    "bottom": 1856
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1901,
+    "bottom": 1932
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 1967,
+    "bottom": 1998
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2032,
+    "bottom": 2063
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2098,
+    "bottom": 2129
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2164,
+    "bottom": 2195
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2229,
+    "bottom": 2260
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2295,
+    "bottom": 2326
+   },
+   {
+    "el": "button.btn.btn-sm \"Nonaktifkan gunung\"",
+    "top": 2360,
+    "bottom": 2391
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    22,
+    24,
+    36,
+    38
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    22,
+    38
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "22px",
+    "12px",
+    "13px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 3,
+    "14px/400": 25,
+    "22px/600": 1,
+    "20px/500": 1,
+    "14px/600": 30,
+    "15px/600": 1,
+    "12px/600": 5,
+    "12px/400": 17,
+    "13px/400": 15,
+    "11px/700": 15,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Nama gunung Slug URL Kategori \"",
+    "spillPx": 8
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

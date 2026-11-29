@@ -1,0 +1,221 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "pageScrollY": 6058,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    22,
+    24,
+    36
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "22px",
+    "14px",
+    "12px",
+    "13px",
+    "11px",
+    "15px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 1,
+    "14px/600": 70,
+    "14px/400": 491,
+    "12px/600": 8,
+    "13px/400": 64,
+    "11px/700": 69,
+    "15px/600": 3,
+    "12px/400": 2
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "div.filter-chips.mb-4 \"Semua status Buka Tutup\"",
+    "children": 3,
+    "widths": [
+     128,
+     67,
+     73
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm \"Detail\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

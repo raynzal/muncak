@@ -1,0 +1,93 @@
+# ============================================================
+# MUNCAK — Konfigurasi Apache
+# Kompatibel Apache 2.4 (XAMPP & shared hosting umum).
+# Tidak memakai aturan yang butuh akses root/VPS.
+# ============================================================
+
+# Tanpa daftar direktori (dibungkus IfModule agar aman di hosting ketat)
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+DirectoryIndex index.php index.html
+
+# ------------------------------------------------------------
+# Blokir akses langsung ke folder internal aplikasi
+# ------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pengecualian: pembuat akun admin sekali pakai (self-guard: hanya jalan
+    # bila tabel admin masih kosong). Hapus file + baris ini setelah dipakai.
+    RewriteRule ^database/seed-admin\.php$ - [L]
+
+    # Folder yang tidak boleh diakses lewat browser
+    RewriteRule ^(config|includes|database|docs)/ - [F,L]
+
+    # Jangan pernah menjalankan PHP dari folder upload
+    RewriteRule ^uploads/.*\.(php|phtml|phar|cgi|pl|py|sh)$ - [F,L]
+</IfModule>
+
+# ------------------------------------------------------------
+# Blokir file sensitif (konfigurasi, SQL, catatan, file tersembunyi)
+# ------------------------------------------------------------
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.|\.(sql|md|log|ini|yml|yaml|lock|local\.php|example\.php)$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(^\.|\.(sql|md|log|ini|yml|yaml|lock|local\.php|example\.php)$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------
+# Header keamanan dasar
+# ------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+</IfModule>
+
+# ------------------------------------------------------------
+# Cegah kompresi/penyajian tipe yang tidak dikenal
+# ------------------------------------------------------------
+<IfModule mod_php.c>
+    php_flag expose_php off
+</IfModule>
+
+# ------------------------------------------------------------
+# Halaman 404 buatan sendiri untuk alamat yang tidak ada
+# ------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ pages/404.php [L]
+</IfModule>
+
+# ------------------------------------------------------------
+# Cache aset statis (CSS/JS/gambar/font). Alamat aset memakai ?v=filemtime
+# sehingga berkas baru langsung dipakai setelah diunggah.
+# ------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css            "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg          "access plus 30 days"
+    ExpiresByType image/png           "access plus 30 days"
+    ExpiresByType image/webp          "access plus 30 days"
+    ExpiresByType image/svg+xml       "access plus 30 days"
+    ExpiresByType font/woff2          "access plus 30 days"
+    ExpiresByType font/woff           "access plus 30 days"
+    ExpiresByType font/ttf            "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|jpe?g|png|webp|svg|woff2?|ttf)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>

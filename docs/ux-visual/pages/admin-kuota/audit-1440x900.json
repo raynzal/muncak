@@ -1,0 +1,371 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "pageScrollY": 2371,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 912,
+    "bottom": 943
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 977,
+    "bottom": 1008
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1042,
+    "bottom": 1073
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1107,
+    "bottom": 1138
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1171,
+    "bottom": 1202
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1236,
+    "bottom": 1267
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1301,
+    "bottom": 1332
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1366,
+    "bottom": 1397
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1431,
+    "bottom": 1462
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1496,
+    "bottom": 1527
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1561,
+    "bottom": 1592
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1626,
+    "bottom": 1657
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1690,
+    "bottom": 1721
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1755,
+    "bottom": 1786
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1820,
+    "bottom": 1851
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1885,
+    "bottom": 1916
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 1950,
+    "bottom": 1981
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2015,
+    "bottom": 2046
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2080,
+    "bottom": 2111
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2145,
+    "bottom": 2176
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2209,
+    "bottom": 2240
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2274,
+    "bottom": 2305
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2339,
+    "bottom": 2370
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2404,
+    "bottom": 2435
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2469,
+    "bottom": 2500
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2534,
+    "bottom": 2565
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2599,
+    "bottom": 2630
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2664,
+    "bottom": 2695
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2728,
+    "bottom": 2759
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2793,
+    "bottom": 2824
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2858,
+    "bottom": 2889
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2923,
+    "bottom": 2954
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup tanggal\"",
+    "top": 2988,
+    "bottom": 3019
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "div.col-xl-5 \"Tambah kuota Jalur Gunung Ando\"",
+    "w": 550,
+    "h": 2825,
+    "fillPct": 6,
+    "pctOfViewport": 120
+   },
+   {
+    "el": "footer.site-footer \"MUNCAK Pendakian Indonesia Ber\"",
+    "w": 1440,
+    "h": 174,
+    "fillPct": 12,
+    "pctOfViewport": 19
+   }
+  ],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    20,
+    22,
+    24,
+    48,
+    60
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    14,
+    22
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "30px",
+    "12px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 4,
+    "14px/400": 177,
+    "30px/600": 1,
+    "20px/500": 1,
+    "14px/600": 48,
+    "15px/600": 1,
+    "12px/600": 7,
+    "12px/400": 44,
+    "11px/700": 42,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Jalur Gunung Andong — Jalur Go\"",
+    "spillPx": 8
+   }
+  ],
+  "wrappedControls": []
+ }
+}

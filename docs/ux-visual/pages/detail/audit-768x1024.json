@@ -1,0 +1,375 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 768,
+   "height": 1024,
+   "pageScrollY": 1539,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "img.w-100",
+    "w": 696,
+    "h": 260,
+    "fillPct": 0,
+    "pctOfViewport": 23
+   },
+   {
+    "el": "div.card-muncak \"1) SIMAKSI (izin masuk kawasan\"",
+    "w": 696,
+    "h": 250,
+    "fillPct": 0,
+    "pctOfViewport": 22
+   },
+   {
+    "el": "p.mb-0.text-muted-muncak \"1) SIMAKSI (izin masuk kawasan\"",
+    "w": 646,
+    "h": 200,
+    "fillPct": 0,
+    "pctOfViewport": 16
+   }
+  ],
+  "spacing": {
+   "observed": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    36,
+    38,
+    48
+   ],
+   "offScale": [
+    3,
+    5,
+    6,
+    9,
+    10,
+    14,
+    18,
+    22,
+    38
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "14px",
+    "11px",
+    "31px",
+    "22px",
+    "15px",
+    "13px",
+    "12px",
+    "9px"
+   ],
+   "sizes": {
+    "16px/600": 7,
+    "10px/400": 2,
+    "14px/600": 6,
+    "11px/600": 1,
+    "31px/600": 1,
+    "14px/400": 21,
+    "22px/500": 3,
+    "16px/400": 1,
+    "15px/400": 1,
+    "13px/400": 1,
+    "12px/400": 3,
+    "16px/500": 1,
+    "15px/600": 1,
+    "9px/700": 10
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a.link-aksen.d-inline-block \"Daftar gunung\"",
+    "w": 121,
+    "h": 22
+   },
+   {
+    "el": "a \"Balai Taman Nasional Gunung Me\"",
+    "w": 281,
+    "h": 20
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "w": 157,
+    "h": 22
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "w": 157,
+    "h": 22
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "w": 157,
+    "h": 22
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "w": 157,
+    "h": 22
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "w": 157,
+    "h": 22
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.link-aksen.d-inline-block \"Daftar gunung\"",
+    "ratio": 1.81
+   },
+   {
+    "el": "span.gunung-badge.position-static \"Gunung Tinggi (3.000+ mdpl)\"",
+    "ratio": 1.1
+   },
+   {
+    "el": "h1.detail-title \"Gunung Merbabu\"",
+    "ratio": 1.1
+   },
+   {
+    "el": "span \"Boyolali, Magelang, Semarang, \"",
+    "ratio": 1.1
+   },
+   {
+    "el": "span \"3145 mdpl\"",
+    "ratio": 1.1
+   },
+   {
+    "el": "span \"4,6 (3.100 ulasan)\"",
+    "ratio": 1.1
+   },
+   {
+    "el": "span \"5 jalur\"",
+    "ratio": 1.1
+   },
+   {
+    "el": "a \"Balai Taman Nasional Gunung Me\"",
+    "ratio": 4.39
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "div.detail-meta \"Boyolali, Magelang, Semarang, \"",
+    "children": 4,
+    "widths": [
+     334,
+     90,
+     145,
+     62
+    ]
+   },
+   {
+    "container": "span.d-flex.flex-wrap \"Basecamp Cuntel, Kopeng, Getas\"",
+    "children": 2,
+    "widths": [
+     254,
+     36
+    ]
+   },
+   {
+    "container": "span.d-flex.flex-wrap \"Basecamp Genting, Desa Selo, B\"",
+    "children": 2,
+    "widths": [
+     212,
+     36
+    ]
+   },
+   {
+    "container": "span.d-flex.flex-wrap \"Jl. Suwanting, Banyuroto, Sawa\"",
+    "children": 2,
+    "widths": [
+     255,
+     36
+    ]
+   },
+   {
+    "container": "span.d-flex.flex-wrap \"Basecamp Thekelan, Desa Batur,\"",
+    "children": 2,
+    "widths": [
+     282,
+     36
+    ]
+   },
+   {
+    "container": "span.d-flex.flex-wrap \"Basecamp Wekas, Kec. Pakis, Ma\"",
+    "children": 2,
+    "widths": [
+     219,
+     36
+    ]
+   },
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "a.link-aksen.d-inline-block \"Daftar gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a.link-aksen.d-inline-block \"Pesan lewat jalur ini\"",
+    "spillPx": 10
+   },
+   {
+    "el": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Beranda\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Jalur\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Peta\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

@@ -1,0 +1,23 @@
+# MUNCAK — aturan crawler.
+# Path ditulis dalam dua bentuk (/admin/ dan /*/admin/) agar tetap benar
+# baik dipasang di root domain maupun di subfolder seperti /muncak/.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /*/admin/
+Disallow: /proses/
+Disallow: /*/proses/
+Disallow: /config/
+Disallow: /*/config/
+Disallow: /includes/
+Disallow: /*/includes/
+Disallow: /database/
+Disallow: /*/database/
+Disallow: /storage/
+Disallow: /*/storage/
+Disallow: /uploads/
+Disallow: /*/uploads/
+
+# Ganti dengan alamat lengkap setelah dipasang di hosting, contoh:
+# Sitemap: https://domainmu.example/sitemap.php

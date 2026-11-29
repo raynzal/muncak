@@ -1,0 +1,582 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 768,
+   "height": 1024,
+   "pageScrollY": 4906,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1078,
+    "bottom": 1109
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1143,
+    "bottom": 1174
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1209,
+    "bottom": 1240
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1274,
+    "bottom": 1305
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1340,
+    "bottom": 1371
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1406,
+    "bottom": 1437
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1471,
+    "bottom": 1502
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1537,
+    "bottom": 1568
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1602,
+    "bottom": 1633
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1668,
+    "bottom": 1699
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1734,
+    "bottom": 1765
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1799,
+    "bottom": 1830
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1865,
+    "bottom": 1896
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1930,
+    "bottom": 1961
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 1996,
+    "bottom": 2027
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2062,
+    "bottom": 2093
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2127,
+    "bottom": 2158
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2193,
+    "bottom": 2224
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2258,
+    "bottom": 2289
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 2324,
+    "bottom": 2355
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 2390,
+    "bottom": 2421
+   },
+   {
+    "el": "button.btn.btn-sm \"Buka jalur\"",
+    "top": 2455,
+    "bottom": 2486
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2521,
+    "bottom": 2552
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2597,
+    "bottom": 2628
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2684,
+    "bottom": 2715
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2770,
+    "bottom": 2801
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2857,
+    "bottom": 2888
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 2944,
+    "bottom": 2975
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3020,
+    "bottom": 3051
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3085,
+    "bottom": 3116
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3151,
+    "bottom": 3182
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3217,
+    "bottom": 3248
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3282,
+    "bottom": 3313
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3348,
+    "bottom": 3379
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3413,
+    "bottom": 3444
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3479,
+    "bottom": 3510
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3545,
+    "bottom": 3576
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3610,
+    "bottom": 3641
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3676,
+    "bottom": 3707
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3741,
+    "bottom": 3772
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3807,
+    "bottom": 3838
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3873,
+    "bottom": 3904
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 3938,
+    "bottom": 3969
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4004,
+    "bottom": 4035
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4069,
+    "bottom": 4100
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4135,
+    "bottom": 4166
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4201,
+    "bottom": 4232
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4266,
+    "bottom": 4297
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4332,
+    "bottom": 4363
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4397,
+    "bottom": 4428
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4463,
+    "bottom": 4494
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4529,
+    "bottom": 4560
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4594,
+    "bottom": 4625
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4660,
+    "bottom": 4691
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4725,
+    "bottom": 4756
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4791,
+    "bottom": 4822
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4856,
+    "bottom": 4887
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4922,
+    "bottom": 4953
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 4988,
+    "bottom": 5019
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5053,
+    "bottom": 5084
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5119,
+    "bottom": 5150
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5184,
+    "bottom": 5215
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5250,
+    "bottom": 5281
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5316,
+    "bottom": 5347
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5381,
+    "bottom": 5412
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5447,
+    "bottom": 5478
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5512,
+    "bottom": 5543
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5578,
+    "bottom": 5609
+   },
+   {
+    "el": "button.btn.btn-sm \"Tutup jalur\"",
+    "top": 5644,
+    "bottom": 5675
+   }
+  ],
+  "scrollers": [],
+  "deadSpace": [],
+  "spacing": {
+   "observed": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    22,
+    24,
+    36,
+    38
+   ],
+   "offScale": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    22,
+    38
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "20px",
+    "10px",
+    "15px",
+    "14px",
+    "22px",
+    "12px",
+    "13px",
+    "11px",
+    "16px"
+   ],
+   "sizes": {
+    "20px/400": 1,
+    "10px/400": 2,
+    "15px/400": 3,
+    "14px/400": 9,
+    "22px/600": 1,
+    "20px/500": 1,
+    "14px/600": 78,
+    "15px/600": 1,
+    "12px/600": 5,
+    "12px/400": 71,
+    "13px/400": 138,
+    "11px/700": 69,
+    "16px/600": 1
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Dashboard\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "form#[object HTMLInputElement] \"Gunung Gunung Slamet Gunung Su\"",
+    "spillPx": 8
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   },
+   {
+    "el": "a.btn.btn-sm",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": [],
+  "overflowSpillsTruncated": true
+ }
+}

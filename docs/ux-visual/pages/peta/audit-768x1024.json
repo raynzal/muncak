@@ -1,0 +1,321 @@
+{
+ "layout": {
+  "viewport": {
+   "width": 768,
+   "height": 1024,
+   "pageScrollY": 1117,
+   "pageScrollX": 0
+  },
+  "offscreenPrimary": [],
+  "scrollers": [],
+  "deadSpace": [
+   {
+    "el": "rect",
+    "w": 662,
+    "h": 515,
+    "fillPct": 0,
+    "pctOfViewport": 43
+   }
+  ],
+  "spacing": {
+   "observed": [
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    16,
+    20,
+    24,
+    36,
+    38
+   ],
+   "offScale": [
+    5,
+    6,
+    10,
+    11,
+    38
+   ],
+   "nearDupes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     36,
+     38
+    ]
+   ]
+  },
+  "type": {
+   "distinctFontSizes": [
+    "16px",
+    "10px",
+    "22px",
+    "12px",
+    "13px",
+    "14px"
+   ],
+   "sizes": {
+    "16px/600": 2,
+    "10px/400": 2,
+    "22px/600": 1,
+    "16px/400": 2,
+    "12px/400": 11,
+    "13px/400": 17,
+    "16px/700": 15,
+    "14px/400": 23,
+    "16px/500": 1,
+    "13px/700": 15,
+    "14px/600": 15
+   }
+  },
+  "alignment": {
+   "nearMissEdges": []
+  },
+  "smallTargets": [
+   {
+    "el": "a.fw-semibold \"Gunung Muria\"",
+    "w": 102,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Ungaran\"",
+    "w": 124,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Bismo\"",
+    "w": 105,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Prau\"",
+    "w": 94,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Kembang\"",
+    "w": 132,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Pakuwaja\"",
+    "w": 131,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Slamet\"",
+    "w": 112,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Sindoro\"",
+    "w": 116,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Telomoyo\"",
+    "w": 132,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Sumbing\"",
+    "w": 126,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Andong\"",
+    "w": 118,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Merbabu\"",
+    "w": 126,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Tidar\"",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Merapi\"",
+    "w": 111,
+    "h": 20
+   },
+   {
+    "el": "a.fw-semibold \"Gunung Lawu\"",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "el": "a \"Beranda\"",
+    "w": 60,
+    "h": 21
+   },
+   {
+    "el": "a \"Gunung\"",
+    "w": 57,
+    "h": 21
+   },
+   {
+    "el": "a \"Jalur\"",
+    "w": 35,
+    "h": 21
+   },
+   {
+    "el": "a \"Peta\"",
+    "w": 32,
+    "h": 21
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "w": 94,
+    "h": 21
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "w": 72,
+    "h": 21
+   },
+   {
+    "el": "a \"Masuk Admin\"",
+    "w": 84,
+    "h": 19
+   }
+  ],
+  "lowContrast": [
+   {
+    "el": "a.btn.btn-outline-secondary \"Lihat daftar jalur\"",
+    "ratio": 4.26
+   }
+  ],
+  "overlaps": [
+   {
+    "a": "a \"Gunung Bismo — 2365 mdpl 3\"",
+    "b": "a \"Gunung Pakuwaja 6\"",
+    "w": 25,
+    "h": 7
+   },
+   {
+    "a": "a \"Gunung Prau — 2565 mdpl 4\"",
+    "b": "a \"Gunung Pakuwaja 6\"",
+    "w": 28,
+    "h": 6
+   },
+   {
+    "a": "a \"Gunung Kembang 5\"",
+    "b": "a \"Gunung Pakuwaja 6\"",
+    "w": 11,
+    "h": 17
+   },
+   {
+    "a": "a \"Gunung Sindoro — 3136 mdpl 8\"",
+    "b": "a \"Gunung Sumbing — 3371 mdpl 10\"",
+    "w": 26,
+    "h": 7
+   },
+   {
+    "a": "a \"Gunung Telomoyo — 1894 mdpl 9\"",
+    "b": "a \"Gunung Andong — 1726 mdpl 11\"",
+    "w": 9,
+    "h": 18
+   },
+   {
+    "a": "a \"Gunung Andong — 1726 mdpl 11\"",
+    "b": "a \"Gunung Merbabu — 3145 mdpl 12\"",
+    "w": 9,
+    "h": 20
+   },
+   {
+    "a": "a \"Gunung Merbabu — 3145 mdpl 12\"",
+    "b": "a \"Gunung Merapi — 2930 mdpl 14\"",
+    "w": 31,
+    "h": 6
+   }
+  ],
+  "fixedOverlays": []
+ },
+ "geometry": {
+  "pageOverflowX": 0,
+  "unevenRows": [
+   {
+    "container": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "children": 7,
+    "widths": [
+     60,
+     57,
+     35,
+     32,
+     72,
+     94,
+     72
+    ]
+   }
+  ],
+  "overflowSpills": [
+   {
+    "el": "nav.footer-nav \"Beranda Gunung Jalur Peta Cek \"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Beranda\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Gunung\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Jalur\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Peta\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Cek Kuota\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Keselamatan\"",
+    "spillPx": 10
+   },
+   {
+    "el": "a \"Kredit foto\"",
+    "spillPx": 10
+   }
+  ],
+  "wrappedControls": []
+ }
+}
