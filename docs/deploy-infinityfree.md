@@ -63,10 +63,21 @@ Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
    - User: `if0_XXXXXXXX`
    - Password: (buat saat itu)
 
-### Langkah 4 — Impor skema
+### Langkah 4 — Impor skema dan data awal
 1. Control Panel → **phpMyAdmin** → pilih database `if0_XXXXXXXX_muncak`.
 2. Tab **Import** → pilih `database/schema.sql` → **Go**.
 3. Pastikan muncul 7 tabel: `admin`, `booking`, `dokumen`, `gunung`, `jalur`, `kuota`, `peserta`.
+4. Tab **Import** lagi → pilih `database/seed-gunung-jateng.sql` → **Go**.
+   File ini mengisi **15 gunung, 69 jalur, 42 jadwal kuota**, dan path foto.
+   Tanpa langkah ini tabel tetap kosong: beranda dan halaman gunung/jalur
+   tidak menampilkan apa pun meskipun file foto sudah diunggah.
+5. Verifikasi lewat tab **SQL**:
+
+```sql
+SELECT COUNT(*) AS gunung FROM gunung;   -- harus 15
+SELECT COUNT(*) AS jalur  FROM jalur;    -- harus 69
+SELECT COUNT(*) AS kuota  FROM kuota;    -- harus 42
+```
 
 ### Langkah 5 — Isi kredensial
 1. Buka `htdocs/config/database.local.php` di File Manager (Edit).
