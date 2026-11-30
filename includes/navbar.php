@@ -71,7 +71,7 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
     $uri = BASE_PATH . 'index.php';
 }
 ?>
-<header class="site-header" id="siteHeader">
+<header class="site-header pub-header" id="siteHeader">
     <nav class="navbar navbar-expand-lg">
         <div class="container">
 

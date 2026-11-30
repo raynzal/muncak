@@ -44,6 +44,9 @@
     --muncak-tinta: #16211c;
     --muncak-abu: #5c6a63;
     --muncak-terang: rgba(255, 255, 255, .68);
+    --muncak-krem: #ffffe3;
+    --muncak-merah: #ea3031;
+    --muncak-merah-gelap: #c82728;
     --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     --font-script: 'Caveat', 'Segoe Script', cursive;
 
@@ -1910,4 +1913,78 @@ body > main {
 .aos-tidak-aktif [data-aos] {
     opacity: 1 !important;
     transform: none !important;
+}
+
+.pub-header {
+    background-color: var(--muncak-krem);
+    border-bottom: 1px solid rgba(11, 29, 18, .12);
+}
+
+.pub-header.is-scrolled {
+    background-color: rgba(255, 255, 227, .96);
+    box-shadow: 0 8px 30px rgba(11, 29, 18, .12);
+}
+
+.page-landing .pub-header {
+    background-color: var(--muncak-krem);
+    border-bottom: 1px solid rgba(11, 29, 18, .12);
+}
+
+.page-landing .pub-header.is-scrolled {
+    background-color: rgba(255, 255, 227, .96);
+    backdrop-filter: blur(8px);
+}
+
+.pub-header .brand-mark,
+.pub-header .brand-mark:hover {
+    color: var(--muncak-hutan);
+}
+
+.pub-header .brand-icon {
+    border-color: transparent;
+    background-color: var(--muncak-merah);
+    color: var(--muncak-krem);
+}
+
+.pub-header .brand-sub {
+    color: var(--muncak-abu);
+}
+
+.pub-header .nav-link {
+    color: rgba(11, 29, 18, .72);
+}
+
+.pub-header .nav-link:hover,
+.pub-header .nav-link.active {
+    color: var(--muncak-hutan);
+}
+
+.pub-header .nav-link.active,
+.page-landing .pub-header .nav-link.active {
+    color: var(--muncak-hutan);
+    box-shadow: inset 0 -2px 0 var(--muncak-merah);
+}
+
+.pub-header .btn-nav-cta {
+    background-color: var(--muncak-merah);
+    color: var(--muncak-krem);
+}
+
+.pub-header .btn-nav-cta:hover {
+    background-color: var(--muncak-merah-gelap);
+    color: var(--muncak-krem);
+}
+
+.pub-header .navbar-toggler {
+    border-color: rgba(11, 29, 18, .25);
+}
+
+.pub-header .navbar-toggler-icon {
+    filter: brightness(0);
+}
+
+@media (max-width: 991.98px) {
+    .page-landing .pub-header {
+        background-color: var(--muncak-krem);
+    }
 }
