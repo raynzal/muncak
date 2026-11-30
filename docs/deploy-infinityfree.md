@@ -68,7 +68,7 @@ Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
 2. Tab **Import** → pilih `database/schema.sql` → **Go**.
 3. Pastikan muncul 7 tabel: `admin`, `booking`, `dokumen`, `gunung`, `jalur`, `kuota`, `peserta`.
 4. Tab **Import** lagi → pilih `database/seed-gunung-jateng.sql` → **Go**.
-   File ini mengisi **15 gunung, 69 jalur, 42 jadwal kuota**, dan path foto.
+   File ini mengisi **15 gunung, 69 jalur, 2.083 jadwal kuota**, dan path foto.
    Tanpa langkah ini tabel tetap kosong: beranda dan halaman gunung/jalur
    tidak menampilkan apa pun meskipun file foto sudah diunggah.
 5. Verifikasi lewat tab **SQL**:
@@ -76,7 +76,7 @@ Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
 ```sql
 SELECT COUNT(*) AS gunung FROM gunung;   -- harus 15
 SELECT COUNT(*) AS jalur  FROM jalur;    -- harus 69
-SELECT COUNT(*) AS kuota  FROM kuota;    -- harus 42
+SELECT COUNT(*) AS kuota  FROM kuota;    -- harus 2083
 ```
 
 ### Langkah 5 — Isi kredensial

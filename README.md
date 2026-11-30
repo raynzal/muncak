@@ -31,7 +31,7 @@ dan tanpa layanan pihak ketiga. Seluruh fitur inti selesai dalam satu request
 PHP biasa sehingga dapat berjalan di XAMPP maupun shared hosting (target:
 InfinityFree).
 
-**Data saat ini:** 15 gunung, 69 jalur pendakian, 42 jadwal kuota, 12 halaman
+**Data saat ini:** 15 gunung, 69 jalur pendakian, 2.083 jadwal kuota, 12 halaman
 publik, dan 9 halaman panel admin.
 
 ## Fitur

@@ -474,3 +474,91 @@ SET j.jarak_km     = v.jarak,
     j.estimasi_jam = v.jam,
     j.kesulitan    = v.kesulitan,
     j.status       = v.status;
+
+
+-- ===========================================================================
+-- 6. Kuota resmi Gunung Merbabu (27 November - 10 Desember 2026)
+--    Sumber: pengumuman resmi Balai TN Gunung Merbabu. Tidak ditimpa.
+-- ===========================================================================
+INSERT INTO kuota (jalur_id, tanggal, kuota_maks, status, catatan)
+SELECT j.id, v.tanggal, r.maks, 'buka',
+       'Kuota mengikuti pengumuman resmi Balai TN Gunung Merbabu (2025). Perbarui bila ada jadwal baru.'
+FROM jalur j
+JOIN gunung g ON g.id = j.gunung_id
+JOIN (
+      SELECT 'Jalur Selo' AS nama, 578 AS maks
+      UNION ALL SELECT 'Jalur Suwanting', 164
+      UNION ALL SELECT 'Jalur Thekelan', 118
+) r ON r.nama = j.nama
+JOIN (
+      SELECT '2026-11-27' AS tanggal
+      UNION ALL SELECT '2026-11-28'
+      UNION ALL SELECT '2026-11-29'
+      UNION ALL SELECT '2026-11-30'
+      UNION ALL SELECT '2026-12-01'
+      UNION ALL SELECT '2026-12-02'
+      UNION ALL SELECT '2026-12-03'
+      UNION ALL SELECT '2026-12-04'
+      UNION ALL SELECT '2026-12-05'
+      UNION ALL SELECT '2026-12-06'
+      UNION ALL SELECT '2026-12-07'
+      UNION ALL SELECT '2026-12-08'
+      UNION ALL SELECT '2026-12-09'
+      UNION ALL SELECT '2026-12-10'
+) v
+WHERE g.slug = 'gunung-merbabu'
+  AND NOT EXISTS (
+      SELECT 1 FROM kuota k WHERE k.jalur_id = j.id AND k.tanggal = v.tanggal
+  );
+
+INSERT INTO kuota (jalur_id, tanggal, kuota_maks, status)
+SELECT j.id, '2026-11-30', 30, 'buka'
+FROM jalur j JOIN gunung g ON g.id = j.gunung_id
+WHERE g.slug = 'gunung-prau' AND j.nama = 'Jalur Patak Banteng'
+  AND NOT EXISTS (
+      SELECT 1 FROM kuota k WHERE k.jalur_id = j.id AND k.tanggal = '2026-11-30'
+  );
+
+-- ===========================================================================
+-- 7. Kuota default: 30 orang per jalur untuk 1-30 Desember 2026.
+--    Baris yang sudah ada tidak diubah; status mengikuti status jalur.
+-- ===========================================================================
+INSERT INTO kuota (jalur_id, tanggal, kuota_maks, status, catatan)
+SELECT j.id, v.tanggal, 30, j.status, 'Kuota default 30 orang per jalur.'
+FROM jalur j
+JOIN (
+      SELECT '2026-12-01' AS tanggal
+      UNION ALL SELECT '2026-12-02'
+      UNION ALL SELECT '2026-12-03'
+      UNION ALL SELECT '2026-12-04'
+      UNION ALL SELECT '2026-12-05'
+      UNION ALL SELECT '2026-12-06'
+      UNION ALL SELECT '2026-12-07'
+      UNION ALL SELECT '2026-12-08'
+      UNION ALL SELECT '2026-12-09'
+      UNION ALL SELECT '2026-12-10'
+      UNION ALL SELECT '2026-12-11'
+      UNION ALL SELECT '2026-12-12'
+      UNION ALL SELECT '2026-12-13'
+      UNION ALL SELECT '2026-12-14'
+      UNION ALL SELECT '2026-12-15'
+      UNION ALL SELECT '2026-12-16'
+      UNION ALL SELECT '2026-12-17'
+      UNION ALL SELECT '2026-12-18'
+      UNION ALL SELECT '2026-12-19'
+      UNION ALL SELECT '2026-12-20'
+      UNION ALL SELECT '2026-12-21'
+      UNION ALL SELECT '2026-12-22'
+      UNION ALL SELECT '2026-12-23'
+      UNION ALL SELECT '2026-12-24'
+      UNION ALL SELECT '2026-12-25'
+      UNION ALL SELECT '2026-12-26'
+      UNION ALL SELECT '2026-12-27'
+      UNION ALL SELECT '2026-12-28'
+      UNION ALL SELECT '2026-12-29'
+      UNION ALL SELECT '2026-12-30'
+) v
+WHERE NOT EXISTS (
+    SELECT 1 FROM kuota k
+    WHERE k.jalur_id = j.id AND k.tanggal = v.tanggal
+);
