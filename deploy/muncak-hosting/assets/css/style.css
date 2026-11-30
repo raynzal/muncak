@@ -198,6 +198,10 @@ a {
     border-color: rgba(255, 255, 255, .3);
 }
 
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
 /* --- Hero (landing) ----------------------------------------------------- */
 
 .hero {
