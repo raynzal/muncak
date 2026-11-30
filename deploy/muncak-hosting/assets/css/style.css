@@ -2044,6 +2044,26 @@ body > main {
     gap: .5rem;
 }
 
+.pub-header .btn-nav-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    color: var(--glass-text);
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.pub-header .btn-nav-check:hover,
+.pub-header .btn-nav-check:focus-visible,
+.pub-header .btn-nav-check.active {
+    color: var(--glass-accent);
+    background-color: rgba(127, 127, 127, .12);
+}
+
 .pub-header .btn-nav-cta {
     display: inline-flex;
     align-items: center;
@@ -2196,6 +2216,7 @@ body > main {
         padding-top: .5rem;
     }
 
+    .pub-header .btn-nav-check,
     .pub-header .btn-nav-cta {
         min-height: 44px;
     }

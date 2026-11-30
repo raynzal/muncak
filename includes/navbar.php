@@ -69,6 +69,7 @@ $uri = str_replace('\\', '/', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_
 if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
     $uri = BASE_PATH . 'index.php';
 }
+$cekBookingAktif = str_ends_with($uri, '/pages/konfirmasi.php');
 ?>
 <a class="skip-link" href="#konten">Lewati ke konten</a>
 <header class="site-header pub-header" id="siteHeader">
@@ -98,6 +99,11 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
                 </ul>
 
                 <div class="nav-actions">
+                    <a class="btn-nav-check<?= $cekBookingAktif ? ' active' : '' ?>"
+                       href="<?= e(base_url('pages/konfirmasi.php')) ?>"
+                       <?= $cekBookingAktif ? 'aria-current="page"' : '' ?>>
+                        <i class="ri-file-list-3-line me-1" aria-hidden="true"></i>Cek Booking
+                    </a>
                     <a class="btn-nav-cta" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
                         Cek Kuota <i class="ri-arrow-right-up-line ms-1" aria-hidden="true"></i>
                     </a>
