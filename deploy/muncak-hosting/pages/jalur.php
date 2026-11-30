@@ -226,7 +226,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 </td>
                                 <td class="text-end" style="white-space:nowrap">
                                     <?php if ($j['status'] === 'buka' && (int) $j['kuota_mendatang'] > 0): ?>
-                                        <a class="btn btn-sm btn-muncak"
+                                        <a class="btn btn-sm btn-muncak" style="color:#fff"
                                            href="<?= e(base_url('pages/cek-kuota.php?jalur=' . (int) $j['id'])) ?>">
                                             Cek kuota
                                         </a>
