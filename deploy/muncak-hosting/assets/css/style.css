@@ -1939,9 +1939,7 @@ body > main {
     z-index: 1030;
 }
 
-.pub-header.is-scrolled,
-.page-landing .pub-header,
-.page-landing .pub-header.is-scrolled {
+.pub-header.is-scrolled {
     position: sticky;
     top: 12px;
     left: auto;
@@ -1954,6 +1952,36 @@ body > main {
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.page-landing .pub-header,
+.page-landing .pub-header.is-scrolled {
+    --glass-bg: rgba(0, 0, 0, .25);
+    --glass-border: rgba(255, 255, 255, .20);
+    --glass-shadow: 0 12px 40px rgba(0, 0, 0, .22);
+    --glass-text: #fff;
+    --glass-muted: rgba(255, 255, 255, .78);
+    --glass-accent: #ff7a6e;
+    --glass-accent-hover: #ff9188;
+    --glass-on-accent: #0a0a0a;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    margin: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background-color: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    z-index: 1050;
+}
+
+.page-landing main,
+.page-landing .hero {
+    margin-top: 0;
 }
 
 .pub-header .navbar {
@@ -2115,9 +2143,7 @@ body > main {
 
 @media (max-width: 991.98px) {
     .pub-header,
-    .pub-header.is-scrolled,
-    .page-landing .pub-header,
-    .page-landing .pub-header.is-scrolled {
+    .pub-header.is-scrolled {
         top: 0;
         width: 100%;
         margin: 0;
@@ -2125,6 +2151,17 @@ body > main {
         border-left: 0;
         border-right: 0;
         border-top: 0;
+    }
+
+    .page-landing .pub-header,
+    .page-landing .pub-header.is-scrolled {
+        top: .75rem;
+        left: .75rem;
+        right: .75rem;
+        width: auto;
+        margin: 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
     }
 
     .pub-header .navbar {
