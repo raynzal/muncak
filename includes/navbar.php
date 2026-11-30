@@ -83,13 +83,7 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
                 </span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navUtama" aria-controls="navUtama"
-                    aria-expanded="false" aria-label="Buka menu navigasi">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navUtama">
+            <div class="navbar-collapse nav-menu" id="navUtama">
                 <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2 mb-2 mb-lg-0">
                     <?php foreach ($nav_items as $item): ?>
                         <?php $aktif = str_ends_with($uri, $item['match']); ?>
