@@ -174,5 +174,7 @@ foreach ($lama ?? [] as $l) {
     }
 }
 
-flash('sukses', 'Dokumen ' . (DOKUMEN_JENIS[$jenis] ?? '') . ' berhasil diunggah dan sedang diperiksa pengelola.');
-redirect('pages/konfirmasi.php?kode=' . urlencode($kode) . '&unggah=1');
+$kurang = dokumen_wajib_kurang($pdo, (int) $booking['id']);
+
+flash('sukses', pesan_unggah_dokumen($jenis, $kurang));
+redirect('pages/konfirmasi.php?kode=' . urlencode($kode) . '&unggah=1&jenis=' . urlencode($jenis));

@@ -103,10 +103,12 @@ require_once __DIR__ . '/../includes/header.php';
                     <ul class="mb-3 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
                         <li>Buka <a href="<?= e(base_url('pages/konfirmasi.php')) ?>">Konfirmasi</a>, masukkan
                             kode booking dan email pemesan.</li>
-                        <li>Unggah <strong>KTP</strong> dan <strong>surat keterangan sehat</strong>. Keduanya
-                            wajib sebelum pengelola boleh mengonfirmasi pemesanan.</li>
-                        <li>Dokumen tambahan seperti surat izin atau dokumen lain dapat diunggah bila diminta
-                            gunung yang dituju.</li>
+                        <li>Unggah <strong>KTP</strong>, <strong>surat keterangan sehat</strong>, dan
+                            <strong>surat izin orang tua/wali</strong>. Ketiganya wajib sebelum pengelola
+                            boleh mengonfirmasi pemesanan.</li>
+                        <li>Gunakan
+                            <a href="<?= e(base_url('pages/template-surat-izin.php')) ?>" target="_blank" rel="noopener">template surat izin</a>
+                            lalu unggah hasilnya. Dokumen lain dapat ditambahkan bila diminta gunung yang dituju.</li>
                         <li>Format PDF, JPG, atau PNG dengan ukuran maksimal <?= (int) (UPLOAD_MAX_BYTES / 1024 / 1024) ?> MB
                             per berkas. Dokumen dapat ditautkan ke peserta tertentu (misalnya KTP per orang)
                             atau berlaku umum untuk semua peserta.</li>
@@ -129,8 +131,12 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><span class="badge text-bg-danger">Wajib</span></td>
                                 </tr>
                                 <tr>
-                                    <td>Surat izin (orang tua/instansi)</td>
-                                    <td><span class="badge text-bg-secondary">Bila diminta</span></td>
+                                    <td>Surat izin orang tua / wali
+                                        <a class="ms-1" style="font-size:.78rem"
+                                           href="<?= e(base_url('pages/template-surat-izin.php')) ?>"
+                                           target="_blank" rel="noopener">(template)</a>
+                                    </td>
+                                    <td><span class="badge text-bg-danger">Wajib</span></td>
                                 </tr>
                                 <tr>
                                     <td>Dokumen lainnya</td>
@@ -177,8 +183,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <li>Maksimal <?= (int) BOOKING_MAKS_AKTIF_PER_EMAIL ?> pemesanan aktif per email,
                             jeda <?= (int) BOOKING_JEDA_DETIK ?> detik antar pengiriman.</li>
                         <li>Batas verifikasi <?= (int) BATAS_TUNGGU_JAM ?> jam; lewat dari itu kuota dilepas.</li>
-                        <li>Dokumen wajib: KTP dan surat keterangan sehat, maksimal
-                            <?= (int) (UPLOAD_MAX_BYTES / 1024 / 1024) ?> MB per berkas.</li>
+                        <li>Dokumen wajib: KTP, surat keterangan sehat, dan surat izin orang tua/wali,
+                            maksimal <?= (int) (UPLOAD_MAX_BYTES / 1024 / 1024) ?> MB per berkas.</li>
                         <li>Belum ada pembayaran online; biaya dan metode pembayaran mengikuti pengelola
                             gunung masing-masing.</li>
                     </ul>

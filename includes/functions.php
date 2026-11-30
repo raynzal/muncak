@@ -515,6 +515,29 @@ function dokumen_wajib_kurang(PDO $pdo, int $bookingId): array
     return $kurang;
 }
 
+/**
+ * Pesan feedback setelah unggah dokumen, lengkap dengan sisa dokumen wajib.
+ *
+ * @param array<string,string> $kurang jenis => label dokumen yang masih kurang
+ */
+function pesan_unggah_dokumen(string $jenis, array $kurang): string
+{
+    $awal = match ($jenis) {
+        'ktp'         => 'KTP / identitas berhasil diunggah',
+        'surat_sehat' => 'Surat keterangan sehat berhasil diunggah',
+        'surat_izin'  => 'Surat izin orang tua berhasil diunggah',
+        default       => (DOKUMEN_JENIS[$jenis] ?? 'Dokumen') . ' berhasil diunggah',
+    };
+
+    $pesan = $awal . ' dan sedang diperiksa pengelola.';
+
+    if ($kurang === []) {
+        return $pesan . ' Semua dokumen wajib sudah lengkap.';
+    }
+
+    return $pesan . ' Masih perlu: ' . implode(', ', array_values($kurang)) . '.';
+}
+
 // ---------------------------------------------------------------------------
 // Tampilan
 // ---------------------------------------------------------------------------

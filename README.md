@@ -31,7 +31,7 @@ dan tanpa layanan pihak ketiga. Seluruh fitur inti selesai dalam satu request
 PHP biasa sehingga dapat berjalan di XAMPP maupun shared hosting (target:
 InfinityFree).
 
-**Data saat ini:** 15 gunung, 69 jalur pendakian, 2.083 jadwal kuota, 12 halaman
+**Data saat ini:** 15 gunung, 69 jalur pendakian, 2.083 jadwal kuota, 13 halaman
 publik, dan 9 halaman panel admin.
 
 ## Fitur
@@ -48,8 +48,11 @@ publik, dan 9 halaman panel admin.
   angka dapat disegarkan tanpa memuat ulang halaman.
 - **Pemesanan tiket** — data pemesan dan hingga 10 peserta (NIK, jenis kelamin,
   kontak darurat) dengan token idempotensi.
-- **Konfirmasi mandiri** — buka status dengan kode booking + email, unggah KTP
-  dan surat sehat, serta batalkan pemesanan selama masih menunggu.
+- **Konfirmasi mandiri** — buka status dengan kode booking + email, unggah KTP,
+  surat keterangan sehat, dan surat izin orang tua/wali, lalu batalkan pemesanan
+  selama masih menunggu.
+- **Template surat izin** — contoh surat izin orang tua/wali yang dapat dicetak
+  atau disimpan sebagai PDF.
 - **Panduan booking** — enam langkah pemesanan, dokumen wajib, arti status, dan
   ringkasan aturan.
 - **Informasi keselamatan** — persiapan, perlengkapan, cuaca, dan tindakan
@@ -181,7 +184,7 @@ muncak/
 1. **Kuota** — buka tanggal pendakian per jalur. Tanpa langkah ini pengunjung
    tidak dapat memesan.
 2. **Booking** — pantau pemesanan masuk dan periksa data peserta.
-3. **Dokumen** — setujui atau tolak KTP dan surat keterangan sehat.
+3. **Dokumen** — setujui atau tolak KTP, surat keterangan sehat, dan surat izin orang tua/wali.
 4. **Booking** — ubah status menjadi **Dikonfirmasi** setelah dokumen wajib lengkap.
 5. **Laporan** — rekap per periode dan unduh CSV.
 

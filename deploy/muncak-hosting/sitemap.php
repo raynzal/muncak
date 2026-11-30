@@ -21,6 +21,7 @@ $halaman = [
     ['lokasi' => $alamat('pages/cek-kuota.php'), 'prioritas' => '0.8'],
     ['lokasi' => $alamat('pages/booking.php'), 'prioritas' => '0.8'],
     ['lokasi' => $alamat('pages/panduan-booking.php'), 'prioritas' => '0.7'],
+    ['lokasi' => $alamat('pages/template-surat-izin.php'), 'prioritas' => '0.5'],
     ['lokasi' => $alamat('pages/keselamatan.php'), 'prioritas' => '0.6'],
     ['lokasi' => $alamat('pages/kredit-foto.php'), 'prioritas' => '0.3'],
 ];

@@ -82,12 +82,12 @@ define('MAX_PESERTA_PER_BOOKING', 10);
 define('DOKUMEN_JENIS', [
     'ktp'          => 'KTP / Identitas',
     'surat_sehat'  => 'Surat Keterangan Sehat',
-    'surat_izin'   => 'Surat Izin (orang tua/instansi)',
+    'surat_izin'   => 'Surat Izin Orang Tua / Wali',
     'lainnya'      => 'Dokumen Lainnya',
 ]);
 
 // Jenis yang WAJIB lengkap sebelum booking difinalisasi.
-define('DOKUMEN_WAJIB', ['ktp', 'surat_sehat']);
+define('DOKUMEN_WAJIB', ['ktp', 'surat_sehat', 'surat_izin']);
 
 // Sesi admin berakhir bila tidak ada aktivitas selama N menit.
 define('SESSION_IDLE_MENIT', 120);

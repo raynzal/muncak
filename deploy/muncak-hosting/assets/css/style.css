@@ -1459,6 +1459,15 @@ body > main {
     color: var(--muncak-abu);
 }
 
+.bukti-template-link {
+    display: inline-block;
+    margin-top: .3rem;
+    font-size: .76rem;
+    color: var(--muncak-hutan);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .bukti-status .alert {
     margin-bottom: 0;
 }
@@ -1519,6 +1528,88 @@ body > main {
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--muncak-pasir-tua);
     background: #fff;
+}
+
+.surat-template {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.surat-kop {
+    padding-bottom: .7rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
+    border-bottom: 2px solid var(--muncak-hutan);
+}
+
+.surat-kop strong {
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: .16em;
+    color: var(--muncak-hutan);
+}
+
+.surat-kop span {
+    font-size: .72rem;
+    color: var(--muncak-abu);
+}
+
+.surat-tempat {
+    text-align: right;
+}
+
+.surat-perihal {
+    margin-top: 1rem;
+}
+
+.surat-tabel {
+    width: 100%;
+    margin: .75rem 0 1.25rem;
+    border-collapse: collapse;
+}
+
+.surat-tabel th,
+.surat-tabel td {
+    padding: .3rem .5rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--muncak-pasir-tua);
+}
+
+.surat-tabel th {
+    width: 190px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.surat-ttd {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2.75rem;
+}
+
+.surat-ttd > div {
+    width: 45%;
+    text-align: center;
+}
+
+.surat-ttd span {
+    display: block;
+    font-size: .72rem;
+    color: var(--muncak-abu);
+}
+
+.surat-ttd strong {
+    display: block;
+    margin-top: 3.5rem;
+}
+
+.surat-tembusan {
+    margin-top: 2rem;
+    font-size: .78rem;
+    color: var(--muncak-abu);
 }
 
 @media print {
@@ -1599,6 +1690,15 @@ body > main {
     .table-admin th,
     .table-admin td {
         border-color: #ccc !important;
+    }
+
+    .surat-template {
+        max-width: none;
+        font-size: 11pt;
+    }
+
+    .surat-ttd strong {
+        margin-top: 3rem;
     }
 }
 

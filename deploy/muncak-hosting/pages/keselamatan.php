@@ -36,7 +36,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <li>Cek status jalur (buka/tutup) dan kuota tanggal pendakian pada halaman
                             <a href="<?= e(base_url('pages/jalur.php')) ?>">Jalur</a> atau
                             <a href="<?= e(base_url('pages/cek-kuota.php')) ?>">Cek kuota</a>.</li>
-                        <li>Bawa identitas asli (KTP) dan surat keterangan sehat sesuai ketentuan gunung.</li>
+                        <li>Bawa identitas asli (KTP), surat keterangan sehat, dan surat izin orang tua/wali
+                            bila pendaki masih di bawah umur.</li>
                         <li>Titipkan rencana pendakian (jalur, jumlah peserta, perkiraan turun) kepada
                             keluarga atau teman di rumah.</li>
                     </ul>

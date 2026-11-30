@@ -179,16 +179,19 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             </div>
         <?php elseif ($akses && $booking !== null && isset($_GET['unggah']) && $_GET['unggah'] === '1'): ?>
+            <?php
+            $jenisUnggah = (string) input('jenis', '');
+            if (!isset(DOKUMEN_JENIS[$jenisUnggah])) {
+                $jenisUnggah = 'lainnya';
+            }
+            ?>
             <div data-aos="fade-up" class="alert alert-success d-flex align-items-start gap-2 mb-4" role="alert">
                 <i class="ri-upload-2-line mt-1"></i>
                 <div>
-                    <strong class="d-block mb-1">Dokumen berhasil diunggah.</strong>
-                    <?php if ($belumLengkap === []): ?>
-                        Semua dokumen wajib sudah lengkap. Data pendaki tersimpan dan pemesanan kamu
-                        sekarang menunggu verifikasi pengelola.
-                    <?php else: ?>
-                        Masih perlu diunggah: <?= e(implode(', ', $belumLengkap)) ?>. Selesaikan sebelum
-                        batas <?= (int) BATAS_TUNGGU_JAM ?> jam agar kuota tidak dilepas.
+                    <strong class="d-block mb-1">Unggahan tersimpan.</strong>
+                    <?= e(pesan_unggah_dokumen($jenisUnggah, $belumLengkap)) ?>
+                    <?php if ($belumLengkap !== []): ?>
+                        Selesaikan sebelum batas <?= (int) BATAS_TUNGGU_JAM ?> jam agar kuota tidak dilepas.
                     <?php endif; ?>
                 </div>
             </div>
@@ -410,6 +413,14 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                         <?php endif; ?>
 
+                        <?php
+                        $templateQuery = http_build_query([
+                            'gunung'  => (string) $booking['gunung_nama'],
+                            'jalur'   => (string) $booking['jalur_nama'],
+                            'tanggal' => (string) $booking['tanggal'],
+                            'nama'    => (string) ($peserta[0]['nama'] ?? ''),
+                        ]);
+                        ?>
                         <?php foreach (DOKUMEN_JENIS as $jenis => $label): ?>
                             <?php
                             $wajib = in_array($jenis, DOKUMEN_WAJIB, true);
@@ -428,6 +439,12 @@ require_once __DIR__ . '/../includes/header.php';
                                             </span>
                                         <?php else: ?>
                                             <span class="text-muted-muncak" style="font-size:.76rem">Belum diunggah</span>
+                                        <?php endif; ?>
+                                        <?php if ($jenis === 'surat_izin'): ?>
+                                            <a class="bukti-template-link" target="_blank" rel="noopener"
+                                               href="<?= e(base_url('pages/template-surat-izin.php') . '?' . $templateQuery) ?>">
+                                                <i class="ri-file-download-line me-1"></i>Template surat
+                                            </a>
                                         <?php endif; ?>
                                     </div>
                                     <?php if ($punya !== []): ?>

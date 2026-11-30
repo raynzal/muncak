@@ -289,9 +289,16 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
 
                     <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
-                        <p class="text-muted-muncak mb-3" style="font-size:.85rem;line-height:1.65">
+                        <p class="text-muted-muncak mb-2" style="font-size:.85rem;line-height:1.65">
                             Setelah dikirim, kamu akan menerima <strong>kode booking</strong> untuk
                             mengunggah dokumen dan memeriksa status pemesanan.
+                        </p>
+                        <p class="text-muted-muncak mb-3" style="font-size:.8rem;line-height:1.65">
+                            Siapkan KTP, surat keterangan sehat, dan surat izin orang tua/wali.
+                            <a href="<?= e(base_url('pages/template-surat-izin.php')) ?>" target="_blank" rel="noopener">
+                                Template surat izin
+                            </a>
+                            tersedia untuk dicetak.
                         </p>
                         <button class="btn btn-muncak w-100" type="submit"<?= $bisaPesan ? '' : ' disabled' ?>>
                             <i class="ri-send-plane-line me-1"></i>Kirim pemesanan
