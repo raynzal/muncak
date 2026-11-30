@@ -65,22 +65,17 @@ $nav_items = [
     ['label' => 'Panduan', 'href' => base_url('pages/panduan-booking.php'), 'match' => '/pages/panduan-booking.php'],
 ];
 
-$nav_icons = [
-    ['label' => 'Cari gunung', 'href' => base_url('pages/gunung.php'),      'icon' => 'ri-search-line',        'match' => '/pages/gunung.php'],
-    ['label' => 'Cek kuota',   'href' => base_url('pages/cek-kuota.php'),   'icon' => 'ri-calendar-check-line', 'match' => '/pages/cek-kuota.php'],
-    ['label' => 'Pesan tiket', 'href' => base_url('pages/booking.php'),     'icon' => 'ri-ticket-line',        'match' => '/pages/booking.php'],
-];
-
 $uri = str_replace('\\', '/', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
     $uri = BASE_PATH . 'index.php';
 }
 ?>
+<a class="skip-link" href="#konten">Lewati ke konten</a>
 <header class="site-header pub-header" id="siteHeader">
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg" aria-label="Navigasi utama">
+        <div class="container-fluid">
 
-            <a class="navbar-brand brand-mark" href="<?= e(base_url('index.php')) ?>">
+            <a class="navbar-brand brand-mark" href="<?= e(base_url('index.php')) ?>" aria-label="MUNCAK — beranda">
                 <span class="brand-icon"><i class="ri-triangle-fill"></i></span>
                 <span class="brand-text">
                     <span class="brand-name">MUNCAK</span>
@@ -90,12 +85,12 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navUtama" aria-controls="navUtama"
-                    aria-expanded="false" aria-label="Buka menu">
+                    aria-expanded="false" aria-label="Buka menu navigasi">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navUtama">
-                <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-3 mb-2 mb-lg-0">
+                <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2 mb-2 mb-lg-0">
                     <?php foreach ($nav_items as $item): ?>
                         <?php $aktif = str_ends_with($uri, $item['match']); ?>
                         <li class="nav-item">
@@ -108,17 +103,11 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
                     <?php endforeach; ?>
                 </ul>
 
-                <div class="nav-icons">
-                    <?php foreach ($nav_icons as $icon): ?>
-                        <?php $ikon_aktif = str_ends_with($uri, $icon['match']); ?>
-                        <a class="btn-nav-icon<?= $ikon_aktif ? ' active' : '' ?>"
-                           href="<?= e($icon['href']) ?>"
-                           aria-label="<?= e($icon['label']) ?>"
-                           title="<?= e($icon['label']) ?>"
-                           <?= $ikon_aktif ? 'aria-current="page"' : '' ?>>
-                            <i class="<?= e($icon['icon']) ?>"></i>
-                        </a>
-                    <?php endforeach; ?>
+                <div class="nav-actions">
+                    <a class="btn-nav-signin" href="<?= e(base_url('admin/login.php')) ?>">Sign in</a>
+                    <a class="btn-nav-cta" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
+                        Cek Kuota <i class="ri-arrow-right-up-line ms-1" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
 
