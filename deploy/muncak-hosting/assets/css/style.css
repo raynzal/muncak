@@ -1329,21 +1329,276 @@ body > main {
     border-top: 0;
 }
 
+/* --- Bukti pemesanan ------------------------------------------------------ */
+
+.bukti-pemesanan {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.bukti-kartu {
+    padding: 0;
+    overflow: hidden;
+}
+
+.bukti-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.5rem;
+    color: #fff;
+    background: linear-gradient(150deg, var(--muncak-hutan), var(--muncak-hutan-3));
+}
+
+.bukti-brand {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.bukti-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 1.5rem;
+    color: var(--muncak-hutan);
+    background: var(--muncak-oranye-terang);
+}
+
+.bukti-eyebrow {
+    display: block;
+    margin-bottom: .15rem;
+    font-size: .68rem;
+    letter-spacing: .16em;
+    color: var(--muncak-oranye-terang);
+}
+
+.bukti-header .kode-booking {
+    color: #fff;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+}
+
+.bukti-kode {
+    margin-left: auto;
+}
+
+.bukti-kode .label-kecil {
+    color: rgba(255, 255, 255, .62);
+}
+
+.bukti-kode-note {
+    display: block;
+    margin-top: .35rem;
+    font-size: .76rem;
+    color: rgba(255, 255, 255, .68);
+}
+
+.bukti-bagian {
+    padding: 1.4rem 1.5rem;
+    border-top: 1px solid var(--muncak-pasir-tua);
+}
+
+.bukti-judul {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 1rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muncak-hutan);
+}
+
+.bukti-judul span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: .7rem;
+    letter-spacing: 0;
+    color: #fff;
+    background: var(--muncak-moss);
+}
+
+.bukti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.1rem 1.5rem;
+}
+
+.bukti-field {
+    min-width: 0;
+}
+
+.bukti-field strong,
+.bukti-field span:not(.label-kecil) {
+    display: block;
+    font-size: .92rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 576px) {
+    .bukti-field-lebar {
+        grid-column: 1 / -1;
+    }
+}
+
+.bukti-keterangan {
+    margin-bottom: .75rem;
+    font-size: .82rem;
+    line-height: 1.6;
+    color: var(--muncak-abu);
+}
+
+.bukti-status .alert {
+    margin-bottom: 0;
+}
+
+.bukti-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.35rem 1.5rem;
+    border-top: 1px dashed var(--muncak-pasir-tua);
+    background: var(--muncak-pasir);
+}
+
+.bukti-footer-teks {
+    flex: 1 1 320px;
+}
+
+.bukti-footer-teks strong {
+    font-size: .82rem;
+    color: var(--muncak-hutan);
+}
+
+.bukti-footer-teks p {
+    margin: .35rem 0 0;
+    font-size: .8rem;
+    line-height: 1.7;
+    color: var(--muncak-abu);
+}
+
+.bukti-ttd {
+    width: 210px;
+    text-align: center;
+}
+
+.bukti-ttd span {
+    display: block;
+    font-size: .72rem;
+    color: var(--muncak-abu);
+}
+
+.bukti-ttd strong {
+    display: block;
+    margin-top: .2rem;
+    font-size: .8rem;
+}
+
+.bukti-garis {
+    margin: 2.25rem 0 .4rem !important;
+    border-top: 1px solid var(--muncak-tinta);
+}
+
+.bukti-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--muncak-pasir-tua);
+    background: #fff;
+}
+
 @media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
     .site-header,
     .site-footer,
     form,
-    button {
+    button,
+    .no-print,
+    .section > .container > .alert {
         display: none !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     body {
         background: #fff;
     }
 
+    .section {
+        padding: 0 !important;
+    }
+
+    .bukti-pemesanan {
+        max-width: none;
+    }
+
+    .bukti-kartu,
     .card-muncak {
         border-color: #ccc;
         box-shadow: none;
+    }
+
+    .bukti-header {
+        padding: 0 0 1rem;
+        color: #000;
+        background: #fff !important;
+        border-bottom: 2px solid #000;
+    }
+
+    .bukti-eyebrow,
+    .bukti-header .kode-booking,
+    .bukti-kode-note,
+    .bukti-kode .label-kecil {
+        color: #000 !important;
+    }
+
+    .bukti-mark {
+        color: #000;
+        background: #fff !important;
+        border: 1px solid #000;
+    }
+
+    .bukti-bagian {
+        padding: 1rem 0;
+        break-inside: avoid;
+    }
+
+    .bukti-judul span {
+        color: #000;
+        background: #eee !important;
+        border: 1px solid #999;
+    }
+
+    .bukti-footer {
+        padding: 1rem 0 0;
+        background: #fff !important;
+        border-top: 1px solid #ccc;
+    }
+
+    .table-admin th,
+    .table-admin td {
+        border-color: #ccc !important;
     }
 }
 
