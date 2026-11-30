@@ -1,8 +1,8 @@
 <?php
 /**
  * MUNCAK — Beranda.
- * Gaya mengikuti referensi desain: foto hero hangat, judul script, seksi gelap
- * hijau dengan aksen oranye. Angka statistik diambil dari database (bukan angka
+ * Gaya mengikuti referensi desain: foto hero hangat, judul script, seksi terang
+ * dengan aksen oranye. Angka statistik diambil dari database (bukan angka
  * karangan); bila database kosong, ditampilkan keadaan kosong yang jujur.
  */
 
@@ -211,7 +211,7 @@ require_once __DIR__ . '/includes/header.php';
                         <a class="btn btn-muncak" href="<?= e(base_url('pages/gunung.php')) ?>">
                             Mulai pendakian <i class="ri-arrow-right-line ms-1"></i>
                         </a>
-                        <a class="btn btn-outline-light" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
+                        <a class="btn btn-outline-secondary" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
                             Cek kuota
                         </a>
                     </div>
