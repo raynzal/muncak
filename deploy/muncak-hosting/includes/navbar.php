@@ -63,7 +63,12 @@ $nav_items = [
     ['label' => 'Jalur',   'href' => base_url('pages/jalur.php'),  'match' => '/pages/jalur.php'],
     ['label' => 'Peta',    'href' => base_url('pages/peta.php'),   'match' => '/pages/peta.php'],
     ['label' => 'Panduan', 'href' => base_url('pages/panduan-booking.php'), 'match' => '/pages/panduan-booking.php'],
-    ['label' => 'Pesan Tiket', 'href' => base_url('pages/booking.php'), 'match' => '/pages/booking.php'],
+];
+
+$nav_icons = [
+    ['label' => 'Cari gunung', 'href' => base_url('pages/gunung.php'),      'icon' => 'ri-search-line',        'match' => '/pages/gunung.php'],
+    ['label' => 'Cek kuota',   'href' => base_url('pages/cek-kuota.php'),   'icon' => 'ri-calendar-check-line', 'match' => '/pages/cek-kuota.php'],
+    ['label' => 'Pesan tiket', 'href' => base_url('pages/booking.php'),     'icon' => 'ri-ticket-line',        'match' => '/pages/booking.php'],
 ];
 
 $uri = str_replace('\\', '/', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
@@ -90,7 +95,7 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
             </button>
 
             <div class="collapse navbar-collapse" id="navUtama">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mb-2 mb-lg-0">
+                <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-3 mb-2 mb-lg-0">
                     <?php foreach ($nav_items as $item): ?>
                         <?php $aktif = str_ends_with($uri, $item['match']); ?>
                         <li class="nav-item">
@@ -101,12 +106,20 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
                             </a>
                         </li>
                     <?php endforeach; ?>
-                    <li class="nav-item ms-lg-2">
-                        <a class="btn-nav-cta" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
-                            Cek Kuota <i class="ri-arrow-right-up-line ms-1"></i>
-                        </a>
-                    </li>
                 </ul>
+
+                <div class="nav-icons">
+                    <?php foreach ($nav_icons as $icon): ?>
+                        <?php $ikon_aktif = str_ends_with($uri, $icon['match']); ?>
+                        <a class="btn-nav-icon<?= $ikon_aktif ? ' active' : '' ?>"
+                           href="<?= e($icon['href']) ?>"
+                           aria-label="<?= e($icon['label']) ?>"
+                           title="<?= e($icon['label']) ?>"
+                           <?= $ikon_aktif ? 'aria-current="page"' : '' ?>>
+                            <i class="<?= e($icon['icon']) ?>"></i>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
             </div>
 
         </div>
