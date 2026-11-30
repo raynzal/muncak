@@ -31,8 +31,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row mb-4">
             <div class="col-lg-8">
-                <h1 class="section-title mb-2">Kredit foto</h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-2">Kredit foto</h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     Foto gunung di MUNCAK berasal dari dua sumber: foto Wikimedia Commons
                     yang dipakai sesuai lisensinya (dicantumkan penulis, lisensi, dan
                     tautan halaman aslinya), dan ilustrasi buatan sendiri untuk gunung
@@ -43,7 +43,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($daftar === []): ?>
-            <div class="card-muncak text-center py-4">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-4">
                 <p class="mb-0 text-muted-muncak">Belum ada data foto.</p>
             </div>
         <?php else: ?>
@@ -51,13 +51,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php foreach ($daftar as $g): ?>
                     <?php $kredit = kredit_foto((string) $g['slug']); ?>
                     <div class="col-md-6">
-                        <div class="card-muncak">
+                        <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                             <div class="d-flex gap-3 align-items-start">
                                 <?php if (!empty($g['gambar'])): ?>
-                                    <img class="thumb-kredit" src="<?= e(base_url((string) $g['gambar'])) ?>"
+                                    <img data-aos="fade-up" data-aos-anchor-placement="top-center" class="thumb-kredit" src="<?= e(base_url((string) $g['gambar'])) ?>"
                                          alt="Foto <?= e((string) $g['nama']) ?>" loading="lazy">
                                 <?php else: ?>
-                                    <span class="thumb-kredit thumb-kredit--kosong">
+                                    <span data-aos="fade-up" data-aos-anchor-placement="top-center" class="thumb-kredit thumb-kredit--kosong">
                                         <i class="ri-image-line"></i>
                                     </span>
                                 <?php endif; ?>

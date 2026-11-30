@@ -40,11 +40,11 @@ if ($gunung === null) {
     $page_title = 'Gunung tidak ditemukan';
     require_once __DIR__ . '/../includes/header.php';
     ?>
-    <section class="halaman-kosong">
+    <section data-aos="fade-up" class="halaman-kosong">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-7 text-center">
-                    <h1 class="section-title mb-2">Gunung tidak ditemukan</h1>
+                    <h1 data-aos="fade-up" class="section-title mb-2">Gunung tidak ditemukan</h1>
                     <p class="text-muted-muncak mb-4">
                         Data gunung yang kamu cari tidak tersedia atau sudah dinonaktifkan.
                     </p>
@@ -77,9 +77,9 @@ require_once __DIR__ . '/../includes/header.php';
             <?= e(label_kategori_gunung((string) $gunung['kategori'])) ?>
         </span>
 
-        <h1 class="detail-title"><?= e((string) $gunung['nama']) ?></h1>
+        <h1 data-aos="fade-up" data-aos-duration="3000" class="detail-title"><?= e((string) $gunung['nama']) ?></h1>
 
-        <div class="detail-meta">
+        <div data-aos="fade-up" class="detail-meta">
             <span><i class="ri-map-pin-line me-1"></i><?= e($gunung['lokasi'] ?: '-') ?><?= $gunung['provinsi'] ? ', ' . e((string) $gunung['provinsi']) : '' ?></span>
             <?php if (!empty($gunung['ketinggian_mdpl'])): ?>
                 <span><i class="ri-triangle-line me-1"></i><?= e((string) $gunung['ketinggian_mdpl']) ?> mdpl</span>
@@ -103,14 +103,14 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="row g-4 g-lg-5">
 
             <div class="col-lg-7">
-                <h2 class="section-title h4 mb-2">Tentang <?= e((string) $gunung['nama']) ?></h2>
+                <h2 data-aos="fade-up" class="section-title h4 mb-2">Tentang <?= e((string) $gunung['nama']) ?></h2>
                 <p class="text-muted-muncak" style="line-height:1.75">
                     <?= nl2br(e((string) ($gunung['deskripsi'] ?: 'Deskripsi belum tersedia.'))) ?>
                 </p>
 
                 <?php if (!empty($gunung['persyaratan'])): ?>
-                    <h2 class="section-title h5 mt-4 mb-2">Persyaratan pendakian</h2>
-                    <div class="card-muncak">
+                    <h2 data-aos="fade-up" class="section-title h5 mt-4 mb-2">Persyaratan pendakian</h2>
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <p class="mb-0 text-muted-muncak" style="line-height:1.7;font-size:.92rem">
                             <?= nl2br(e((string) $gunung['persyaratan'])) ?>
                         </p>
@@ -119,7 +119,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <?php $resmi = tautan_resmi((string) $gunung['slug']); ?>
                 <?php if ($resmi !== null): ?>
-                    <div class="alert alert-light border mt-4 mb-0" style="font-size:.88rem">
+                    <div data-aos="fade-up" class="alert alert-light border mt-4 mb-0" style="font-size:.88rem">
                         <i class="ri-government-line me-1"></i>
                         Informasi dan izin resmi:
                         <a href="<?= e($resmi['url']) ?>" target="_blank" rel="noopener noreferrer nofollow">
@@ -156,7 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </figure>
                 <?php endif; ?>
 
-                <div class="card-muncak">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h6 mb-2">Sebelum mendaki</h2>
                     <ul class="mb-0 ps-3 text-muted-muncak" style="font-size:.9rem;line-height:1.7">
                         <li>Periksa sisa kuota pada tanggal yang dipilih.</li>
@@ -173,16 +173,16 @@ require_once __DIR__ . '/../includes/header.php';
 
         <hr class="my-5" style="border-color:var(--muncak-pasir-tua)">
 
-        <h2 class="section-title h4 mb-3">Jalur pendakian</h2>
+        <h2 data-aos="fade-up" class="section-title h4 mb-3">Jalur pendakian</h2>
 
         <?php if ($jalur === []): ?>
-            <div class="card-muncak text-center py-4">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-4">
                 <p class="mb-0 text-muted-muncak">Jalur untuk gunung ini belum ditambahkan.</p>
             </div>
         <?php else: ?>
             <ul class="jalur-list">
                 <?php foreach ($jalur as $j): ?>
-                    <li class="jalur-item <?= $j['status'] === 'tutup' ? 'is-tutup' : '' ?>">
+                    <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="jalur-item <?= $j['status'] === 'tutup' ? 'is-tutup' : '' ?>">
                         <div class="jalur-item-head">
                             <span class="jalur-item-name"><?= e((string) $j['nama']) ?></span>
                             <span class="d-flex flex-wrap gap-2 align-items-center" style="font-size:.78rem">

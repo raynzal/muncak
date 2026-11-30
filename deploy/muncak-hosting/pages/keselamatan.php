@@ -17,8 +17,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row justify-content-center mb-4">
             <div class="col-lg-8">
-                <h1 class="section-title mb-2">Informasi keselamatan</h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-2">Informasi keselamatan</h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     Halaman ini berisi hal umum yang sering terlewat. Arahan resmi dari pengelola
                     gunung dan petugas basecamp selalu lebih tinggi daripada panduan ini.
                 </p>
@@ -28,7 +28,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="row g-4 justify-content-center">
             <div class="col-lg-8">
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-file-shield-2-line me-1"></i>Sebelum berangkat</h2>
                     <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
                         <li>Pastikan <strong>izin masuk (SIMAKSI)</strong> untuk gunung yang kamu tuju sudah
@@ -42,7 +42,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-heart-pulse-line me-1"></i>Fisik dan perlengkapan</h2>
                     <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
                         <li>Latihan ringan 1–2 minggu sebelum naik; tidur cukup pada hari keberangkatan.</li>
@@ -53,7 +53,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-water-flash-line me-1"></i>Air, cuaca, dan rute</h2>
                     <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
                         <li>Tidak semua jalur punya sumber air. Bawa air sesuai kebutuhan kelompok dan
@@ -65,7 +65,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-leaf-line me-1"></i>Jaga kawasan</h2>
                     <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
                         <li>Bawa turun seluruh sampah, termasuk puntung dan tisu.</li>
@@ -75,7 +75,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h5 mb-3"><i class="ri-alarm-warning-line me-1"></i>Keadaan darurat</h2>
                     <ul class="text-muted-muncak mb-3" style="line-height:1.8;font-size:.94rem">
                         <li>Hubungi nomor darurat nasional <strong>112</strong> atau kantor pengelola

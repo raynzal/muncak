@@ -18,12 +18,12 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-7">
-                <div class="card-muncak text-center py-5">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                     <i class="ri-compass-3-line fs-1 text-muted-muncak d-block mb-3"></i>
                     <p class="text-muted-muncak mb-1" style="letter-spacing:.18em;font-size:.78rem;text-transform:uppercase">
                         Galat 404
                     </p>
-                    <h1 class="section-title h3 mb-3">Alamat ini tidak ada di jalur kami</h1>
+                    <h1 data-aos="fade-up" class="section-title h3 mb-3">Alamat ini tidak ada di jalur kami</h1>
                     <p class="text-muted-muncak mb-4">
                         Halaman yang kamu tuju mungkin sudah dipindahkan atau alamatnya salah tulis.
                         Coba mulai dari salah satu tautan di bawah.

@@ -64,8 +64,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row align-items-end g-3 mb-4">
             <div class="col-lg-7">
-                <h1 class="section-title mb-1"><?= e($judulKategori) ?></h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-1"><?= e($judulKategori) ?></h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     <?= e((string) count($daftar)) ?> gunung ditemukan.
                     Pilih gunung untuk melihat jalur pendakiannya.
                 </p>
@@ -82,7 +82,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <div class="filter-chips mb-4">
+        <div data-aos="fade-up" class="filter-chips mb-4">
             <?php
             $tautanSemua = base_url('pages/gunung.php' . ($cari !== '' ? '?q=' . urlencode($cari) : ''));
             ?>
@@ -102,7 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($daftar === []): ?>
-            <div class="card-muncak text-center py-5">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-triangle-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Tidak ada gunung yang cocok dengan pencarian ini.</p>
                 <p class="text-muted-muncak mb-0" style="font-size:.9rem">
@@ -122,7 +122,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php foreach ($daftar as $g): ?>
                     <?php $mediaStyle = $palet[abs(crc32((string) $g['slug'])) % count($palet)]; ?>
                     <div class="col-sm-6 col-lg-4">
-                        <a class="gunung-card" href="<?= e(base_url('pages/detail-gunung.php?slug=' . urlencode((string) $g['slug']))) ?>">
+                        <a data-aos="fade-up" data-aos-anchor-placement="top-center" class="gunung-card" href="<?= e(base_url('pages/detail-gunung.php?slug=' . urlencode((string) $g['slug']))) ?>">
                             <span class="gunung-media" style="background-image:<?= e($mediaStyle) ?>">
                                 <span class="gunung-badge"><?= e(label_kategori_gunung((string) $g['kategori'])) ?></span>
                                 <?php if (!empty($g['gambar'])): ?>

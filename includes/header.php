@@ -43,6 +43,10 @@ $alamatPenuh = base_url_penuh($alamatKini);
     <?php else: ?>
         <meta name="robots" content="noindex, nofollow">
     <?php endif; ?>
+    <?php if ($layout === 'public'): ?>
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+    <?php endif; ?>
     <link rel="stylesheet" href="<?= e(base_url('assets/vendor/bootstrap/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(base_url('assets/vendor/remixicon/remixicon.css')) ?>">
     <link rel="stylesheet" href="<?= e(base_url('assets/css/style.css')) ?>?v=<?= (int) (@filemtime(APP_ROOT . '/assets/css/style.css') ?: 1) ?>">

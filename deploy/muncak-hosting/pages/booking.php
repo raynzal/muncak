@@ -94,8 +94,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row mb-4">
             <div class="col-lg-8">
-                <h1 class="section-title mb-1">Pesan tiket pendakian</h1>
-                <p class="section-lead mb-2">
+                <h1 data-aos="fade-up" class="section-title mb-1">Pesan tiket pendakian</h1>
+                <p data-aos="fade-up" class="section-lead mb-2">
                     Isi data pemesan dan seluruh peserta. Kuota diperiksa ulang saat
                     formulir dikirim, sehingga tidak terjadi pemesanan melebihi kuota.
                 </p>
@@ -106,7 +106,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($sisa !== null && !$bisaPesan): ?>
-            <div class="alert alert-warning">
+            <div data-aos="fade-up" class="alert alert-warning">
                 <i class="ri-error-warning-line me-1"></i>
                 <?= $sisa['status'] === 'tutup'
                     ? 'Tanggal ini sedang ditutup oleh pengelola. Pilih tanggal lain.'
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <?php if ($errors !== []): ?>
-            <div class="alert alert-danger">
+            <div data-aos="fade-up" class="alert alert-danger">
                 <strong class="d-block mb-1">Pemesanan belum dapat diproses:</strong>
                 <ul class="mb-0 ps-3">
                     <?php foreach ($errors as $err): ?>
@@ -134,7 +134,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <!-- KIRI: jalur, pemesan, catatan -->
                 <div class="col-lg-7">
 
-                    <div class="card-muncak mb-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                         <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                             <span class="langkah-nomor">1</span> Jalur &amp; tanggal
                         </h2>
@@ -176,14 +176,14 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
 
                         <?php if ($jalur !== null && !empty($jalur['persyaratan'])): ?>
-                            <div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.85rem">
+                            <div data-aos="fade-up" class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.85rem">
                                 <strong>Persyaratan <?= e((string) $jalur['gunung_nama']) ?>:</strong>
                                 <?= nl2br(e((string) $jalur['persyaratan'])) ?>
                             </div>
                         <?php endif; ?>
                     </div>
 
-                    <div class="card-muncak mb-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                         <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                             <span class="langkah-nomor">2</span> Data pemesan
                         </h2>
@@ -221,7 +221,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <!-- KANAN: peserta -->
                 <div class="col-lg-5">
-                    <div class="card-muncak mb-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h2 class="h6 text-uppercase text-muted-muncak mb-0" style="letter-spacing:.1em">
                                 <span class="langkah-nomor">3</span> Data peserta
@@ -233,7 +233,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div id="daftarPeserta">
                             <?php foreach ($pesertaAwal as $i => $p): ?>
-                                <div class="peserta-kartu" data-peserta>
+                                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="peserta-kartu" data-peserta>
                                     <div class="peserta-kepala">
                                         <span class="peserta-nomor">Peserta <?= (int) $i + 1 ?></span>
                                     </div>
@@ -288,7 +288,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
                     </div>
 
-                    <div class="card-muncak">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <p class="text-muted-muncak mb-3" style="font-size:.85rem;line-height:1.65">
                             Setelah dikirim, kamu akan menerima <strong>kode booking</strong> untuk
                             mengunggah dokumen dan memeriksa status pemesanan.

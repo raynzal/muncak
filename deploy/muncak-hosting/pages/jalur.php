@@ -88,8 +88,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row align-items-end g-3 mb-4">
             <div class="col-lg-7">
-                <h1 class="section-title mb-1">Jalur pendakian</h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-1">Jalur pendakian</h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     <?php if ($daftar === []): ?>
                         Tidak ada jalur yang cocok dengan saringan ini.
                     <?php else: ?>
@@ -144,7 +144,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <div class="filter-chips mb-4">
+        <div data-aos="fade-up" class="filter-chips mb-4">
             <?php
             $tautan = function (array $ubah) use ($filterGunung, $filterStatus, $cari): string {
                 $params = ['gunung' => $filterGunung, 'status' => $filterStatus, 'q' => $cari];
@@ -159,7 +159,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($daftar === []): ?>
-            <div class="card-muncak text-center py-5">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-signpost-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Tidak ada jalur yang cocok dengan saringan ini.</p>
                 <p class="text-muted-muncak mb-3" style="font-size:.9rem">
@@ -168,7 +168,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('pages/jalur.php')) ?>">Atur ulang saringan</a>
             </div>
         <?php else: ?>
-            <div class="card-muncak p-0">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak p-0">
                 <div class="table-responsive">
                     <table class="table table-admin align-middle mb-0">
                         <thead>

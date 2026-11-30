@@ -1544,3 +1544,9 @@ body > main {
 .table-admin a:hover {
     color: var(--accent-fill);
 }
+
+/* AOS: konten tetap terlihat bila aset CDN tidak termuat */
+.aos-tidak-aktif [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}

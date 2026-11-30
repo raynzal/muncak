@@ -123,8 +123,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row align-items-end g-3 mb-4">
             <div class="col-lg-8">
-                <h1 class="section-title mb-1">Peta sebaran gunung</h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-1">Peta sebaran gunung</h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     Sketsa posisi <?= e((string) count($titik)) ?> gunung berdasarkan koordinat puncak.
                     Klik penanda atau daftar di samping untuk membuka detail gunung.
                 </p>
@@ -137,7 +137,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($titik === []): ?>
-            <div class="card-muncak text-center py-5">
+            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-map-2-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Belum ada gunung dengan koordinat yang bisa dipetakan.</p>
                 <p class="text-muted-muncak mb-3" style="font-size:.9rem">
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php else: ?>
             <div class="row g-4">
                 <div class="col-lg-8">
-                    <div class="card-muncak p-2 p-md-3">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak p-2 p-md-3">
                         <svg class="peta-sketsa" viewBox="0 0 <?= $lebar ?> <?= $tinggi ?>"
                              role="img" aria-labelledby="petaJudul petaKeterangan">
                             <title id="petaJudul">Sketsa sebaran gunung di Jawa Tengah</title>
@@ -213,7 +213,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="col-lg-4">
-                    <div class="card-muncak p-0">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak p-0">
                         <div class="p-3 pb-2">
                             <h2 class="h6 mb-0">Daftar penanda</h2>
                         </div>

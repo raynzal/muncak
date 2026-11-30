@@ -5,7 +5,7 @@
 ?>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer"<?= ($layout ?? 'public') === 'public' ? ' data-aos="fade-up"' : '' ?>>
     <div class="container">
 
         <div class="footer-top">
@@ -40,6 +40,16 @@
 </footer>
 
 <script src="<?= e(base_url('assets/vendor/bootstrap/bootstrap.bundle.min.js')) ?>"></script>
+<?php if (($layout ?? 'public') === 'public'): ?>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    if (typeof AOS !== 'undefined') {
+        AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic' });
+    } else {
+        document.documentElement.classList.add('aos-tidak-aktif');
+    }
+</script>
+<?php endif; ?>
 <script src="<?= e(base_url('assets/js/script.js')) ?>?v=<?= (int) (@filemtime(APP_ROOT . '/assets/js/script.js') ?: 1) ?>"></script>
 </body>
 </html>

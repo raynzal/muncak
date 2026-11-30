@@ -17,8 +17,8 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="row justify-content-center mb-4">
             <div class="col-lg-8">
-                <h1 class="section-title mb-2">Panduan booking pendaki</h1>
-                <p class="section-lead mb-0">
+                <h1 data-aos="fade-up" class="section-title mb-2">Panduan booking pendaki</h1>
+                <p data-aos="fade-up" class="section-lead mb-0">
                     Enam langkah dari memilih jalur sampai pemesanan dikonfirmasi pengelola.
                     Ikuti berurutan agar tidak kehilangan kuota atau kode booking.
                 </p>
@@ -28,13 +28,13 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="row g-4 justify-content-center">
             <div class="col-lg-8">
 
-                <div class="alert alert-warning" role="alert">
+                <div data-aos="fade-up" class="alert alert-warning" role="alert">
                     <strong><i class="ri-error-warning-line me-1"></i>Penting:</strong>
                     pemesanan di MUNCAK adalah pencatatan kuota, <strong>bukan izin masuk kawasan</strong>.
                     SIMAKSI tetap diajukan ke pengelola taman nasional resmi.
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">1</span> Pilih gunung dan jalur
                     </h2>
@@ -47,7 +47,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">2</span> Periksa kuota tanggal
                     </h2>
@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">3</span> Isi formulir pemesanan
                     </h2>
@@ -82,7 +82,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">4</span> Kirim dan simpan kode booking
                     </h2>
@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">5</span> Unggah dokumen pendaki
                     </h2>
@@ -141,7 +141,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">6</span> Tunggu verifikasi pengelola
                     </h2>
@@ -161,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </ul>
                 </div>
 
-                <div class="card-muncak mb-4">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 mb-3"><i class="ri-question-line me-1"></i>Kalau kode booking hilang</h2>
                     <p class="text-muted-muncak mb-0" style="font-size:.92rem;line-height:1.75">
                         Tidak ada pemulihan otomatis lewat email karena MUNCAK tidak mengirim surel.
@@ -170,7 +170,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="card-muncak">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h6 mb-3"><i class="ri-list-check-2 me-1"></i>Ringkasan aturan</h2>
                     <ul class="mb-4 text-muted-muncak" style="line-height:1.8;font-size:.92rem">
                         <li>Maksimal <?= (int) MAX_PESERTA_PER_BOOKING ?> peserta per pemesanan.</li>

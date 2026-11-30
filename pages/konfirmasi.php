@@ -169,7 +169,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="container">
 
         <?php if ($errors !== []): ?>
-            <div class="alert alert-danger">
+            <div data-aos="fade-up" class="alert alert-danger">
                 <ul class="mb-0 ps-3">
                     <?php foreach ($errors as $err): ?>
                         <li><?= e((string) $err) ?></li>
@@ -184,7 +184,7 @@ require_once __DIR__ . '/../includes/header.php';
             <!-- ---------------------------------------------------------- -->
             <div class="row justify-content-center">
                 <div class="col-lg-6">
-                    <div class="card-muncak">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <h1 class="h4 mb-1">Cek status pemesanan</h1>
                         <p class="text-muted-muncak mb-3" style="font-size:.9rem">
                             Masukkan kode booking dan email yang dipakai saat memesan.
@@ -230,13 +230,13 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="row g-4">
 
                 <div class="col-lg-7">
-                    <div class="card-muncak">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                             <div>
                                 <span class="text-muted-muncak" style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase">
                                     Kode booking
                                 </span>
-                                <div class="kode-booking"><?= e((string) $booking['kode_booking']) ?></div>
+                                <div data-aos="fade-up" class="kode-booking"><?= e((string) $booking['kode_booking']) ?></div>
                                 <p class="text-muted-muncak mb-0" style="font-size:.85rem">
                                     Simpan kode ini. Gunakan bersama email untuk membuka status pemesanan.
                                 </p>
@@ -281,19 +281,19 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
 
                         <?php if ($kedaluwarsa): ?>
-                            <div class="alert alert-danger mt-3 mb-0 py-2" style="font-size:.85rem">
+                            <div data-aos="fade-up" class="alert alert-danger mt-3 mb-0 py-2" style="font-size:.85rem">
                                 <i class="ri-time-line me-1"></i>
                                 Pemesanan ini melewati batas <?= e((string) BATAS_TUNGGU_JAM) ?> jam tanpa verifikasi,
                                 sehingga tidak lagi menahan kuota. Hubungi pengelola untuk memesan ulang.
                             </div>
                         <?php elseif ($booking['status'] === 'menunggu'): ?>
-                            <div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.85rem">
+                            <div data-aos="fade-up" class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.85rem">
                                 <i class="ri-time-line me-1"></i>
                                 Pemesanan menunggu verifikasi pengelola. Lengkapi dokumen di samping
                                 dalam <?= e((string) BATAS_TUNGGU_JAM) ?> jam sejak pemesanan.
                             </div>
                         <?php elseif ($booking['status'] === 'ditolak' && !empty($booking['alasan_status'])): ?>
-                            <div class="alert alert-danger mt-3 mb-0 py-2" style="font-size:.85rem">
+                            <div data-aos="fade-up" class="alert alert-danger mt-3 mb-0 py-2" style="font-size:.85rem">
                                 Alasan: <?= e((string) $booking['alasan_status']) ?>
                             </div>
                         <?php endif; ?>
@@ -314,7 +314,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </div>
 
-                    <div class="card-muncak p-0 mt-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak p-0 mt-4">
                         <div class="p-3 pb-2">
                             <h2 class="h6 mb-0">Daftar peserta</h2>
                         </div>
@@ -351,7 +351,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="col-lg-5">
-                    <div class="card-muncak">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <h2 class="h6 mb-2">Dokumen pendaki</h2>
                         <p class="text-muted-muncak mb-3" style="font-size:.85rem;line-height:1.6">
                             Format PDF/JPG/PNG, maksimal 2 MB per dokumen. Dokumen tidak dapat
@@ -359,11 +359,11 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
 
                         <?php if ($belumLengkap !== []): ?>
-                            <div class="alert alert-warning py-2" style="font-size:.82rem">
+                            <div data-aos="fade-up" class="alert alert-warning py-2" style="font-size:.82rem">
                                 Belum lengkap: <?= e(implode(', ', $belumLengkap)) ?>
                             </div>
                         <?php else: ?>
-                            <div class="alert alert-success py-2" style="font-size:.82rem">
+                            <div data-aos="fade-up" class="alert alert-success py-2" style="font-size:.82rem">
                                 Semua dokumen wajib sudah diunggah.
                             </div>
                         <?php endif; ?>
@@ -373,7 +373,7 @@ require_once __DIR__ . '/../includes/header.php';
                             $wajib = in_array($jenis, DOKUMEN_WAJIB, true);
                             $punya = $dokumenAda[$jenis] ?? [];
                             ?>
-                            <div class="dokumen-baris">
+                            <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="dokumen-baris">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <div>
                                         <span class="d-block" style="font-size:.88rem;font-weight:600">
@@ -423,7 +423,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endforeach; ?>
                     </div>
 
-                    <div class="card-muncak mt-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mt-4">
                         <h2 class="h6 mb-2">Butuh bukti pemesanan?</h2>
                         <p class="text-muted-muncak" style="font-size:.85rem">
                             Cetak atau simpan halaman ini sebagai PDF.

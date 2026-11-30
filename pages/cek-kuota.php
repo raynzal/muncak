@@ -119,19 +119,19 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="row g-4 g-lg-5">
 
             <div class="col-lg-5">
-                <h1 class="section-title mb-1">Cek kuota pendakian</h1>
-                <p class="section-lead mb-4">
+                <h1 data-aos="fade-up" class="section-title mb-1">Cek kuota pendakian</h1>
+                <p data-aos="fade-up" class="section-lead mb-4">
                     Pilih jalur dan tanggal untuk melihat sisa kuota. Sisa kuota
                     dihitung dari pendaftaran yang masih aktif.
                 </p>
 
                 <?php if ($pesan !== null): ?>
-                    <div class="alert alert-info py-2" role="alert">
+                    <div data-aos="fade-up" class="alert alert-info py-2" role="alert">
                         <i class="ri-information-line me-1"></i><?= e($pesan) ?>
                     </div>
                 <?php endif; ?>
 
-                <div class="card-muncak">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <form method="get" action="<?= e(base_url('pages/cek-kuota.php')) ?>" id="formKuota" novalidate>
                         <div class="mb-3">
                             <label class="form-label" for="gunung">Gunung</label>
@@ -172,7 +172,7 @@ require_once __DIR__ . '/../includes/header.php';
                     $penuh  = $hasil['status'] === 'tutup' || $hasil['sisa'] <= 0;
                     $warna  = $hasil['status'] === 'tutup' ? 'secondary' : ($penuh ? 'danger' : 'success');
                     ?>
-                    <div class="card-muncak mb-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                             <div>
                                 <h2 class="h5 mb-1"><?= e((string) $jalurDipilih['gunung_nama']) ?></h2>
@@ -193,19 +193,19 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div class="row g-3 text-center">
                             <div class="col-4">
-                                <div class="kuota-angka">
+                                <div data-aos="fade-up" class="kuota-angka">
                                     <span class="kuota-nilai"><?= e((string) $hasil['kuota_maks']) ?></span>
                                     <span class="kuota-label">Kuota</span>
                                 </div>
                             </div>
                             <div class="col-4">
-                                <div class="kuota-angka">
+                                <div data-aos="fade-up" class="kuota-angka">
                                     <span class="kuota-nilai"><?= e((string) $hasil['terpakai']) ?></span>
                                     <span class="kuota-label">Terdaftar</span>
                                 </div>
                             </div>
                             <div class="col-4">
-                                <div class="kuota-angka kuota-angka--aksen">
+                                <div data-aos="fade-up" class="kuota-angka kuota-angka--aksen">
                                     <span class="kuota-nilai" id="sisaKuota"><?= e((string) $hasil['sisa']) ?></span>
                                     <span class="kuota-label">Sisa</span>
                                 </div>
@@ -252,7 +252,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                 <?php elseif ($jalurId === 0): ?>
-                    <div class="card-muncak h-100 d-flex align-items-center justify-content-center text-center py-5">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak h-100 d-flex align-items-center justify-content-center text-center py-5">
                         <div>
                             <i class="ri-calendar-check-line fs-2 text-muted-muncak d-block mb-2"></i>
                             <p class="mb-1">Sisa kuota akan tampil di sini.</p>
@@ -264,7 +264,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php endif; ?>
 
                 <?php if ($jalurId > 0): ?>
-                    <div class="card-muncak p-0">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak p-0">
                         <div class="p-3 pb-2">
                             <h2 class="h6 mb-0">Ketersediaan mendatang</h2>
                         </div>

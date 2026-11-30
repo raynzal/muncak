@@ -63,8 +63,8 @@ require_once __DIR__ . '/includes/header.php';
             <span class="hero-deco-dash"></span>
         </div>
 
-        <h1 class="hero-script">Jelajahi Gunung<br>di Indonesia</h1>
-        <p class="hero-lead">
+        <h1 data-aos="fade-up" data-aos-duration="3000" class="hero-script">Jelajahi Gunung<br>di Indonesia</h1>
+        <p data-aos="fade-up" data-aos-duration="3000" class="hero-lead">
             Jalur, kuota harian, dan pemesanan tiket pendakian dalam satu tempat —
             tanpa perlu antre di basecamp.
         </p>
@@ -85,22 +85,22 @@ require_once __DIR__ . '/includes/header.php';
         <div class="row g-4 g-lg-5 align-items-start">
 
             <div class="col-lg-5">
-                <h2 class="mn-title">Gunung di Indonesia<br>yang wajib dikunjungi</h2>
-                <p class="mn-lead">
+                <h2 data-aos="fade-up" class="mn-title">Gunung di Indonesia<br>yang wajib dikunjungi</h2>
+                <p data-aos="fade-up" class="mn-lead">
                     Data gunung, jalur, dan kuota dikelola langsung oleh pengelola
                     basecamp melalui panel admin MUNCAK.
                 </p>
 
                 <ul class="stat-stack">
-                    <li class="stat-item">
+                    <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="stat-item">
                         <span class="stat-item-label">Gunung terdaftar</span>
                         <span class="stat-item-value"><?= e((string) $statistik['gunung']) ?></span>
                     </li>
-                    <li class="stat-item">
+                    <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="stat-item">
                         <span class="stat-item-label">Jalur pendakian dibuka</span>
                         <span class="stat-item-value"><?= e((string) $statistik['jalur']) ?></span>
                     </li>
-                    <li class="stat-item">
+                    <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="stat-item">
                         <span class="stat-item-label">Tanggal kuota dibuka</span>
                         <span class="stat-item-value"><?= e((string) $statistik['kuota']) ?></span>
                     </li>
@@ -108,7 +108,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div class="col-lg-7">
-                <div class="popular-card">
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="popular-card">
                     <div class="popular-head">
                         <div>
                             <h3 class="popular-title">Gunung paling diminati</h3>
@@ -120,7 +120,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <?php if ($populer === []): ?>
-                        <div class="popular-empty">
+                        <div data-aos="fade-up" class="popular-empty">
                             <i class="ri-triangle-line"></i>
                             <p class="mb-2">Belum ada gunung yang ditambahkan.</p>
                             <a class="link-aksen" href="<?= e(base_url('admin/login.php')) ?>">
@@ -130,7 +130,7 @@ require_once __DIR__ . '/includes/header.php';
                     <?php else: ?>
                         <ul class="popular-list">
                             <?php foreach ($populer as $i => $g): ?>
-                                <li class="popular-item">
+                                <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="popular-item">
                                     <span class="popular-thumb" aria-hidden="true">
                                         <?php if (!empty($g['gambar'])): ?>
                                             <img src="<?= e(base_url($g['gambar'])) ?>" width="640" height="420"
@@ -170,14 +170,14 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container">
         <div class="mn-head">
             <div>
-                <h2 class="mn-title mn-title--sm">Tips pendaki sebelum berangkat</h2>
-                <p class="mn-lead mb-0">Empat langkah sederhana yang membuat pendakian lebih aman.</p>
+                <h2 data-aos="fade-up" class="mn-title mn-title--sm">Tips pendaki sebelum berangkat</h2>
+                <p data-aos="fade-up" class="mn-lead mb-0">Empat langkah sederhana yang membuat pendakian lebih aman.</p>
             </div>
         </div>
 
         <div class="tips-grid">
             <?php foreach ($tips as $i => $tip): ?>
-                <article class="tip-card">
+                <article data-aos="fade-up" data-aos-anchor-placement="top-center" class="tip-card">
                     <span class="tip-step"><?= e(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)) ?></span>
                     <span class="tip-icon"><i class="<?= e($tip['icon']) ?>"></i></span>
                     <h3 class="tip-title"><?= e($tip['judul']) ?></h3>
@@ -190,12 +190,12 @@ require_once __DIR__ . '/includes/header.php';
 
 <section class="mn-section">
     <div class="container">
-        <div class="pack-card">
+        <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="pack-card">
             <div class="row g-4 align-items-center">
                 <div class="col-lg-6">
                     <span class="pack-eyebrow">Siap mendaki?</span>
-                    <h2 class="mn-title mn-title--sm mb-2">Semua yang perlu kamu bawa, sudah jelas di awal</h2>
-                    <p class="mn-lead mb-0">
+                    <h2 data-aos="fade-up" class="mn-title mn-title--sm mb-2">Semua yang perlu kamu bawa, sudah jelas di awal</h2>
+                    <p data-aos="fade-up" class="mn-lead mb-0">
                         Periksa persyaratan dan kuota sebelum mengisi formulir, agar
                         pendaftaran tidak tertahan di basecamp.
                     </p>
