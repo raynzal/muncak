@@ -98,7 +98,6 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
                 </ul>
 
                 <div class="nav-actions">
-                    <a class="btn-nav-signin" href="<?= e(base_url('admin/login.php')) ?>">Sign in</a>
                     <a class="btn-nav-cta" href="<?= e(base_url('pages/cek-kuota.php')) ?>">
                         Cek Kuota <i class="ri-arrow-right-up-line ms-1" aria-hidden="true"></i>
                     </a>
