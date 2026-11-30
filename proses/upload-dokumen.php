@@ -174,5 +174,5 @@ foreach ($lama ?? [] as $l) {
     }
 }
 
-flash('sukses', 'Dokumen ' . (DOKUMEN_JENIS[$jenis] ?? '') . ' berhasil diunggah.');
-redirect('pages/konfirmasi.php?kode=' . urlencode($kode));
+flash('sukses', 'Dokumen ' . (DOKUMEN_JENIS[$jenis] ?? '') . ' berhasil diunggah dan sedang diperiksa pengelola.');
+redirect('pages/konfirmasi.php?kode=' . urlencode($kode) . '&unggah=1');

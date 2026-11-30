@@ -168,6 +168,32 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
 
+        <?php if ($akses && $booking !== null && isset($_GET['baru']) && $_GET['baru'] === '1'): ?>
+            <div data-aos="fade-up" class="alert alert-success d-flex align-items-start gap-2 mb-4" role="alert">
+                <i class="ri-checkbox-circle-line mt-1"></i>
+                <div>
+                    <strong class="d-block mb-1">Pemesanan berhasil dikirim.</strong>
+                    Kode booking kamu: <strong><?= e((string) $kode) ?></strong>. Simpan kode ini karena
+                    tidak ada notifikasi email. Lengkapi dokumen wajib di bawah sebelum batas
+                    <?= (int) BATAS_TUNGGU_JAM ?> jam agar kuota tetap tersedia.
+                </div>
+            </div>
+        <?php elseif ($akses && $booking !== null && isset($_GET['unggah']) && $_GET['unggah'] === '1'): ?>
+            <div data-aos="fade-up" class="alert alert-success d-flex align-items-start gap-2 mb-4" role="alert">
+                <i class="ri-upload-2-line mt-1"></i>
+                <div>
+                    <strong class="d-block mb-1">Dokumen berhasil diunggah.</strong>
+                    <?php if ($belumLengkap === []): ?>
+                        Semua dokumen wajib sudah lengkap. Data pendaki tersimpan dan pemesanan kamu
+                        sekarang menunggu verifikasi pengelola.
+                    <?php else: ?>
+                        Masih perlu diunggah: <?= e(implode(', ', $belumLengkap)) ?>. Selesaikan sebelum
+                        batas <?= (int) BATAS_TUNGGU_JAM ?> jam agar kuota tidak dilepas.
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <?php if ($errors !== []): ?>
             <div data-aos="fade-up" class="alert alert-danger">
                 <ul class="mb-0 ps-3">
@@ -364,7 +390,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                         <?php else: ?>
                             <div data-aos="fade-up" class="alert alert-success py-2" style="font-size:.82rem">
-                                Semua dokumen wajib sudah diunggah.
+                                Data dan dokumen wajib lengkap. Menunggu verifikasi pengelola.
                             </div>
                         <?php endif; ?>
 

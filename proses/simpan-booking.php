@@ -335,5 +335,5 @@ try {
 unset($_SESSION['booking_token'], $_SESSION['booking_old'], $_SESSION['booking_errors']);
 $_SESSION['akses_booking'][$kodeBaru] = true;
 
-flash('sukses', 'Pemesanan tercatat dengan kode ' . $kodeBaru . '.');
+flash('sukses', 'Pemesanan berhasil dikirim dengan kode ' . $kodeBaru . '. Lengkapi dokumen wajib di halaman berikutnya.');
 redirect('pages/konfirmasi.php?kode=' . urlencode((string) $kodeBaru) . '&baru=1');
