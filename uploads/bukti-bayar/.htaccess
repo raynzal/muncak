@@ -1,0 +1,32 @@
+# ============================================================
+# MUNCAK — Proteksi folder bukti bayar
+#
+# Bukti transfer berisi data pribadi (nama pengirim, nomor rekening).
+# Folder ini TIDAK boleh diakses langsung lewat browser.
+# File hanya disajikan oleh admin/pembayaran-unduh.php setelah
+# sesi admin diperiksa.
+#
+# Jangan hapus file ini saat deploy.
+# ============================================================
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh|html?|svg|xml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -20,7 +20,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="col-lg-7">
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                     <i class="ri-compass-3-line fs-1 text-muted-muncak d-block mb-3"></i>
-                    <p class="text-muted-muncak mb-1" style="letter-spacing:.18em;font-size:.78rem;text-transform:uppercase">
+                    <p class="text-muted-muncak mb-1 text-xs"  style="letter-spacing:.18em;text-transform:uppercase">
                         Galat 404
                     </p>
                     <h1 data-aos="fade-up" class="section-title h3 mb-3">Alamat ini tidak ada di jalur kami</h1>

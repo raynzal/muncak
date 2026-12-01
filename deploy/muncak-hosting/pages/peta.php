@@ -140,7 +140,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-map-2-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Belum ada gunung dengan koordinat yang bisa dipetakan.</p>
-                <p class="text-muted-muncak mb-3" style="font-size:.9rem">
+                <p class="text-muted-muncak mb-3 text-md" >
                     Isi kolom lintang dan bujur di Admin → Gunung untuk menampilkannya di sini.
                 </p>
                 <a class="btn btn-sm btn-muncak" href="<?= e(base_url('pages/gunung.php')) ?>">Lihat daftar gunung</a>
@@ -205,7 +205,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </svg>
                     </div>
 
-                    <p class="text-muted-muncak mt-3 mb-0" style="font-size:.85rem">
+                    <p class="text-muted-muncak mt-3 mb-0 text-sm" >
                         <i class="ri-information-line me-1"></i>
                         Peta ini sketsa posisi relatif dari koordinat puncak, bukan peta topografi
                         atau navigasi. Untuk pendakian, gunakan peta resmi dan ikuti arahan basecamp.
@@ -230,7 +230,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                href="<?= e(base_url('pages/detail-gunung.php?slug=' . urlencode((string) $t['data']['slug']))) ?>">
                                                 <?= e((string) $t['data']['nama']) ?>
                                             </a>
-                                            <span class="d-block text-muted-muncak" style="font-size:.8rem">
+                                            <span class="d-block text-muted-muncak text-xs" >
                                                 <?= e((string) ($t['data']['provinsi'] ?: 'Indonesia')) ?>
                                             </span>
                                         </td>

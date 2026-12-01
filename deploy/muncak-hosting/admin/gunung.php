@@ -243,13 +243,22 @@ if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
     ]);
 }
 
-$daftar = $pdo->query(
+$perHalaman   = 25;
+$halaman      = max(1, (int) input('hal', '1', $_GET));
+$totalBaris   = (int) $pdo->query('SELECT COUNT(*) FROM gunung')->fetchColumn();
+$totalHalaman = max(1, (int) ceil($totalBaris / $perHalaman));
+$halaman      = min($halaman, $totalHalaman);
+
+$stmt = $pdo->prepare(
     "SELECT g.*, COUNT(j.id) AS jumlah_jalur
        FROM gunung g
        LEFT JOIN jalur j ON j.gunung_id = g.id
       GROUP BY g.id
-      ORDER BY g.ketinggian_mdpl IS NULL, g.ketinggian_mdpl DESC, g.nama ASC"
-)->fetchAll();
+      ORDER BY g.ketinggian_mdpl IS NULL, g.ketinggian_mdpl DESC, g.nama ASC
+      LIMIT " . $perHalaman . ' OFFSET ' . (($halaman - 1) * $perHalaman)
+);
+$stmt->execute();
+$daftar = $stmt->fetchAll();
 
 $page_title = 'Kelola Gunung';
 $layout     = 'admin';
@@ -263,8 +272,8 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Kelola Gunung</h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
-                    <?= e((string) count($daftar)) ?> gunung terdaftar
+                <p class="text-muted-muncak mb-0 text-md">
+                    <?= e((string) $totalBaris) ?> gunung terdaftar
                 </p>
             </div>
             <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('admin/dashboard.php')) ?>">
@@ -426,8 +435,12 @@ require_once __DIR__ . '/../includes/header.php';
                             <tbody>
                             <?php if ($daftar === []): ?>
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted-muncak py-4">
-                                        Belum ada gunung. Tambahkan lewat form di samping.
+                                    <td colspan="5">
+                                        <div class="empty-state">
+                                            <i class="ri-landscape-line"></i>
+                                            <p class="empty-state-judul">Belum ada gunung</p>
+                                            <p class="empty-state-teks">Tambahkan gunung lewat form di samping.</p>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php else: ?>
@@ -443,7 +456,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                 <?php endif; ?>
                                                 <div>
                                                     <span class="d-block fw-semibold"><?= e((string) $g['nama']) ?></span>
-                                                    <span class="text-muted-muncak" style="font-size:.78rem">
+                                                    <span class="text-muted-muncak text-xs">
                                                         <?= e($g['lokasi'] ?: '-') ?>
                                                         <?php if (!empty($g['ketinggian_mdpl'])): ?>
                                                             &middot; <?= e((string) $g['ketinggian_mdpl']) ?> mdpl
@@ -452,7 +465,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                 </div>
                                             </div>
                                         </td>
-                                        <td style="font-size:.8rem"><?= e(label_kategori_gunung((string) $g['kategori'])) ?></td>
+                                        <td class="text-xs"><?= e(label_kategori_gunung((string) $g['kategori'])) ?></td>
                                         <td class="text-end"><?= e((string) $g['jumlah_jalur']) ?></td>
                                         <td>
                                             <span class="badge <?= $g['status'] === 'aktif' ? 'text-bg-success' : 'text-bg-secondary' ?>">
@@ -460,9 +473,10 @@ require_once __DIR__ . '/../includes/header.php';
                                             </span>
                                         </td>
                                         <td class="text-end">
-                                            <div class="d-inline-flex gap-1">
+                                            <div class="table-aksi">
                                                 <a class="btn btn-sm btn-outline-secondary"
-                                                   href="<?= e(base_url('admin/gunung.php?edit=' . (int) $g['id'])) ?>">
+                                                   href="<?= e(base_url('admin/gunung.php?edit=' . (int) $g['id'])) ?>"
+                                                   title="Ubah gunung" aria-label="Ubah gunung <?= e((string) $g['nama']) ?>">
                                                     <i class="ri-pencil-line"></i>
                                                 </a>
                                                 <form method="post" action="<?= e(base_url('admin/gunung.php')) ?>" class="m-0">
@@ -484,6 +498,15 @@ require_once __DIR__ . '/../includes/header.php';
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="daftar-kaki">
+                    <p class="text-muted-muncak mb-0 text-2xs">
+                        Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> gunung.
+                    </p>
+                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke): string {
+                        return url_halaman('admin/gunung.php', [], $ke);
+                    }, 'Halaman daftar gunung'); ?>
                 </div>
             </div>
 

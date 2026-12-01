@@ -35,6 +35,12 @@ if ($kode === '' || empty($_SESSION['akses_booking'][$kode])) {
     redirect('pages/konfirmasi.php');
 }
 
+// Pembatasan laju per alamat IP untuk unggahan dokumen.
+$sisaLaju = ratelimit('unggah|' . rate_ip(), RATE_UNGGAH);
+if ($sisaLaju > 0) {
+    unggah_gagal($kode, rate_pesan($sisaLaju));
+}
+
 if (!isset(DOKUMEN_JENIS[$jenis])) {
     unggah_gagal($kode, 'Jenis dokumen tidak dikenal.');
 }

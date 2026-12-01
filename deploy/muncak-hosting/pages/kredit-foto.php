@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <div class="d-flex gap-3 align-items-start">
                                 <?php if (!empty($g['gambar'])): ?>
                                     <img data-aos="fade-up" data-aos-anchor-placement="top-center" class="thumb-kredit" src="<?= e(base_url((string) $g['gambar'])) ?>"
-                                         alt="Foto <?= e((string) $g['nama']) ?>" loading="lazy">
+                                         width="88" height="64" alt="Foto <?= e((string) $g['nama']) ?>" loading="lazy" decoding="async">
                                 <?php else: ?>
                                     <span data-aos="fade-up" data-aos-anchor-placement="top-center" class="thumb-kredit thumb-kredit--kosong">
                                         <i class="ri-image-line"></i>
@@ -66,20 +66,20 @@ require_once __DIR__ . '/../includes/header.php';
                                     <h2 class="h6 mb-1"><?= e((string) $g['nama']) ?></h2>
 
                                     <?php if ($kredit !== null): ?>
-                                        <p class="text-muted-muncak mb-1" style="font-size:.82rem">
+                                        <p class="text-muted-muncak mb-1 text-sm" >
                                             Foto: <?= e($kredit['penulis']) ?>
                                         </p>
-                                        <p class="text-muted-muncak mb-2" style="font-size:.78rem">
+                                        <p class="text-muted-muncak mb-2 text-xs" >
                                             Lisensi: <?= e($kredit['lisensi']) ?>
                                         </p>
                                         <?php if (!empty($kredit['halaman'])): ?>
-                                            <a class="link-aksen" style="font-size:.78rem"
+                                            <a class="link-aksen text-xs" 
                                                href="<?= e($kredit['halaman']) ?>" target="_blank" rel="noopener nofollow">
                                                 Halaman berkas <i class="ri-external-link-line"></i>
                                             </a>
                                         <?php endif; ?>
                                     <?php else: ?>
-                                        <p class="text-muted-muncak mb-0" style="font-size:.82rem">
+                                        <p class="text-muted-muncak mb-0 text-sm" >
                                             Belum ada foto. Unggah lewat panel admin.
                                         </p>
                                     <?php endif; ?>
@@ -91,7 +91,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         <?php endif; ?>
 
-        <p class="text-muted-muncak mt-4 mb-0" style="font-size:.8rem">
+        <p class="text-muted-muncak mt-4 mb-0 text-xs" >
             Foto berlisensi CC BY / CC BY-SA boleh dipakai ulang dengan mencantumkan
             atribusi seperti di atas. Bila kamu mengganti foto lewat panel admin,
             hapus juga baris atribusinya di <code>config/kredit-foto.php</code>.

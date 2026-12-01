@@ -656,8 +656,8 @@ Kardinalitas kunci:
 - **Path relatif:** semua `include`/`require` dan tautan menggunakan path relatif
   atau `__DIR__`; **tanpa absolute path Windows**. Hindari ketergantungan folder
   di luar proyek.
-- **Konfigurasi terpusat:** `config/database.php` (tetap kosong sampai tahap DB)
-  menjadi satu-satunya sumber kredensial; tidak pernah ditampilkan ke frontend.
+- **Konfigurasi terpusat:** `config/database.php` menjadi satu-satunya sumber
+  kredensial; tidak pernah ditampilkan ke frontend.
 - **Aset lokal:** Bootstrap 5 dan aset lain sebaiknya **disalin lokal** ke
   `assets/` agar tidak bergantung CDN (lebih andal di shared hosting). Tidak
   dipasang pada tahap ini.

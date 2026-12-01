@@ -2,13 +2,14 @@
 # MUNCAK — File yang tidak boleh masuk repository
 # ============================================================
 
-# Kredensial database (lokal maupun hosting)
-/config/database.local.php
-
 # Dokumen unggahan pendaki (data pribadi)
 /uploads/dokumen-pendaki/*
 !/uploads/dokumen-pendaki/.htaccess
 !/uploads/dokumen-pendaki/.gitkeep
+
+# Bukti pembayaran pendaki (data pribadi)
+/uploads/bukti-bayar/*
+!/uploads/bukti-bayar/.htaccess
 
 # Berkas sementara / log
 *.log
@@ -19,6 +20,12 @@ Thumbs.db
 # Status percobaan login admin (berisi data runtime, bukan kode)
 /storage/login/*
 !/storage/login/.htaccess
+
+# Status pembatasan laju request publik (data runtime)
+/storage/rate/*
+
+# Salinan aplikasi untuk deploy (dibuat ulang dari sumber saat perlu)
+/deploy/muncak-hosting/
 
 # Paket ZIP deploy (dibuat ulang saat perlu, tidak perlu masuk repo)
 /deploy/*.zip

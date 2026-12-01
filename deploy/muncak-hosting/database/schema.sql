@@ -118,6 +118,7 @@ CREATE TABLE booking (
   diproses_oleh    INT UNSIGNED NULL DEFAULT NULL,
   diproses_pada    DATETIME     NULL DEFAULT NULL,
   alasan_status    VARCHAR(255) NULL DEFAULT NULL,
+  nomor_simaksi    VARCHAR(60)  NULL DEFAULT NULL,
   created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -180,6 +181,58 @@ CREATE TABLE dokumen (
     ON UPDATE CASCADE ON DELETE CASCADE,
   CONSTRAINT fk_dokumen_peserta FOREIGN KEY (peserta_id) REFERENCES peserta (id)
     ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- 8. pembayaran — bukti bayar per booking, diperiksa manual admin
+--    Tanpa payment gateway: hosting gratis memblokir webhook (request
+--    mesin ke mesin), jadi pembayaran dicatat lalu diverifikasi admin.
+-- ------------------------------------------------------------
+CREATE TABLE pembayaran (
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  booking_id     INT UNSIGNED NOT NULL,
+  metode         ENUM('transfer_bank','qris','e_wallet','tunai') NOT NULL DEFAULT 'transfer_bank',
+  nominal        INT UNSIGNED NOT NULL DEFAULT 0,
+  nama_pengirim  VARCHAR(100) NULL DEFAULT NULL,
+  bukti_file     VARCHAR(255) NULL DEFAULT NULL,
+  bukti_mime     VARCHAR(100) NULL DEFAULT NULL,
+  bukti_ukuran   INT UNSIGNED NULL DEFAULT NULL,
+  status         ENUM('menunggu','diterima','ditolak') NOT NULL DEFAULT 'menunggu',
+  catatan_admin  VARCHAR(255) NULL DEFAULT NULL,
+  diperiksa_oleh INT UNSIGNED NULL DEFAULT NULL,
+  diperiksa_pada DATETIME     NULL DEFAULT NULL,
+  created_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_pembayaran_booking (booking_id),
+  KEY idx_pembayaran_status (status),
+  CONSTRAINT fk_pembayaran_booking FOREIGN KEY (booking_id) REFERENCES booking (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_pembayaran_admin FOREIGN KEY (diperiksa_oleh) REFERENCES admin (id)
+    ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- 9. booking_status_log — riwayat perubahan status booking
+--    Baris pertama (status_dari NULL) menandai pemesanan dibuat.
+-- ------------------------------------------------------------
+CREATE TABLE booking_status_log (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  booking_id  INT UNSIGNED NOT NULL,
+  status_dari ENUM('menunggu','dikonfirmasi','ditolak','dibatalkan','selesai','kedaluwarsa')
+                NULL DEFAULT NULL,
+  status_ke   ENUM('menunggu','dikonfirmasi','ditolak','dibatalkan','selesai','kedaluwarsa')
+                NOT NULL,
+  alasan      VARCHAR(255) NULL DEFAULT NULL,
+  aktor       ENUM('sistem','pemesan','admin') NOT NULL DEFAULT 'sistem',
+  admin_id    INT UNSIGNED NULL DEFAULT NULL,
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_log_booking (booking_id, created_at),
+  CONSTRAINT fk_log_booking FOREIGN KEY (booking_id) REFERENCES booking (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_log_admin FOREIGN KEY (admin_id) REFERENCES admin (id)
+    ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

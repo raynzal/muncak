@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Akun saya</h1>
-                <p class="mb-0 text-muted-muncak" style="font-size:1rem">
+                <p class="mb-0 text-muted-muncak" >
                     Ubah password dan lihat informasi akun yang sedang dipakai.
                 </p>
             </div>
@@ -91,7 +91,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="col-lg-5">
                 <div class="card-muncak h-100">
                     <h2 class="h6 mb-3">Informasi akun</h2>
-                    <dl class="row mb-0" style="font-size:.9rem">
+                    <dl class="row mb-0 text-md" >
                         <dt class="col-5 text-muted-muncak">Username</dt>
                         <dd class="col-7"><?= e((string) ($akun['username'] ?? $admin['username'])) ?></dd>
 
@@ -126,7 +126,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="col-lg-7">
                 <div class="card-muncak">
                     <h2 class="h6 mb-1">Ubah password</h2>
-                    <p class="text-muted-muncak mb-3" style="font-size:.85rem">
+                    <p class="text-muted-muncak mb-3 text-sm" >
                         Minimal 8 karakter. Sebaiknya bukan kata yang mudah ditebak.
                     </p>
 

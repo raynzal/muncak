@@ -20,6 +20,8 @@ $akses  = false;
 $booking = null;
 $peserta = [];
 $dokumen = [];
+$pembayaran = null;
+$riwayat = [];
 
 // ---------------------------------------------------------------------------
 // Pembatalan oleh pemesan (POST)
@@ -66,6 +68,16 @@ if (is_post() && input('aksi') === 'batal') {
         );
         $upd->execute([(int) $dataBatal['id']]);
 
+        riwayat_status_catat(
+            $pdo,
+            (int) $dataBatal['id'],
+            'menunggu',
+            'dibatalkan',
+            'pemesan',
+            null,
+            'Dibatalkan oleh pemesan'
+        );
+
         $pdo->commit();
 
         flash('sukses', 'Pemesanan dibatalkan. Kuota tanggal tersebut dilepas untuk pendaki lain.');
@@ -89,7 +101,12 @@ if (is_post() && input('aksi') === 'verifikasi') {
     $kodeInput  = strtoupper(trim((string) input('kode', '')));
     $emailInput = trim((string) input('email', ''));
 
-    if ($kodeInput === '' || $emailInput === '') {
+    // Pembatasan laju: cegah penebakan kode booking berpasangan dengan email.
+    $sisaLaju = ratelimit('konfirmasi|' . rate_ip(), RATE_KONFIRMASI);
+
+    if ($sisaLaju > 0) {
+        $errors[] = rate_pesan($sisaLaju);
+    } elseif ($kodeInput === '' || $emailInput === '') {
         $errors[] = 'Kode booking dan email wajib diisi.';
     } elseif ($pdo === null) {
         $errors[] = 'Data pemesanan tidak dapat dimuat saat ini.';
@@ -140,6 +157,9 @@ if ($akses && $pdo !== null) {
             $stmt = $pdo->prepare('SELECT d.*, p.nama AS peserta_nama FROM dokumen d LEFT JOIN peserta p ON p.id = d.peserta_id WHERE d.booking_id = ? ORDER BY d.jenis ASC, d.id ASC');
             $stmt->execute([(int) $booking['id']]);
             $dokumen = $stmt->fetchAll();
+
+            $pembayaran = pembayaran_ambil($pdo, (int) $booking['id']);
+            $riwayat    = riwayat_status_ambil($pdo, (int) $booking['id']);
         }
     } catch (Throwable $e) {
         error_log('[MUNCAK][KONFIRMASI] ' . $e->getMessage());
@@ -215,7 +235,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="col-lg-6">
                     <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <h1 class="h4 mb-1">Cek status pemesanan</h1>
-                        <p class="text-muted-muncak mb-3" style="font-size:.9rem">
+                        <p class="text-muted-muncak mb-3 text-md" >
                             Masukkan kode booking dan email yang dipakai saat memesan.
                         </p>
 
@@ -240,7 +260,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </button>
                         </form>
 
-                        <p class="text-muted-muncak mt-3 mb-0" style="font-size:.82rem">
+                        <p class="text-muted-muncak mt-3 mb-0 text-sm" >
                             Belum punya kode? <a href="<?= e(base_url('pages/booking.php')) ?>">Ajukan pemesanan</a>.
                         </p>
                     </div>
@@ -325,23 +345,23 @@ require_once __DIR__ . '/../includes/header.php';
                     <section class="bukti-bagian bukti-status">
                         <h2 class="bukti-judul"><span>03</span> Status pemesanan</h2>
                         <?php if ($kedaluwarsa): ?>
-                            <div class="alert alert-danger py-2 mb-0" style="font-size:.85rem">
+                            <div class="alert alert-danger py-2 mb-0 text-sm" >
                                 <i class="ri-time-line me-1"></i>
                                 Pemesanan ini melewati batas <?= (int) BATAS_TUNGGU_JAM ?> jam tanpa verifikasi,
                                 sehingga tidak lagi menahan kuota. Hubungi pengelola untuk memesan ulang.
                             </div>
                         <?php elseif ($booking['status'] === 'menunggu'): ?>
-                            <div class="alert alert-warning py-2 mb-0" style="font-size:.85rem">
+                            <div class="alert alert-warning py-2 mb-0 text-sm" >
                                 <i class="ri-time-line me-1"></i>
                                 Menunggu verifikasi pengelola. Lengkapi dokumen wajib di bawah dalam
                                 <?= (int) BATAS_TUNGGU_JAM ?> jam sejak pemesanan.
                             </div>
                         <?php elseif ($booking['status'] === 'ditolak' && !empty($booking['alasan_status'])): ?>
-                            <div class="alert alert-danger py-2 mb-0" style="font-size:.85rem">
+                            <div class="alert alert-danger py-2 mb-0 text-sm" >
                                 Alasan penolakan: <?= e((string) $booking['alasan_status']) ?>
                             </div>
                         <?php else: ?>
-                            <div class="alert alert-success py-2 mb-0" style="font-size:.85rem">
+                            <div class="alert alert-success py-2 mb-0 text-sm" >
                                 <i class="ri-checkbox-circle-line me-1"></i>
                                 Pemesanan telah diverifikasi pengelola. Tunjukkan bukti ini saat keberangkatan.
                             </div>
@@ -356,10 +376,41 @@ require_once __DIR__ . '/../includes/header.php';
                                 <button class="btn btn-outline-danger btn-sm" type="submit">
                                     <i class="ri-close-circle-line me-1"></i>Batalkan pemesanan
                                 </button>
-                                <span class="text-muted-muncak ms-2" style="font-size:.8rem">
+                                <span class="text-muted-muncak ms-2 text-xs" >
                                     Bisa dilakukan selama masih menunggu verifikasi.
                                 </span>
                             </form>
+                        <?php endif; ?>
+
+                        <?php if ($riwayat !== []): ?>
+                            <div class="riwayat-ringkas mt-3">
+                                <span class="label-kecil">Riwayat perubahan status</span>
+                                <ol class="riwayat-status mb-0">
+                                    <?php foreach ($riwayat as $r): ?>
+                                        <li>
+                                            <span class="badge <?= e(badge_status_booking((string) $r['status_ke'])) ?>">
+                                                <?= e(label_status_booking((string) $r['status_ke'])) ?>
+                                            </span>
+                                            <span class="text-muted-muncak ms-1 text-xs" >
+                                                <?= e(date('d/m/Y H:i', (int) strtotime((string) $r['created_at']))) ?> WIB
+                                                &middot; <?= e(label_aktor_status((string) $r['aktor'], $r['admin_nama'] ?? null)) ?>
+                                            </span>
+                                            <?php if (!empty($r['alasan'])): ?>
+                                                <span class="d-block text-xs" >
+                                                    <?= e((string) $r['alasan']) ?>
+                                                </span>
+                                            <?php endif; ?>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ol>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($booking['nomor_simaksi'])): ?>
+                            <div class="alert alert-light border py-2 mt-3 mb-0 text-sm" >
+                                <i class="ri-file-shield-2-line me-1"></i>
+                                Nomor SIMAKSI tercatat: <strong><?= e((string) $booking['nomor_simaksi']) ?></strong>
+                            </div>
                         <?php endif; ?>
                     </section>
 
@@ -381,9 +432,9 @@ require_once __DIR__ . '/../includes/header.php';
                                     <tr>
                                         <td><?= e((string) $p['urutan']) ?></td>
                                         <td><?= e((string) $p['nama']) ?></td>
-                                        <td style="font-size:.82rem"><?= e(substr((string) $p['nik'], 0, 6)) ?>••••••<?= e(substr((string) $p['nik'], -4)) ?></td>
+                                        <td  class="text-sm"><?= e(substr((string) $p['nik'], 0, 6)) ?>••••••<?= e(substr((string) $p['nik'], -4)) ?></td>
                                         <td><?= e((string) $p['jenis_kelamin']) ?></td>
-                                        <td style="font-size:.82rem">
+                                        <td  class="text-sm">
                                             <?= e((string) ($p['kontak_darurat_nama'] ?: '-')) ?>
                                             <?php if (!empty($p['kontak_darurat_telepon'])): ?>
                                                 <br><span class="text-muted-muncak"><?= e((string) $p['kontak_darurat_telepon']) ?></span>
@@ -404,11 +455,11 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
 
                         <?php if ($belumLengkap !== []): ?>
-                            <div class="alert alert-warning py-2" style="font-size:.82rem">
+                            <div class="alert alert-warning py-2 text-sm" >
                                 Belum lengkap: <?= e(implode(', ', $belumLengkap)) ?>
                             </div>
                         <?php else: ?>
-                            <div class="alert alert-success py-2" style="font-size:.82rem">
+                            <div class="alert alert-success py-2 text-sm" >
                                 Data dan dokumen wajib lengkap. Menunggu verifikasi pengelola.
                             </div>
                         <?php endif; ?>
@@ -429,16 +480,16 @@ require_once __DIR__ . '/../includes/header.php';
                             <div class="dokumen-baris bukti-dokumen">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <div>
-                                        <span class="d-block" style="font-size:.88rem;font-weight:600">
+                                        <span class="d-block text-sm"  style="font-weight:600">
                                             <?= e($label) ?>
                                             <?php if ($wajib): ?><span class="text-danger">*</span><?php endif; ?>
                                         </span>
                                         <?php if ($punya !== []): ?>
-                                            <span class="text-muted-muncak" style="font-size:.76rem">
+                                            <span class="text-muted-muncak text-xs" >
                                                 Terunggah &middot; <?= e(badge_label_dokumen((string) $punya[0]['status'])) ?>
                                             </span>
                                         <?php else: ?>
-                                            <span class="text-muted-muncak" style="font-size:.76rem">Belum diunggah</span>
+                                            <span class="text-muted-muncak text-xs" >Belum diunggah</span>
                                         <?php endif; ?>
                                         <?php if ($jenis === 'surat_izin'): ?>
                                             <a class="bukti-template-link" target="_blank" rel="noopener"
@@ -473,7 +524,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <input class="form-control form-control-sm" type="file" name="berkas"
                                                accept=".pdf,.jpg,.jpeg,.png" required
                                                aria-label="Berkas <?= e((string) ($DOKUMEN_JENIS[$jenis] ?? $jenis)) ?>">
-                                        <button class="btn btn-sm btn-muncak" type="submit">
+                                        <button class="btn btn-sm btn-muncak" type="submit" aria-label="Unggah dokumen">
                                             <i class="ri-upload-2-line"></i>
                                         </button>
                                     </form>
@@ -482,14 +533,140 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endforeach; ?>
                     </section>
 
+                    <section class="bukti-bagian">
+                        <h2 class="bukti-judul"><span>06</span> Pembayaran</h2>
+
+                        <?php if (!pembayaran_siap()): ?>
+                            <div class="alert alert-info py-2 mb-0 text-sm" >
+                                <i class="ri-information-line me-1"></i>
+                                Instruksi pembayaran belum diatur pengelola. Hubungi pengelola
+                                basecamp untuk menyelesaikan biaya pendakian.
+                            </div>
+                        <?php else: ?>
+                            <?php
+                            $batasBayar   = pembayaran_batas($booking);
+                            $terlambat    = pembayaran_terlambat($booking, $pembayaran);
+                            $tagihan      = nominal_pembayaran((int) $booking['jumlah_peserta']);
+                            $statusBayar  = $pembayaran['status'] ?? null;
+                            $bolehBayar   = $bolehUnggah && $statusBayar !== 'diterima';
+                            ?>
+
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="badge <?= e(badge_status_pembayaran($statusBayar)) ?> fs-6">
+                                    <?= e(label_status_pembayaran($statusBayar)) ?>
+                                </span>
+                                <span class="text-muted-muncak text-sm" >
+                                    Tagihan: <strong><?= e(rupiah($tagihan)) ?></strong>
+                                    <?php if (!empty($pembayaran['nominal'])): ?>
+                                        &middot; dibayar <?= e(rupiah((int) $pembayaran['nominal'])) ?>
+                                    <?php endif; ?>
+                                </span>
+                            </div>
+
+                            <?php if ($statusBayar === 'ditolak' && !empty($pembayaran['catatan_admin'])): ?>
+                                <div class="alert alert-danger py-2 text-sm" >
+                                    Bukti sebelumnya ditolak: <?= e((string) $pembayaran['catatan_admin']) ?>
+                                    Silakan unggah ulang bukti yang benar.
+                                </div>
+                            <?php elseif ($statusBayar === 'menunggu'): ?>
+                                <div class="alert alert-warning py-2 text-sm" >
+                                    Bukti sudah diterima dan sedang diperiksa pengelola.
+                                </div>
+                            <?php elseif ($statusBayar === 'diterima'): ?>
+                                <div class="alert alert-success py-2 text-sm" >
+                                    <i class="ri-checkbox-circle-line me-1"></i>
+                                    Pembayaran sudah diterima pengelola.
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($terlambat && $statusBayar !== 'diterima' && $batasBayar !== null): ?>
+                                <div class="alert alert-danger py-2 text-sm" >
+                                    Batas waktu pembayaran (<?= (int) PEMBAYARAN_BATAS_JAM ?> jam) sudah lewat.
+                                    Kirim bukti tetap bisa, tetapi hubungi pengelola agar booking tidak ditolak.
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($bolehBayar): ?>
+                                <p class="bukti-keterangan">
+                                    Bayar maksimal <?= (int) PEMBAYARAN_BATAS_JAM ?> jam setelah pemesanan,
+                                    lalu unggah bukti (PDF/JPG/PNG, maks. 2 MB). Bukti hanya diperiksa
+                                    pengelola, tidak tampil publik.
+                                </p>
+
+                                <div class="pembayaran-instruksi">
+                                    <?php foreach (PEMBAYARAN_REKENING as $rek): ?>
+                                        <?php if (str_starts_with((string) $rek['nomor'], 'ISI-')) { continue; } ?>
+                                        <div class="pembayaran-baris">
+                                            <span class="label-kecil"><?= e((string) $rek['bank']) ?></span>
+                                            <strong><?= e((string) $rek['nomor']) ?></strong>
+                                            <span class="text-muted-muncak text-xs" >
+                                                a.n. <?= e((string) $rek['atas_nama']) ?>
+                                            </span>
+                                        </div>
+                                    <?php endforeach; ?>
+                                    <?php if (PEMBAYARAN_QRIS_LABEL !== ''): ?>
+                                        <div class="pembayaran-baris">
+                                            <span class="label-kecil">QRIS</span>
+                                            <span  class="text-sm"><?= e(PEMBAYARAN_QRIS_LABEL) ?></span>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <form class="row g-2 mt-1 no-print" method="post"
+                                      action="<?= e(base_url('proses/upload-pembayaran.php')) ?>"
+                                      enctype="multipart/form-data">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="kode" value="<?= e((string) $booking['kode_booking']) ?>">
+
+                                    <div class="col-sm-4">
+                                        <label class="form-label" for="metode">Metode</label>
+                                        <select class="form-select form-select-sm" id="metode" name="metode">
+                                            <?php foreach (PEMBAYARAN_METODE as $nilai => $label): ?>
+                                                <option value="<?= e($nilai) ?>"
+                                                    <?= ($pembayaran['metode'] ?? '') === $nilai ? 'selected' : '' ?>>
+                                                    <?= e($label) ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label" for="nama_pengirim">Nama pengirim</label>
+                                        <input class="form-control form-control-sm" id="nama_pengirim"
+                                               name="nama_pengirim" type="text" maxlength="100"
+                                               value="<?= e((string) ($pembayaran['nama_pengirim'] ?? '')) ?>">
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label" for="bukti">Berkas bukti</label>
+                                        <input class="form-control form-control-sm" id="bukti" name="bukti"
+                                               type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-sm btn-muncak" type="submit">
+                                            <i class="ri-upload-2-line me-1"></i>
+                                            <?= $pembayaran === null ? 'Kirim bukti pembayaran' : 'Perbarui bukti pembayaran' ?>
+                                        </button>
+                                    </div>
+                                </form>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </section>
+
                     <footer class="bukti-footer">
                         <div class="bukti-footer-teks">
                             <strong>Catatan penting</strong>
                             <p>
                                 Bukti ini merupakan tanda terima pemesanan, bukan tiket final. Status
-                                berubah setelah pengelola memverifikasi dokumen. Tidak ada notifikasi email;
-                                simpan kode booking dan halaman ini sebagai PDF.
+                                berubah setelah pengelola memverifikasi dokumen dan pembayaran. Tidak ada
+                                notifikasi email; simpan kode booking dan halaman ini sebagai PDF.
                             </p>
+
+                            <?php $waAdmin = wa_tautan(KONTAK_WA_ADMIN, wa_pesan_booking($booking)); ?>
+                            <?php if ($waAdmin !== null): ?>
+                                <a class="btn btn-sm btn-outline-secondary no-print" href="<?= e($waAdmin) ?>"
+                                   target="_blank" rel="noopener">
+                                    <i class="ri-whatsapp-line me-1"></i>Tanyakan lewat WhatsApp
+                                </a>
+                            <?php endif; ?>
                         </div>
                         <div class="bukti-ttd">
                             <span>Diterbitkan pada</span>
@@ -503,7 +680,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <button class="btn btn-muncak" type="button" onclick="window.print()">
                             <i class="ri-printer-line me-1"></i>Cetak / simpan PDF
                         </button>
-                        <span class="text-muted-muncak" style="font-size:.82rem">
+                        <span class="text-muted-muncak text-sm" >
                             Semua bagian tersusun dalam satu halaman panjang yang siap dicetak.
                         </span>
                     </div>

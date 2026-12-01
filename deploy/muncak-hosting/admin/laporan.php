@@ -31,21 +31,44 @@ if ($dari > $sampai) {
     [$dari, $sampai] = [$sampai, $dari];
 }
 
+// Fitur pembayaran/SIMAKSI butuh migrasi. Bila belum diimpor (hosting lama),
+// laporan tetap berjalan tanpa kolom tambahan alih-alih error 500.
+$adaFiturBayar = true;
+
+try {
+    $pdo->query('SELECT 1 FROM pembayaran LIMIT 1');
+} catch (Throwable $e) {
+    $adaFiturBayar = false;
+    error_log('[MUNCAK][LAPORAN] tabel pembayaran belum ada: ' . $e->getMessage());
+}
+
 
 // ---------------------------------------------------------------------------
 // Ekspor CSV
 // ---------------------------------------------------------------------------
 if ($ekspor === 'csv') {
-    $stmt = $pdo->prepare(
-        "SELECT b.kode_booking, b.tanggal, g.nama AS gunung, j.nama AS jalur,
+    $sqlCsv = "SELECT b.kode_booking, b.tanggal, g.nama AS gunung, j.nama AS jalur,
                 b.nama_pemesan, b.email_pemesan, b.telepon_pemesan,
-                b.jumlah_peserta, b.status, b.created_at
+                b.jumlah_peserta, b.status, b.created_at";
+
+    if ($adaFiturBayar) {
+        $sqlCsv .= ', b.nomor_simaksi, p.nominal, p.status AS status_bayar, p.metode';
+    }
+
+    $sqlCsv .= "
            FROM booking b
            JOIN jalur j ON j.id = b.jalur_id
-           JOIN gunung g ON g.id = j.gunung_id
+           JOIN gunung g ON g.id = j.gunung_id";
+
+    if ($adaFiturBayar) {
+        $sqlCsv .= "\n           LEFT JOIN pembayaran p ON p.booking_id = b.id";
+    }
+
+    $sqlCsv .= '
           WHERE b.created_at BETWEEN ? AND ?
-          ORDER BY b.created_at ASC"
-    );
+          ORDER BY b.created_at ASC';
+
+    $stmt = $pdo->prepare($sqlCsv);
     $stmt->execute([$dari . ' 00:00:00', $sampai . ' 23:59:59']);
     $rows = $stmt->fetchAll();
 
@@ -60,11 +83,19 @@ if ($ekspor === 'csv') {
     // BOM agar Excel membaca UTF-8 dengan benar.
     fwrite($out, "\xEF\xBB\xBF");
 
-    fputcsv($out, ['Kode Booking', 'Tanggal Daki', 'Gunung', 'Jalur',
-        'Nama Pemesan', 'Email', 'Telepon', 'Jumlah Peserta', 'Status', 'Dibuat']);
+    $kolom = ['Kode Booking', 'Tanggal Daki', 'Gunung', 'Jalur',
+        'Nama Pemesan', 'Email', 'Telepon', 'Jumlah Peserta', 'Status'];
+
+    if ($adaFiturBayar) {
+        $kolom = array_merge($kolom, ['Nomor SIMAKSI', 'Nominal Bayar', 'Status Bayar', 'Metode Bayar']);
+    }
+
+    $kolom[] = 'Dibuat';
+
+    fputcsv($out, $kolom);
 
     foreach ($rows as $r) {
-        fputcsv($out, [
+        $baris = [
             csv_aman($r['kode_booking']),
             csv_aman($r['tanggal']),
             csv_aman($r['gunung']),
@@ -74,8 +105,22 @@ if ($ekspor === 'csv') {
             csv_aman($r['telepon_pemesan']),
             csv_aman($r['jumlah_peserta']),
             csv_aman(label_status_booking((string) $r['status'])),
-            csv_aman($r['created_at']),
-        ]);
+        ];
+
+        if ($adaFiturBayar) {
+            $metode = (string) ($r['metode'] ?? '');
+
+            $baris[] = csv_aman((string) ($r['nomor_simaksi'] ?? ''));
+            $baris[] = csv_aman((string) ((int) ($r['nominal'] ?? 0)));
+            $baris[] = csv_aman($r['status_bayar'] === null
+                ? label_status_pembayaran(null)
+                : label_status_pembayaran((string) $r['status_bayar']));
+            $baris[] = csv_aman($metode === '' ? '' : (PEMBAYARAN_METODE[$metode] ?? $metode));
+        }
+
+        $baris[] = csv_aman($r['created_at']);
+
+        fputcsv($out, $baris);
     }
 
     fclose($out);
@@ -143,6 +188,34 @@ $stmt = $pdo->prepare(
 $stmt->execute([$dari, $sampai]);
 $kuota = $stmt->fetch() ?: [];
 
+// Ringkasan pembayaran pada periode pemesanan yang sama.
+$bayar = ['nominal' => 0, 'diterima' => 0, 'menunggu' => 0, 'ditolak' => 0, 'belum' => 0];
+
+if ($adaFiturBayar) {
+    $stmt = $pdo->prepare(
+        "SELECT COALESCE(SUM(CASE WHEN p.status = 'diterima'
+                        THEN COALESCE(NULLIF(p.nominal, 0), ? * b.jumlah_peserta)
+                        ELSE 0 END), 0) AS nominal_diterima,
+                COALESCE(SUM(CASE WHEN p.status = 'diterima' THEN 1 ELSE 0 END), 0) AS diterima,
+                COALESCE(SUM(CASE WHEN p.status = 'menunggu' THEN 1 ELSE 0 END), 0) AS menunggu,
+                COALESCE(SUM(CASE WHEN p.status = 'ditolak'  THEN 1 ELSE 0 END), 0) AS ditolak,
+                SUM(CASE WHEN p.bukti_file IS NULL THEN 1 ELSE 0 END) AS belum_ada
+           FROM pembayaran p
+           JOIN booking b ON b.id = p.booking_id
+          WHERE b.created_at BETWEEN ? AND ?"
+    );
+    $stmt->execute([(int) PEMBAYARAN_NOMINAL_PER_ORANG, $dari . ' 00:00:00', $sampai . ' 23:59:59']);
+    $dataBayar = $stmt->fetch() ?: [];
+
+    $bayar = [
+        'nominal'  => (int) ($dataBayar['nominal_diterima'] ?? 0),
+        'diterima' => (int) ($dataBayar['diterima'] ?? 0),
+        'menunggu' => (int) ($dataBayar['menunggu'] ?? 0),
+        'ditolak'  => (int) ($dataBayar['ditolak'] ?? 0),
+        'belum'    => (int) ($dataBayar['belum_ada'] ?? 0),
+    ];
+}
+
 $page_title = 'Laporan';
 $layout     = 'admin';
 
@@ -155,7 +228,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Laporan</h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                <p class="text-muted-muncak mb-0 text-md" >
                     Periode <?= e(tanggal_indo($dari)) ?> &ndash; <?= e(tanggal_indo($sampai)) ?>
                 </p>
             </div>
@@ -208,7 +281,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <span class="stat-label">Kuota terpakai</span>
                     <span class="stat-value">
                         <?= e((string) ($kuota['terpakai'] ?? 0)) ?>
-                        <span class="text-muted-muncak" style="font-size:.8rem;font-weight:400">
+                        <span class="text-muted-muncak text-xs"  style="font-weight:400">
                             / <?= e((string) ($kuota['kapasitas'] ?? 0)) ?>
                         </span>
                     </span>
@@ -217,6 +290,52 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="row g-4">
+
+            <?php if ($adaFiturBayar): ?>
+                <div class="col-12">
+                    <div class="card-muncak">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h2 class="h6 mb-0">Pembayaran periode ini</h2>
+                            <a class="link-aksen admin-link" href="<?= e(base_url('admin/pembayaran.php')) ?>">
+                                Kelola pembayaran <i class="ri-arrow-right-line"></i>
+                            </a>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6 col-lg-3">
+                                <span class="label-kecil">Nominal diterima</span>
+                                <span class="d-block text-lg"  style="font-weight:600">
+                                    <?= e(rupiah($bayar['nominal'])) ?>
+                                </span>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <span class="label-kecil">Bukti diterima</span>
+                                <span class="d-block text-lg"  style="font-weight:600">
+                                    <?= e((string) $bayar['diterima']) ?>
+                                </span>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <span class="label-kecil">Menunggu diperiksa</span>
+                                <span class="d-block text-lg"  style="font-weight:600">
+                                    <?= e((string) $bayar['menunggu']) ?>
+                                </span>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <span class="label-kecil">Ditolak</span>
+                                <span class="d-block text-lg"  style="font-weight:600">
+                                    <?= e((string) $bayar['ditolak']) ?>
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-muted-muncak mt-3 mb-0 text-xs" >
+                            Nominal memakai nilai yang dicatat admin; bila kosong dipakai
+                            <?= e(rupiah((int) PEMBAYARAN_NOMINAL_PER_ORANG)) ?> per peserta.
+                            Booking tanpa catatan pembayaran: <?= e((string) $bayar['belum']) ?>.
+                        </p>
+                    </div>
+                </div>
+            <?php endif; ?>
 
             <div class="col-lg-6">
                 <div class="card-muncak">
@@ -248,7 +367,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <?php else: ?>
                                 <?php foreach ($perGunung as $r): ?>
                                     <tr>
-                                        <td style="font-size:.86rem"><?= e((string) $r['gunung']) ?></td>
+                                        <td  class="text-sm"><?= e((string) $r['gunung']) ?></td>
                                         <td class="text-end"><?= e((string) $r['booking']) ?></td>
                                         <td class="text-end"><?= e((string) $r['peserta']) ?></td>
                                     </tr>
@@ -274,8 +393,8 @@ require_once __DIR__ . '/../includes/header.php';
                             <?php else: ?>
                                 <?php foreach ($perJalur as $r): ?>
                                     <tr>
-                                        <td style="font-size:.86rem"><?= e((string) $r['jalur']) ?></td>
-                                        <td style="font-size:.86rem"><?= e((string) $r['gunung']) ?></td>
+                                        <td  class="text-sm"><?= e((string) $r['jalur']) ?></td>
+                                        <td  class="text-sm"><?= e((string) $r['gunung']) ?></td>
                                         <td class="text-end"><?= e((string) $r['booking']) ?></td>
                                         <td class="text-end"><?= e((string) $r['peserta']) ?></td>
                                     </tr>

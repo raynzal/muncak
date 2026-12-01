@@ -1,16 +1,22 @@
 <?php
 /**
- * MUNCAK — Koneksi database (PDO).
+ * MUNCAK — Konfigurasi dan koneksi database (PDO).
  *
- * Kredensial TIDAK ditulis di sini. Sumber kredensial:
- *   1. config/database.local.php   (development lokal / di-upload ke hosting,
- *                                   file ini tidak di-commit)
- *   2. Variabel lingkungan DB_*    (untuk hosting yang menyediakannya)
- *
- * Semua akses database WAJIB lewat db() dan prepared statement.
+ * Satu-satunya file yang perlu diedit untuk database. Di hosting, ubah nilai
+ * MUNCAK_DB_CONFIG lewat File Manager. Jangan commit file ini setelah memasukkan
+ * password hosting.
  */
 
 require_once __DIR__ . '/app.php';
+
+const MUNCAK_DB_CONFIG = [
+    'host'    => 'localhost',
+    'port'    => 3306,
+    'name'    => 'db_muncak',
+    'user'    => 'root',
+    'pass'    => '',
+    'charset' => 'utf8mb4',
+];
 
 /**
  * Koneksi PDO tunggal untuk satu request (singleton).
@@ -76,36 +82,13 @@ function db_soft(): ?PDO
 }
 
 /**
- * Membaca konfigurasi kredensial dari file lokal atau variabel lingkungan.
+ * Konfigurasi kredensial dari satu file ini.
  *
  * @return array{host:string,port:int,name:string,user:string,pass:string,charset:string}
  */
 function muncak_db_config(): array
 {
-    static $config = null;
-
-    if ($config !== null) {
-        return $config;
-    }
-
-    $localFile = __DIR__ . '/database.local.php';
-
-    if (is_file($localFile)) {
-        $loaded = require $localFile;
-        if (is_array($loaded)) {
-            return $config = $loaded + ['port' => 3306, 'charset' => 'utf8mb4'];
-        }
-    }
-
-    // Fallback: variabel lingkungan (beberapa shared hosting menyediakannya).
-    return $config = [
-        'host'    => getenv('DB_HOST') ?: 'localhost',
-        'port'    => (int) (getenv('DB_PORT') ?: 3306),
-        'name'    => getenv('DB_NAME') ?: '',
-        'user'    => getenv('DB_USER') ?: '',
-        'pass'    => getenv('DB_PASS') ?: '',
-        'charset' => 'utf8mb4',
-    ];
+    return MUNCAK_DB_CONFIG;
 }
 
 /**

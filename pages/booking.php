@@ -176,7 +176,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
 
                         <?php if ($jalur !== null && !empty($jalur['persyaratan'])): ?>
-                            <div data-aos="fade-up" class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.85rem">
+                            <div data-aos="fade-up" class="alert alert-warning mt-3 mb-0 py-2 text-sm" >
                                 <strong>Persyaratan <?= e((string) $jalur['gunung_nama']) ?>:</strong>
                                 <?= nl2br(e((string) $jalur['persyaratan'])) ?>
                             </div>
@@ -239,38 +239,42 @@ require_once __DIR__ . '/../includes/header.php';
                                     </div>
 
                                     <div class="mb-2">
-                                        <label class="form-label">Nama sesuai identitas</label>
+                                        <label class="form-label" for="peserta-<?= $i ?>-nama">Nama sesuai identitas</label>
                                         <input class="form-control form-control-sm" type="text"
+                                               id="peserta-<?= $i ?>-nama"
                                                name="peserta[<?= $i ?>][nama]" maxlength="100" required
                                                aria-label="Nama peserta <?= (int) $i + 1 ?> sesuai identitas"
                                                value="<?= e((string) ($p['nama'] ?? '')) ?>">
                                     </div>
                                     <div class="mb-2">
-                                        <label class="form-label">NIK (16 angka)</label>
+                                        <label class="form-label" for="peserta-<?= $i ?>-nik">NIK (16 angka)</label>
                                         <input class="form-control form-control-sm" type="text"
+                                               id="peserta-<?= $i ?>-nik"
                                                name="peserta[<?= $i ?>][nik]" pattern="\d{16}" maxlength="16" required
                                                aria-label="NIK peserta <?= (int) $i + 1 ?>"
                                                inputmode="numeric" value="<?= e((string) ($p['nik'] ?? '')) ?>">
                                     </div>
                                     <div class="row g-2 mb-2">
                                         <div class="col-5">
-                                            <label class="form-label">Gender</label>
-                                            <select class="form-select form-select-sm" name="peserta[<?= $i ?>][jenis_kelamin]" aria-label="Jenis kelamin peserta <?= (int) $i + 1 ?>">
+                                            <label class="form-label" for="peserta-<?= $i ?>-gender">Gender</label>
+                                            <select class="form-select form-select-sm" id="peserta-<?= $i ?>-gender" name="peserta[<?= $i ?>][jenis_kelamin]" aria-label="Jenis kelamin peserta <?= (int) $i + 1 ?>">
                                                 <option value="L" <?= ($p['jenis_kelamin'] ?? 'L') === 'L' ? 'selected' : '' ?>>Laki-laki</option>
                                                 <option value="P" <?= ($p['jenis_kelamin'] ?? '') === 'P' ? 'selected' : '' ?>>Perempuan</option>
                                             </select>
                                         </div>
                                         <div class="col-7">
-                                            <label class="form-label">Kontak darurat</label>
+                                            <label class="form-label" for="peserta-<?= $i ?>-kontak">Kontak darurat</label>
                                             <input class="form-control form-control-sm" type="text"
+                                                   id="peserta-<?= $i ?>-kontak"
                                                    name="peserta[<?= $i ?>][kontak_darurat_telepon]" maxlength="20"
                                                    aria-label="Nomor kontak darurat peserta <?= (int) $i + 1 ?>"
                                                    value="<?= e((string) ($p['kontak_darurat_telepon'] ?? '')) ?>">
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="form-label">Nama kontak darurat</label>
+                                        <label class="form-label" for="peserta-<?= $i ?>-kontak-nama">Nama kontak darurat</label>
                                         <input class="form-control form-control-sm" type="text"
+                                               id="peserta-<?= $i ?>-kontak-nama"
                                                name="peserta[<?= $i ?>][kontak_darurat_nama]" maxlength="100"
                                                aria-label="Nama kontak darurat peserta <?= (int) $i + 1 ?>"
                                                value="<?= e((string) ($p['kontak_darurat_nama'] ?? '')) ?>">
@@ -283,17 +287,17 @@ require_once __DIR__ . '/../includes/header.php';
                                 data-maks="<?= (int) MAX_PESERTA_PER_BOOKING ?>">
                             <i class="ri-add-line me-1"></i>Tambah peserta
                         </button>
-                        <p class="text-muted-muncak mt-2 mb-0" style="font-size:.78rem">
+                        <p class="text-muted-muncak mt-2 mb-0 text-xs" >
                             Maksimal <?= (int) MAX_PESERTA_PER_BOOKING ?> peserta per pemesanan.
                         </p>
                     </div>
 
                     <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
-                        <p class="text-muted-muncak mb-2" style="font-size:.85rem;line-height:1.65">
+                        <p class="text-muted-muncak mb-2 text-sm"  style="line-height:1.65">
                             Setelah dikirim, kamu akan menerima <strong>kode booking</strong> untuk
                             mengunggah dokumen dan memeriksa status pemesanan.
                         </p>
-                        <p class="text-muted-muncak mb-3" style="font-size:.8rem;line-height:1.65">
+                        <p class="text-muted-muncak mb-3 text-xs"  style="line-height:1.65">
                             Siapkan KTP, surat keterangan sehat, dan surat izin orang tua/wali.
                             <a href="<?= e(base_url('pages/template-surat-izin.php')) ?>" target="_blank" rel="noopener">
                                 Template surat izin
@@ -304,7 +308,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <i class="ri-send-plane-line me-1"></i>Kirim pemesanan
                         </button>
                         <?php if (!$bisaPesan): ?>
-                            <p class="text-muted-muncak mt-2 mb-0" style="font-size:.78rem">
+                            <p class="text-muted-muncak mt-2 mb-0 text-xs" >
                                 Tombol dinonaktifkan sampai ada tanggal dengan kuota tersedia.
                             </p>
                         <?php endif; ?>
@@ -334,6 +338,12 @@ require_once __DIR__ . '/../includes/header.php';
             }
             el.querySelectorAll('[name]').forEach(function (input) {
                 input.name = input.name.replace(/peserta\[\d+\]/, 'peserta[' + i + ']');
+                if (input.id) {
+                    input.id = input.id.replace(/^peserta-\d+-/, 'peserta-' + i + '-');
+                }
+            });
+            el.querySelectorAll('label[for]').forEach(function (label) {
+                label.htmlFor = label.htmlFor.replace(/^peserta-\d+-/, 'peserta-' + i + '-');
             });
         });
 

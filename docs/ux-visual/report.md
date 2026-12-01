@@ -37,11 +37,16 @@ dibuat karena itu data operasional. Modal/hover/toast tidak ada di aplikasi ini.
    peta 36px → **63–64px**. Penanda SVG tetap ±25px karena peta berskala — dicatat
    sebagai bagian yang tidak tercapai, dengan daftar penanda sebagai jalur utama.
 
-## Ditunda dan alasannya
-- **C4** paginasi/aksi ringkas tabel admin: keputusan produk (25 baris vs semua), menyentuh
-  empat halaman sekaligus.
-- **C5** skala tipografi/spacing: perlu pemetaan semua `style="font-size:…"` inline.
-- **C6** empty state tabel: menunggu C4.
+## Ditunda dan alasannya (sudah dikerjakan pada putaran lanjutan)
+- **C4** paginasi/aksi ringkas tabel admin: **selesai** — gunung, jalur, kuota,
+  dokumen, booking, dan pembayaran memakai 25 baris/halaman dengan parameter
+  `hal` yang mempertahankan saringan; aksi dikelompokkan di `.table-aksi`.
+- **C5** skala tipografi/spacing: **selesai** — 122 deklarasi `font-size` inline
+  dipetakan ke kelas util `.text-2xs/.text-xs/.text-sm/.text-md/.text-lg`
+  (nilai ikon/judul khusus tetap).
+- **C6** empty state tabel: **selesai** — `admin/booking`, `admin/dokumen`,
+  `admin/gunung`, `admin/jalur`, dan `admin/kuota` memakai `.empty-state`
+  dengan ikon, judul, dan petunjuk.
 
 ## Daftar "sudah baik"
 - `keselamatan` dan `kredit-foto` adalah halaman dengan kontras dan kepadatan paling sehat

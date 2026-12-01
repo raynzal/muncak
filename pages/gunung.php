@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endif; ?>
                     <input class="form-control" type="search" name="q" maxlength="60"
                            placeholder="Cari gunung atau daerah" value="<?= e($cari) ?>">
-                    <button class="btn btn-muncak" type="submit"><i class="ri-search-line"></i></button>
+                    <button class="btn btn-muncak" type="submit" aria-label="Cari gunung"><i class="ri-search-line"></i></button>
                 </form>
             </div>
         </div>
@@ -105,7 +105,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-triangle-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Tidak ada gunung yang cocok dengan pencarian ini.</p>
-                <p class="text-muted-muncak mb-0" style="font-size:.9rem">
+                <p class="text-muted-muncak mb-0 text-md" >
                     Coba kata kunci lain atau pilih kategori "Semua".
                 </p>
             </div>
@@ -157,7 +157,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <?php if (!empty($g['ketinggian_mdpl'])): ?>
                                             <i class="ri-triangle-line me-1"></i><?= e((string) $g['ketinggian_mdpl']) ?> mdpl
                                         <?php else: ?>
-                                            <span class="text-muted-muncak" style="font-size:.78rem">Ketinggian belum diisi</span>
+                                            <span class="text-muted-muncak text-xs" >Ketinggian belum diisi</span>
                                         <?php endif; ?>
                                     </span>
                                     <span><?= e((string) $g['jumlah_jalur']) ?> jalur</span>

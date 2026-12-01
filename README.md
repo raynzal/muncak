@@ -68,7 +68,10 @@ publik, dan 9 halaman panel admin.
   status berjenjang, dan edit data peserta.
 - **Dokumen** — verifikasi setujui/tolak dengan catatan; unduhan hanya lewat
   halaman admin.
-- **Laporan** — rekap per periode dan ekspor CSV yang aman dari formula injection.
+- **Pembayaran** — periksa bukti transfer/QRIS yang diunggah pendaki, catat
+  nominal, terima/tolak dengan catatan.
+- **Laporan** — rekap per periode (termasuk pembayaran) dan ekspor CSV yang aman
+  dari formula injection.
 - **Akun** — ganti password sendiri; dua peran: `superadmin` dan `admin`.
 
 ## Tangkapan layar
@@ -106,8 +109,8 @@ server yang harus hidup 24/7.
   tidak dapat diakses publik.
 - Folder `config`, `includes`, `database`, `docs`, `uploads`, dan `storage`
   ditolak dari browser melalui `.htaccess`.
-- Kredensial database tidak pernah masuk repository (`config/database.local.php`
-  diabaikan `.gitignore`).
+- Kredensial database diubah di satu file: `config/database.php`. Jangan
+  commit file ini setelah mengisi password hosting.
 
 ## Menjalankan di lokal
 
@@ -137,12 +140,9 @@ Buka **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
 
 ### 4. Konfigurasi koneksi
 
-```powershell
-Copy-Item config\database.example.php config\database.local.php
-```
-
-Sesuaikan isi `config/database.local.php` dengan server database-mu. Untuk XAMPP
-biasanya `host=localhost`, `user=root`, dan `pass` kosong.
+Buka `config/database.php` dan ubah nilai `MUNCAK_DB_CONFIG`. Untuk XAMPP
+biasanya `host=localhost`, `user=root`, dan `pass` kosong. Untuk hosting,
+pakai host/nama/user/password dari panel MySQL dan jangan commit perubahan itu.
 
 ### 5. Buat akun admin
 
@@ -200,7 +200,7 @@ Folder `deploy/muncak-hosting/` berisi salinan berkas yang perlu diunggah ke
 Hal yang perlu diperhatikan:
 
 - Host database InfinityFree bukan `localhost`; gunakan host dari panel.
-- Kredensial hanya disimpan di `config/database.local.php` di server.
+- Kredensial diubah langsung di `config/database.php` di server (satu file).
 - Hapus `database/seed-admin.php` dan file SQL setelah instalasi.
 - Tidak ada `mail()`, cron job, atau proses latar belakang.
 
@@ -221,11 +221,11 @@ Hal yang perlu diperhatikan:
 - [x] Unggah dan verifikasi dokumen pendaki
 - [x] Panel admin, laporan, dan ekspor CSV
 - [x] Panduan booking dan halaman 404 kustom
-- [ ] Pembayaran online
-- [ ] Notifikasi email/WhatsApp otomatis
-- [ ] Integrasi SIMAKSI resmi
-- [ ] Riwayat perubahan status booking
-- [ ] Pengujian otomatis
+- [x] Pencatatan pembayaran manual (bukti transfer/QRIS + verifikasi admin)
+- [x] Notifikasi tanpa API (tautan WhatsApp siap-kirim + panel tindakan)
+- [x] Pencatatan nomor SIMAKSI dan tautan pengelola resmi
+- [x] Riwayat perubahan status booking
+- [x] Pengujian otomatis PHP CLI (`tests/run.php`)
 
 ## Catatan
 

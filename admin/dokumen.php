@@ -61,9 +61,7 @@ if (!in_array($fStatus, ['menunggu', 'disetujui', 'ditolak', ''], true)) {
     $fStatus = 'menunggu';
 }
 
-$sql = 'SELECT d.*, b.kode_booking, b.nama_pemesan, b.id AS booking_id,
-               j.nama AS jalur_nama, g.nama AS gunung_nama, p.nama AS peserta_nama
-          FROM dokumen d
+$sqlDasar = ' FROM dokumen d
           JOIN booking b ON b.id = d.booking_id
           JOIN jalur j ON j.id = b.jalur_id
           JOIN gunung g ON g.id = j.gunung_id
@@ -71,13 +69,25 @@ $sql = 'SELECT d.*, b.kode_booking, b.nama_pemesan, b.id AS booking_id,
 $param = [];
 
 if ($fStatus !== '') {
-    $sql .= ' WHERE d.status = ?';
+    $sqlDasar .= ' WHERE d.status = ?';
     $param[] = $fStatus;
 }
 
-$sql .= ' ORDER BY d.created_at DESC LIMIT 200';
+$perHalaman   = 25;
+$halaman      = max(1, (int) input('hal', '1', $_GET));
+$hitungBaris  = $pdo->prepare('SELECT COUNT(*) ' . $sqlDasar);
+$hitungBaris->execute($param);
+$totalBaris   = (int) $hitungBaris->fetchColumn();
+$totalHalaman = max(1, (int) ceil($totalBaris / $perHalaman));
+$halaman      = min($halaman, $totalHalaman);
 
-$stmt = $pdo->prepare($sql);
+$stmt = $pdo->prepare(
+    'SELECT d.*, b.kode_booking, b.nama_pemesan, b.id AS booking_id,
+            j.nama AS jalur_nama, g.nama AS gunung_nama, p.nama AS peserta_nama'
+    . $sqlDasar
+    . ' ORDER BY d.created_at DESC LIMIT ' . $perHalaman
+    . ' OFFSET ' . (($halaman - 1) * $perHalaman)
+);
 $stmt->execute($param);
 $daftar = $stmt->fetchAll();
 
@@ -98,7 +108,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Kelola Dokumen</h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                <p class="text-muted-muncak mb-0 text-md">
                     Menunggu: <?= e((string) ($hitung['menunggu'] ?? 0)) ?> &middot;
                     Disetujui: <?= e((string) ($hitung['disetujui'] ?? 0)) ?> &middot;
                     Ditolak: <?= e((string) ($hitung['ditolak'] ?? 0)) ?>
@@ -152,37 +162,41 @@ require_once __DIR__ . '/../includes/header.php';
                     <tbody>
                     <?php if ($daftar === []): ?>
                         <tr>
-                            <td colspan="6" class="text-center text-muted-muncak py-4">
-                                Tidak ada dokumen pada saringan ini.
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="ri-file-shield-2-line"></i>
+                                    <p class="empty-state-judul">Tidak ada dokumen</p>
+                                    <p class="empty-state-teks">Belum ada dokumen pada saringan ini. Coba tab lain.</p>
+                                </div>
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($daftar as $d): ?>
                             <tr>
                                 <td>
-                                    <span class="d-block" style="font-size:.85rem;font-weight:600">
+                                    <span class="d-block fw-semibold text-sm">
                                         <?= e(DOKUMEN_JENIS[$d['jenis']] ?? (string) $d['jenis']) ?>
                                     </span>
-                                    <span class="text-muted-muncak" style="font-size:.75rem">
+                                    <span class="text-muted-muncak text-2xs">
                                         <?= e((string) $d['nama_asli']) ?>
                                     </span>
                                     <?php if (!empty($d['peserta_nama'])): ?>
-                                        <span class="d-block text-muted-muncak" style="font-size:.72rem">
+                                        <span class="d-block text-muted-muncak text-2xs">
                                             <i class="ri-user-line me-1"></i><?= e((string) $d['peserta_nama']) ?>
                                         </span>
                                     <?php endif; ?>
                                 </td>
-                                <td style="font-size:.82rem">
+                                <td class="text-sm">
                                     <a href="<?= e(base_url('admin/booking.php?id=' . (int) $d['booking_id'])) ?>">
                                         <?= e((string) $d['kode_booking']) ?>
                                     </a>
                                     <br><span class="text-muted-muncak"><?= e((string) $d['nama_pemesan']) ?></span>
                                 </td>
-                                <td style="font-size:.82rem">
+                                <td class="text-sm">
                                     <?= e((string) $d['gunung_nama']) ?><br>
                                     <span class="text-muted-muncak"><?= e((string) $d['jalur_nama']) ?></span>
                                 </td>
-                                <td class="text-end" style="font-size:.82rem">
+                                <td class="text-end text-sm">
                                     <?= e(number_format((int) $d['ukuran'] / 1024, 0, ',', '.')) ?> KB
                                 </td>
                                 <td>
@@ -190,18 +204,18 @@ require_once __DIR__ . '/../includes/header.php';
                                         <?= e((string) $d['status']) ?>
                                     </span>
                                     <?php if (!empty($d['catatan_admin'])): ?>
-                                        <span class="d-block text-muted-muncak" style="font-size:.72rem">
+                                        <span class="d-block text-muted-muncak text-2xs">
                                             <?= e((string) $d['catatan_admin']) ?>
                                         </span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="text-end">
-                                    <div class="d-inline-flex gap-1">
-                                        <a class="btn btn-sm btn-outline-secondary"
-                                           href="<?= e(base_url('admin/dokumen-unduh.php?id=' . (int) $d['id'])) ?>"
-                                           title="Unduh" aria-label="Unduh berkas">
-                                            <i class="ri-download-2-line"></i>
-                                        </a>
+                                            <div class="table-aksi">
+                                                <a class="btn btn-sm btn-outline-secondary"
+                                                   href="<?= e(base_url('admin/dokumen-unduh.php?id=' . (int) $d['id'])) ?>"
+                                                   title="Unduh" aria-label="Unduh berkas <?= e(DOKUMEN_JENIS[$d['jenis']] ?? (string) $d['jenis']) ?>">
+                                                    <i class="ri-download-2-line"></i>
+                                                </a>
 
                                         <form method="post" action="<?= e(base_url('admin/dokumen.php')) ?>" class="m-0">
                                             <?= csrf_field() ?>
@@ -222,7 +236,7 @@ require_once __DIR__ . '/../includes/header.php';
                                             <input type="hidden" name="kembali" value="status=<?= e($fStatus) ?>">
                                             <input class="form-control form-control-sm" name="catatan_admin"
                                                    type="text" maxlength="255" placeholder="alasan tolak"
-                                                   style="min-width:9rem">
+                                                   aria-label="Alasan menolak dokumen" style="min-width:9rem">
                                             <button class="btn btn-sm btn-outline-danger" type="submit" title="Tolak" aria-label="Tolak dokumen">
                                                 <i class="ri-close-line"></i>
                                             </button>
@@ -237,9 +251,15 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <p class="text-muted-muncak mt-2 mb-0" style="font-size:.78rem">
-            Berkas disimpan di folder terlindungi dan hanya dapat diunduh lewat panel ini.
-        </p>
+        <div class="daftar-kaki">
+            <p class="text-muted-muncak mb-0 text-2xs">
+                Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> dokumen.
+                Berkas hanya dapat diunduh lewat panel ini.
+            </p>
+            <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($fStatus): string {
+                return url_halaman('admin/dokumen.php', ['status' => $fStatus], $ke);
+            }, 'Halaman daftar dokumen'); ?>
+        </div>
 
     </div>
 </section>

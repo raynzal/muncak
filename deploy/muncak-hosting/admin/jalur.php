@@ -175,17 +175,26 @@ if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
     ]);
 }
 
-$sqlDaftar = "SELECT j.*, g.nama AS gunung_nama
-                FROM jalur j
-                JOIN gunung g ON g.id = j.gunung_id";
-$param = [];
+$sqlDasar = ' FROM jalur j JOIN gunung g ON g.id = j.gunung_id';
+$param    = [];
 if ($filterGunung > 0) {
-    $sqlDaftar .= ' WHERE j.gunung_id = ?';
+    $sqlDasar .= ' WHERE j.gunung_id = ?';
     $param[] = $filterGunung;
 }
-$sqlDaftar .= ' ORDER BY g.nama ASC, j.nama ASC';
 
-$stmt = $pdo->prepare($sqlDaftar);
+$perHalaman   = 25;
+$halaman      = max(1, (int) input('hal', '1', $_GET));
+$hitung       = $pdo->prepare('SELECT COUNT(*) ' . $sqlDasar);
+$hitung->execute($param);
+$totalBaris   = (int) $hitung->fetchColumn();
+$totalHalaman = max(1, (int) ceil($totalBaris / $perHalaman));
+$halaman      = min($halaman, $totalHalaman);
+
+$stmt = $pdo->prepare(
+    'SELECT j.*, g.nama AS gunung_nama ' . $sqlDasar
+    . ' ORDER BY g.nama ASC, j.nama ASC LIMIT ' . $perHalaman
+    . ' OFFSET ' . (($halaman - 1) * $perHalaman)
+);
 $stmt->execute($param);
 $daftar = $stmt->fetchAll();
 
@@ -201,8 +210,8 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Kelola Jalur</h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
-                    <?= e((string) count($daftar)) ?> jalur ditampilkan
+                <p class="text-muted-muncak mb-0 text-md">
+                    <?= e((string) $totalBaris) ?> jalur terdaftar
                 </p>
             </div>
             <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('admin/dashboard.php')) ?>">
@@ -338,8 +347,12 @@ require_once __DIR__ . '/../includes/header.php';
                             <tbody>
                             <?php if ($daftar === []): ?>
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted-muncak py-4">
-                                        Belum ada jalur untuk saringan ini.
+                                    <td colspan="5">
+                                        <div class="empty-state">
+                                            <i class="ri-route-line"></i>
+                                            <p class="empty-state-judul">Belum ada jalur</p>
+                                            <p class="empty-state-teks">Tambahkan jalur lewat form di samping atau ubah saringan gunung.</p>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php else: ?>
@@ -347,15 +360,15 @@ require_once __DIR__ . '/../includes/header.php';
                                     <tr>
                                         <td>
                                             <span class="d-block fw-semibold"><?= e((string) $j['nama']) ?></span>
-                                            <span class="text-muted-muncak" style="font-size:.78rem">
+                                            <span class="text-muted-muncak text-xs">
                                                 <?= e($j['titik_awal'] ?: '-') ?>
                                                 <?php if (!empty($j['jarak_km'])): ?>
                                                     &middot; <?= e((string) $j['jarak_km']) ?> km
                                                 <?php endif; ?>
                                             </span>
                                         </td>
-                                        <td style="font-size:.82rem"><?= e((string) $j['gunung_nama']) ?></td>
-                                        <td style="font-size:.82rem">
+                                        <td class="text-sm"><?= e((string) $j['gunung_nama']) ?></td>
+                                        <td class="text-sm">
                                             <?= e($kesulitanLabel[(string) $j['kesulitan']] ?? '-') ?>
                                         </td>
                                         <td>
@@ -364,9 +377,10 @@ require_once __DIR__ . '/../includes/header.php';
                                             </span>
                                         </td>
                                         <td class="text-end">
-                                            <div class="d-inline-flex gap-1">
+                                            <div class="table-aksi">
                                                 <a class="btn btn-sm btn-outline-secondary"
-                                                   href="<?= e(base_url('admin/jalur.php?edit=' . (int) $j['id'])) ?>">
+                                                   href="<?= e(base_url('admin/jalur.php?edit=' . (int) $j['id'])) ?>"
+                                                   title="Ubah jalur" aria-label="Ubah jalur <?= e((string) $j['nama']) ?>">
                                                     <i class="ri-pencil-line"></i>
                                                 </a>
                                                 <form method="post" action="<?= e(base_url('admin/jalur.php')) ?>" class="m-0">
@@ -388,6 +402,15 @@ require_once __DIR__ . '/../includes/header.php';
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="daftar-kaki">
+                    <p class="text-muted-muncak mb-0 text-2xs">
+                        Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> jalur.
+                    </p>
+                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($filterGunung): string {
+                        return url_halaman('admin/jalur.php', ['gunung' => $filterGunung], $ke);
+                    }, 'Halaman daftar jalur'); ?>
                 </div>
             </div>
 

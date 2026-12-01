@@ -177,6 +177,23 @@ if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
     ]);
 }
 
+$sqlDasar = ' FROM kuota k
+                JOIN jalur j ON j.id = k.jalur_id
+                JOIN gunung g ON g.id = j.gunung_id';
+$param = [];
+if ($filterGunung > 0) {
+    $sqlDasar .= ' WHERE g.id = ?';
+    $param[] = $filterGunung;
+}
+
+$perHalaman   = 25;
+$halaman      = max(1, (int) input('hal', '1', $_GET));
+$hitung       = $pdo->prepare('SELECT COUNT(*) ' . $sqlDasar);
+$hitung->execute($param);
+$totalBaris   = (int) $hitung->fetchColumn();
+$totalHalaman = max(1, (int) ceil($totalBaris / $perHalaman));
+$halaman      = min($halaman, $totalHalaman);
+
 $sqlDaftar = 'SELECT k.*, j.nama AS jalur_nama, g.nama AS gunung_nama, g.id AS gunung_id,
                      COALESCE((
                          SELECT SUM(b.jumlah_peserta)
@@ -184,16 +201,10 @@ $sqlDaftar = 'SELECT k.*, j.nama AS jalur_nama, g.nama AS gunung_nama, g.id AS g
                           WHERE b.jalur_id = k.jalur_id
                             AND b.tanggal = k.tanggal
                             AND ' . sql_menahan_kuota('b') . '
-                     ), 0) AS terpakai
-                FROM kuota k
-                JOIN jalur j ON j.id = k.jalur_id
-                JOIN gunung g ON g.id = j.gunung_id';
-$param = [];
-if ($filterGunung > 0) {
-    $sqlDaftar .= ' WHERE g.id = ?';
-    $param[] = $filterGunung;
-}
-$sqlDaftar .= ' ORDER BY k.tanggal ASC, g.nama ASC, j.nama ASC LIMIT 300';
+                     ), 0) AS terpakai'
+    . $sqlDasar
+    . ' ORDER BY k.tanggal ASC, g.nama ASC, j.nama ASC LIMIT ' . $perHalaman
+    . ' OFFSET ' . (($halaman - 1) * $perHalaman);
 
 $stmt = $pdo->prepare($sqlDaftar);
 $stmt->execute($param);
@@ -211,7 +222,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Kelola Kuota</h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                <p class="text-muted-muncak mb-0 text-md">
                     Kuota ditetapkan per jalur per tanggal. Sisa dihitung otomatis
                     dari booking aktif.
                 </p>
@@ -334,8 +345,12 @@ require_once __DIR__ . '/../includes/header.php';
                             <tbody>
                             <?php if ($daftar === []): ?>
                                 <tr>
-                                    <td colspan="7" class="text-center text-muted-muncak py-4">
-                                        Belum ada kuota. Tetapkan lewat form di samping.
+                                    <td colspan="7">
+                                        <div class="empty-state">
+                                            <i class="ri-calendar-event-line"></i>
+                                            <p class="empty-state-judul">Belum ada kuota</p>
+                                            <p class="empty-state-teks">Tetapkan kuota lewat form di samping atau ubah saringan gunung.</p>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php else: ?>
@@ -347,8 +362,8 @@ require_once __DIR__ . '/../includes/header.php';
                                     <tr>
                                         <td style="white-space:nowrap"><?= e(tanggal_indo((string) $k['tanggal'])) ?></td>
                                         <td>
-                                            <span class="d-block fw-semibold" style="font-size:.85rem"><?= e((string) $k['jalur_nama']) ?></span>
-                                            <span class="text-muted-muncak" style="font-size:.76rem"><?= e((string) $k['gunung_nama']) ?></span>
+                                            <span class="d-block fw-semibold text-sm"><?= e((string) $k['jalur_nama']) ?></span>
+                                            <span class="text-muted-muncak text-2xs"><?= e((string) $k['gunung_nama']) ?></span>
                                         </td>
                                         <td class="text-end"><?= e((string) $k['kuota_maks']) ?></td>
                                         <td class="text-end"><?= e((string) $terpakai) ?></td>
@@ -361,9 +376,10 @@ require_once __DIR__ . '/../includes/header.php';
                                             </span>
                                         </td>
                                         <td class="text-end">
-                                            <div class="d-inline-flex gap-1">
+                                            <div class="table-aksi">
                                                 <a class="btn btn-sm btn-outline-secondary"
-                                                   href="<?= e(base_url('admin/kuota.php?edit=' . (int) $k['id'])) ?>">
+                                                   href="<?= e(base_url('admin/kuota.php?edit=' . (int) $k['id'])) ?>"
+                                                   title="Ubah kuota" aria-label="Ubah kuota <?= e((string) $k['jalur_nama']) ?> tanggal <?= e(tanggal_indo((string) $k['tanggal'])) ?>">
                                                     <i class="ri-pencil-line"></i>
                                                 </a>
                                                 <form method="post" action="<?= e(base_url('admin/kuota.php')) ?>" class="m-0">
@@ -385,6 +401,15 @@ require_once __DIR__ . '/../includes/header.php';
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="daftar-kaki">
+                    <p class="text-muted-muncak mb-0 text-2xs">
+                        Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> jadwal kuota.
+                    </p>
+                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($filterGunung): string {
+                        return url_halaman('admin/kuota.php', ['gunung' => $filterGunung], $ke);
+                    }, 'Halaman daftar kuota'); ?>
                 </div>
             </div>
 

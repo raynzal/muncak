@@ -19,6 +19,21 @@ $ringkasan = [
     'booking' => (int) $pdo->query("SELECT COUNT(*) FROM booking WHERE status = 'menunggu'")->fetchColumn(),
 ];
 
+// Pusat "perlu tindakan" pengganti notifikasi email/WhatsApp otomatis:
+// hal yang menunggu admin terlihat begitu dashboard dibuka.
+$perluTindakan = ['bayar' => 0, 'dokumen' => 0];
+
+try {
+    $perluTindakan['bayar'] = (int) $pdo->query(
+        "SELECT COUNT(*) FROM pembayaran WHERE status = 'menunggu' AND bukti_file IS NOT NULL"
+    )->fetchColumn();
+    $perluTindakan['dokumen'] = (int) $pdo->query(
+        "SELECT COUNT(*) FROM dokumen WHERE status = 'menunggu'"
+    )->fetchColumn();
+} catch (Throwable $e) {
+    error_log('[MUNCAK][DASHBOARD] ' . $e->getMessage());
+}
+
 $page_title = 'Dashboard Admin';
 $layout     = 'admin';
 
@@ -30,7 +45,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1">Dashboard</h1>
-                <p class="section-title mb-0 text-muted-muncak" style="font-size:1rem;font-weight:400">
+                <p class="section-title mb-0 text-muted-muncak"  style="font-weight:400">
                     Selamat datang, <?= e($admin['nama_lengkap'] ?: $admin['username']) ?>.
                 </p>
             </div>
@@ -38,6 +53,30 @@ require_once __DIR__ . '/../includes/header.php';
                 <i class="ri-shield-user-line me-1"></i><?= e($admin['role']) ?>
             </span>
         </div>
+
+        <?php if ($perluTindakan['bayar'] > 0 || $perluTindakan['dokumen'] > 0): ?>
+            <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                    <strong class="d-block mb-1">Perlu tindakan</strong>
+                    <span  class="text-sm">
+                        <?= (int) $perluTindakan['bayar'] ?> bukti pembayaran dan
+                        <?= (int) $perluTindakan['dokumen'] ?> dokumen pendaki menunggu pemeriksaan.
+                    </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <?php if ($perluTindakan['bayar'] > 0): ?>
+                        <a class="btn btn-sm btn-muncak" href="<?= e(base_url('admin/pembayaran.php')) ?>">
+                            <i class="ri-wallet-3-line me-1"></i>Periksa pembayaran
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($perluTindakan['dokumen'] > 0): ?>
+                        <a class="btn btn-sm btn-outline-secondary" href="<?= e(base_url('admin/dokumen.php')) ?>">
+                            <i class="ri-folder-shield-2-line me-1"></i>Periksa dokumen
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <div class="row g-3 g-lg-4 mb-4">
             <div class="col-6 col-lg-3">
@@ -70,7 +109,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="col-lg-8">
                 <div class="card-muncak">
                     <h2 class="h5 mb-3">Langkah berikutnya</h2>
-                    <ol class="mb-0 ps-3 text-muted-muncak" style="font-size:.95rem">
+                    <ol class="mb-0 ps-3 text-muted-muncak text-md" >
                         <li class="mb-2">Tambahkan data gunung dan jalur pendakian.</li>
                         <li class="mb-2">Tetapkan kuota per jalur dan tanggal.</li>
                         <li class="mb-0">Periksa booking yang masuk, lalu verifikasi dokumen.</li>
@@ -85,6 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/jalur.php')) ?>"><i class="ri-signpost-line me-2"></i>Jalur</a>
                         <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/kuota.php')) ?>"><i class="ri-calendar-check-line me-2"></i>Kuota</a>
                         <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/booking.php')) ?>"><i class="ri-file-list-3-line me-2"></i>Booking</a>
+                        <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/pembayaran.php')) ?>"><i class="ri-wallet-3-line me-2"></i>Pembayaran</a>
                         <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/dokumen.php')) ?>"><i class="ri-folder-shield-2-line me-2"></i>Dokumen</a>
                         <a class="btn btn-sm btn-outline-secondary text-start" href="<?= e(base_url('admin/laporan.php')) ?>"><i class="ri-bar-chart-box-line me-2"></i>Laporan</a>
                     </div>

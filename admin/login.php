@@ -7,7 +7,7 @@
  *  - Pesan error generik (tidak membocorkan username valid/tidak).
  *  - Password diverifikasi dengan password_verify().
  *  - session_regenerate_id(true) setelah login (cegah session fixation).
- *  - Jeda bertingkat + batas percobaan per session (anti tebak password).
+ *  - Jeda bertingkat + batas percobaan per username + IP di storage/login/.
  */
 
 require_once __DIR__ . '/../includes/functions.php';
@@ -136,9 +136,6 @@ require_once __DIR__ . '/../includes/header.php';
                     </form>
                 </div>
 
-                <p class="text-center small text-muted-muncak mt-3 mb-0">
-                    Belum ada akun admin? Jalankan pembuat akun sekali pakai.
-                </p>
             </div>
         </div>
     </div>

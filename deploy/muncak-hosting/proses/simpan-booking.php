@@ -32,6 +32,14 @@ function booking_gagal(array $errors, array $old): void
 }
 
 // ---------------------------------------------------------------------------
+// Pembatasan laju per alamat IP (maks 8 kiriman / 15 menit)
+// ---------------------------------------------------------------------------
+$sisaLaju = ratelimit('booking|' . rate_ip(), RATE_BOOKING);
+if ($sisaLaju > 0) {
+    booking_gagal([rate_pesan($sisaLaju)], []);
+}
+
+// ---------------------------------------------------------------------------
 // Token idempotensi (cegah submit ganda)
 // ---------------------------------------------------------------------------
 $token = (string) input('token_submit', '');
@@ -276,6 +284,9 @@ try {
     ]);
 
     $bookingId = (int) $pdo->lastInsertId();
+
+    // Riwayat status: baris pertama menandai pemesanan dibuat oleh pemesan.
+    riwayat_status_catat($pdo, $bookingId, null, 'menunggu', 'pemesan', null, 'Pemesanan dibuat');
 
     // 5) Simpan peserta.
     $insPeserta = $pdo->prepare(

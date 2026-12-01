@@ -1016,6 +1016,78 @@ a {
     border: 1px solid var(--muncak-pasir-tua);
 }
 
+/* --- Skala tipografi util (ganti style font-size inline) ---------------- */
+
+.text-2xs { font-size: .72rem; }
+.text-xs  { font-size: .78rem; }
+.text-sm  { font-size: .85rem; }
+.text-md  { font-size: .92rem; }
+.text-lg  { font-size: 1.05rem; }
+
+/* --- Aksi tabel & paginasi ---------------------------------------------- */
+
+.table-aksi {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: .25rem;
+    justify-content: flex-end;
+}
+
+.daftar-kaki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin-top: .75rem;
+}
+
+.pagination .page-link {
+    color: var(--muncak-hutan);
+    border-color: var(--muncak-pasir-tua);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--muncak-hutan);
+    border-color: var(--muncak-hutan);
+    color: #fff;
+}
+
+.pagination .page-link:hover {
+    color: var(--muncak-hutan);
+    background-color: var(--muncak-pasir);
+}
+
+/* --- Keadaan kosong tabel admin ----------------------------------------- */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: 2.25rem 1rem;
+    text-align: center;
+    color: var(--muncak-abu);
+}
+
+.empty-state > i {
+    font-size: 1.9rem;
+    color: var(--muncak-moss);
+    margin-bottom: .35rem;
+}
+
+.empty-state-judul {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--muncak-tinta);
+}
+
+.empty-state-teks {
+    margin: 0;
+    font-size: .82rem;
+}
+
 /* --- Kartu gunung (publik) ---------------------------------------------- */
 
 .filter-chips {
@@ -1112,6 +1184,12 @@ a {
 }
 
 .gunung-meta {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+    line-height: 1.3;
     font-size: .82rem;
     color: var(--muncak-abu);
 }
@@ -1320,6 +1398,15 @@ body > main {
     line-height: 1.1;
 }
 
+.kode-booking--kecil {
+    font-size: 1.4rem;
+}
+
+.icon-kosong {
+    font-size: 2rem;
+    color: var(--muncak-abu);
+}
+
 .label-kecil {
     display: block;
     font-size: .72rem;
@@ -1479,6 +1566,74 @@ body > main {
 
 .bukti-status .alert {
     margin-bottom: 0;
+}
+
+/* --- Riwayat status (halaman pemesan & admin) --------------------------- */
+
+.riwayat-ringkas {
+    padding-top: .75rem;
+    border-top: 1px dashed var(--muncak-pasir-tua);
+}
+
+.riwayat-status {
+    position: relative;
+    margin: .5rem 0 0;
+    padding: 0 0 0 1rem;
+    list-style: none;
+    border-left: 2px solid var(--muncak-pasir-tua);
+}
+
+.riwayat-status li {
+    position: relative;
+    padding-bottom: .8rem;
+}
+
+.riwayat-status li:last-child {
+    padding-bottom: 0;
+}
+
+.riwayat-status li::before {
+    content: "";
+    position: absolute;
+    top: .35rem;
+    left: calc(-1rem - 5px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-fill);
+}
+
+/* --- Instruksi pembayaran ---------------------------------------------- */
+
+.pembayaran-instruksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .9rem;
+    margin: .35rem 0 .75rem;
+}
+
+.pembayaran-baris {
+    flex: 1 1 13rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--muncak-pasir-tua);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.pembayaran-baris strong {
+    display: block;
+    font-size: .95rem;
+    letter-spacing: .02em;
+}
+
+/* Tautan aksen di dalam panel putih admin (kontras terjaga). */
+.admin-link {
+    color: var(--accent-strong);
+}
+
+.admin-link:hover,
+.admin-link:focus-visible {
+    color: var(--accent-fill-hover);
 }
 
 .bukti-footer {
@@ -1794,7 +1949,13 @@ body > main {
 }
 
 .peta-sketsa .peta-pin:focus {
+    /* Isyarat fokus harus terlihat: cincin luar, bukan outline yang dibuang. */
     outline: none;
+}
+
+.peta-sketsa .peta-pin:focus circle {
+    stroke: #ffd8a8;
+    stroke-width: 5;
 }
 
 .peta-pin-nomor {

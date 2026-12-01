@@ -44,9 +44,10 @@ Sisa: status di database tetap `menunggu` sampai admin menandainya (tidak ada cr
 `@`, TAB, atau CR; dipakai pada semua kolom ekspor `admin/laporan.php`.
 
 ### A5. ~~Role admin belum dipakai~~ — SELESAI
-Kolom `admin.role` hanya **ditampilkan** (dashboard), tidak membatasi apa pun.
-Semua admin bisa mengubah semuanya (termasuk menurunkan kuota, menolak booking).
-**Saran:** terapkan `require_role('superadmin')` pada aksi sensitif.
+Perubahan data induk dibatasi `require_role('superadmin')` pada
+`admin/gunung.php`, `admin/jalur.php`, dan `admin/kuota.php`. Verifikasi
+booking/dokumen/pembayaran dan laporan cukup `require_admin()`, sesuai
+`AGENTS.md` §6. Kolom `admin.role` juga tampil di dashboard dan halaman akun.
 
 ### A6. ~~Belum ada: ganti password, sesi kedaluwarsa~~ — SELESAI (reset lupa password belum)
 Tidak ada halaman ubah password; session tidak punya batas waktu diam;
@@ -91,14 +92,15 @@ karena halaman memakai `style=` inline dan `<script>` inline.
 1. ~~`pages/jalur.php`, `pages/peta.php`, `proses/cek-kuota.php` — **file kosong**
    (0 byte) sisa scaffold.~~ **Sudah diisi**: daftar jalur publik, peta sketsa SVG
    dari koordinat, dan endpoint JSON sisa kuota + tombol "Segarkan".
-2. **Halaman Informasi Keselamatan** — belum dibuat (padahal disebut di analisis).
+2. **Halaman Informasi Keselamatan** — sudah ada di `pages/keselamatan.php`.
 3. ~~**Peta interaktif/statis** — belum; data `latitude`/`longitude` tidak dipakai.~~
    **Sudah ada**: `pages/peta.php` (SVG, tanpa tile eksternal). Koordinat 15 gunung
    sudah diisi dan bisa diubah di Admin → Gunung.
 4. ~~**Halaman 404 kustom**~~ **selesai**: `pages/404.php` + RewriteRule di `.htaccess` (404 terverifikasi). Halaman 500 belum dibuat.
-5. **Pembatalan booking oleh pengunjung** dan **ubah data peserta** — belum.
-6. **Notifikasi/email** — tidak ada (batasan InfinityFree, tetapi belum ada
-   alternatif mis. tautan "salin kode" atau halaman cetak yang menonjol).
+5. ~~**Pembatalan booking oleh pengunjung**~~ **selesai**; **ubah data peserta**
+   oleh admin juga sudah ada di detail booking.
+6. ~~**Notifikasi/email**~~ diganti tautan `wa.me` siap-kirim + panel
+   "Perlu tindakan" di dashboard, tanpa API dan tanpa pengiriman otomatis.
 7. **Multi-bahasa** — tidak perlu untuk expo, catat saja.
 
 ---
@@ -122,17 +124,19 @@ karena halaman memakai `style=` inline dan `<script>` inline.
 
 ## E. UX & aksesibilitas
 
-1. **Tombol ikon tanpa `aria-label`** (mis. aksi setujui/tolak dokumen hanya
-   punya `title`). Pembaca layar tidak membacanya.
-2. **Beberapa `<label>` tidak punya `for`** (blok peserta di form booking).
-3. **`alt` gambar kurang deskriptif** ("Foto Gunung X" sudah ada di detail,
-   kartu daftar memakai `alt=""`).
-4. **Tanpa `width`/`height`** pada `img` → layout bergeser saat gambar dimuat.
+1. ~~**Tombol ikon tanpa `aria-label`**~~ SELESAI: aksi tabel admin sudah
+   memakai `aria-label` yang menyebut objeknya.
+2. ~~**Beberapa `<label>` tidak punya `for`**~~ SELESAI: blok peserta kini
+   memakai id unik dan pasangan `for` (JS ikut memperbarui saat klon).
+3. ~~**`alt` gambar kurang deskriptif**~~ SELESAI ("Foto Gunung X" di detail,
+   kartu daftar memakai alt kosong dekoratif).
+4. ~~**Tanpa `width`/`height`** pada `img`~~ SELESAI pada kartu, pratinjau, dan
+   kredit foto.
 5. **Pesan galat hanya teks**; tidak ada penanda fokus ke field bermasalah.
 6. **Form booking panjang di satu halaman**; belum ada indikator progres/step.
 7. **Tanpa konfirmasi sebelum menutup form** yang sudah terisi.
-8. **Kartu gunung dengan lokasi panjang** (Prau) membungkus 2 baris sehingga
-   tinggi kartu tidak seragam.
+8. ~~**Kartu gunung dengan lokasi panjang**~~ SELESAI: tinggi kartu disamakan
+   dan lokasi dipotong dua baris.
 
 ---
 
@@ -144,7 +148,9 @@ karena halaman memakai `style=` inline dan `<script>` inline.
   `Expires`/`Cache-Control`), jadi setiap muat ulang mengunduh ulang.
 - **Beranda menjalankan 4–5 query per kunjungan** (ringkasan + populer) — wajar,
   tapi belum di-cache.
-- **Daftar booking dibatasi 200 baris** tanpa paginasi/halaman.
+- ~~**Daftar booking dibatasi 200 baris** tanpa paginasi/halaman.~~ SELESAI:
+  daftar booking, pembayaran, dokumen, gunung, jalur, dan kuota kini berpaginasi
+  (25 baris/halaman, parameter `hal` dipertahankan bersama saringan).
 - **Laporan** menghitung agregat dengan subquery per baris kuota; untuk data
   besar bisa lambat (masih aman untuk skala expo).
 
@@ -152,23 +158,26 @@ karena halaman memakai `style=` inline dan `<script>` inline.
 
 ## G. Kesiapan deploy
 
-- **Belum ada paket deploy**: tidak ada ZIP siap unggah, tidak ada panduan
-  urutan "hapus file dev" (`database/seed-admin.php`, `docs/`, `database/*.sql`).
+- **Paket deploy**: `deploy/muncak-hosting/` disalin ulang dari sumber dan
+  `database/seed-admin.php` disertakan untuk instalasi pertama (wajib dihapus
+  setelah akun admin dibuat). ZIP dibuat ulang saat perlu.
 - **Belum ada strategi backup**: tidak ada dokumen cara ekspor DB + folder upload.
 - **Belum diuji di InfinityFree sungguhan** — risiko: perbedaan host DB,
   challenge keamanan, batas ukuran file PHP 1 MB (aman), `.htaccess`.
-- **`README.md` kosong (0 byte)** — tidak ada petunjuk menjalankan proyek.
-- **Tidak ada `robots.txt` / `sitemap.xml`**; halaman konfirmasi sebaiknya
-  `noindex` (sebagian sudah: `kredit` belum, `seed-admin` sudah).
-- **Belum ada `.env`/konfigurasi** selain `config/database.local.php` (sudah benar
-  untuk shared hosting, tetapi jangan sampai ikut ter-commit).
+- ~~**`README.md` kosong (0 byte)**~~ SELESAI: README berisi fitur, instalasi,
+  keamanan, struktur, dan langkah deploy.
+- **`robots.txt` dan `sitemap.php`** sudah ada; halaman konfirmasi/kredit foto
+  sebaiknya `noindex` bila masih terbuka.
+- **Belum ada `.env`**; konfigurasi database cukup satu file,
+  `config/database.php`. Jangan commit setelah mengisi password hosting.
 
 ---
 
 ## H. Pengujian
 
-- **Tidak ada test otomatis** (unit/integration). Semua bukti uji selama ini
-  manual (curl + screenshot).
+- ~~**Tidak ada test otomatis**~~ SELESAI: runner PHP CLI di `tests/run.php`
+  (27 kasus fungsi murni, pembatasan laju, dan pemeriksaan statis berkas).
+  Tidak memakai PHPUnit/Composer/Node/Docker.
 - **Uji beban/race** untuk kuota hanya diuji sekuensial, belum paralel nyata.
 - **Uji responsif** baru 1–2 lebar layar (1440 px) + satu cek 800 px.
 - **Uji aksesibilitas** (kontras, keyboard, screen reader) belum.
@@ -182,18 +191,51 @@ karena halaman memakai `style=` inline dan `<script>` inline.
 1. ~~A3: jangan biarkan `menunggu` kedaluwarsa menahan kuota.~~ SELESAI
 2. ~~A1: batasi percobaan login per akun (bukan per session).~~ SELESAI
 3. ~~B1: tolak konfirmasi bila dokumen wajib belum lengkap.~~ SELESAI
-4. G: paket deploy + langkah hapus file dev + uji di hosting.
-5. Hapus/isi 3 file kosong; isi `README.md`.
+4. G: ~~paket deploy + langkah hapus file dev~~ selesai (uji di hosting belum).
+5. ~~Hapus/isi 3 file kosong; isi `README.md`~~ SELESAI.
 
 **P1 — sebelum expo (penting)**
-6. A2: batas booking aktif per email.
-7. A4: sanitasi CSV.
+6. ~~A2: batas booking aktif per email~~ SELESAI.
+7. ~~A4: sanitasi CSV~~ SELESAI.
 8. ~~B3: pembatalan booking oleh pengunjung~~ SELESAI.
 9. ~~C4: halaman 404~~ SELESAI (500 belum).
-10. E1–E4: ~~aria-label, `width/height`, `alt` deskriptif~~ selesai; sisa: label form yang belum berpasangan.
-11. F: ~~header cache aset~~ selesai (`Expires` + `Cache-Control` + `?v=filemtime`). Kompresi foto belum.
+10. E1–E4: ~~aria-label, `width/height`, `alt` deskriptif, label berpasangan~~ SELESAI.
+11. F: ~~header cache aset~~ selesai (`Expires` + `Cache-Control` + `?v=filemtime`). Kompresi foto sudah (2,0 MB).
 
 **P2 — setelah expo**
-12. A5: pemakaian role, A6: ubah password & batas sesi.
-13. B2/B4/B10: dokumen per peserta, riwayat status, edit peserta.
-14. Peta, informasi keselamatan, paginasi, test otomatis.
+12. ~~A5: pemakaian role, A6: ubah password & batas sesi~~ SELESAI.
+13. ~~B2/B4/B10: dokumen per peserta, riwayat status, edit peserta~~ SELESAI.
+14. ~~Peta, informasi keselamatan, paginasi, test otomatis~~ SELESAI.
+
+---
+
+## Putaran perbaikan pra-deploy (khusus InfinityFree)
+
+Perbaikan yang dikerjakan setelah audit di atas, dengan tujuan situs siap
+diunggah ke hosting gratis:
+
+1. **Aset tanpa CDN.** AOS dipindahkan ke `assets/vendor/aos/` (sebelumnya
+   `unpkg.com`). Header `Content-Security-Policy` ditambahkan di `.htaccess`
+   sehingga skrip/gaya dari domain lain diblokir. Sisa tautan luar hanya
+   atribusi Wikimedia di halaman kredit foto, dan itu tautan biasa, bukan aset.
+2. **`deploy/` tidak lagi dapat diakses publik.** Diblokir lewat
+   `RewriteRule ^deploy(/|$) - [F,L]` di root dan `deploy/.htaccess`; folder
+   salinan juga masuk `.gitignore`.
+3. **Pembatasan laju per IP** untuk request publik yang sebelumnya terbuka:
+   booking (8 / 15 menit), cek kuota (45 / 10 menit), pencarian kode booking
+   (15 / 15 menit), unggah dokumen (20 / 15 menit). Status disimpan di
+   `storage/rate/`, bukan session.
+4. **Bobot aset.** Foto gunung diperkecil ke maksimal 1200 px dan disimpan
+   ulang: 8,6 MB menjadi 2,0 MB. `assets/img/Landingpage.png` (992 KB, tidak
+   pernah dipakai di kode) dihapus. Alat bantu: `scripts/optimalkan-gambar.php`.
+5. **Favicon** dibuat lokal di `assets/icons/` (`scripts/buat-favicon.php`),
+   sehingga browser tidak lagi meminta `/favicon.ico` yang 404.
+6. **Fokus keyboard pada peta.** `.peta-pin:focus` tidak lagi menghapus
+   indikator fokus tanpa pengganti: pin mendapat cincin luar.
+7. **Atribut gambar** pada daftar kredit foto kini memuat `width`/`height` dan
+   `decoding="async"` untuk mencegah pergeseran tata letak.
+
+Sisa yang belum dikerjakan (bukan penghalang deploy): pemecahan
+`includes/functions.php` yang masih besar dan reset password admin lewat email
+(tidak mungkin tanpa `mail()` di InfinityFree). Test otomatis sudah ada di
+`tests/run.php`.

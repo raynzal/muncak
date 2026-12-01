@@ -176,7 +176,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                             <div>
                                 <h2 class="h5 mb-1"><?= e((string) $jalurDipilih['gunung_nama']) ?></h2>
-                                <p class="text-muted-muncak mb-0" style="font-size:.9rem">
+                                <p class="text-muted-muncak mb-0 text-md" >
                                     <?= e((string) $jalurDipilih['nama']) ?> &middot; <?= e(tanggal_indo($hasil['tanggal'], true)) ?>
                                 </p>
                             </div>
@@ -213,7 +213,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
 
                         <?php if (!empty($hasil['catatan'])): ?>
-                            <p class="text-muted-muncak mt-3 mb-0" style="font-size:.85rem">
+                            <p class="text-muted-muncak mt-3 mb-0 text-sm" >
                                 <i class="ri-information-line me-1"></i><?= e((string) $hasil['catatan']) ?>
                             </p>
                         <?php endif; ?>
@@ -222,14 +222,14 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
                             <div>
-                                <p class="mb-0 text-muted-muncak" style="font-size:.85rem" id="sisaKuotaTeks">
+                                <p class="mb-0 text-muted-muncak text-sm"  id="sisaKuotaTeks">
                                     <?php if ($penuh): ?>
                                         Pendaftaran untuk tanggal ini belum bisa dilakukan.
                                     <?php else: ?>
                                         Masih tersedia <?= e((string) $hasil['sisa']) ?> tempat.
                                     <?php endif; ?>
                                 </p>
-                                <p class="mb-0 text-muted-muncak" style="font-size:.78rem" id="sisaKuotaWaktu">
+                                <p class="mb-0 text-muted-muncak text-xs"  id="sisaKuotaWaktu">
                                     Data kuota saat halaman dimuat.
                                 </p>
                             </div>
@@ -256,7 +256,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <div>
                             <i class="ri-calendar-check-line fs-2 text-muted-muncak d-block mb-2"></i>
                             <p class="mb-1">Sisa kuota akan tampil di sini.</p>
-                            <p class="text-muted-muncak mb-0" style="font-size:.88rem">
+                            <p class="text-muted-muncak mb-0 text-sm" >
                                 Pilih gunung, jalur, dan tanggal pendakian.
                             </p>
                         </div>

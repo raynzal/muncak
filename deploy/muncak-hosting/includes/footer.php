@@ -41,7 +41,7 @@
 
 <script src="<?= e(base_url('assets/vendor/bootstrap/bootstrap.bundle.min.js')) ?>"></script>
 <?php if (($layout ?? 'public') === 'public'): ?>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="<?= e(base_url('assets/vendor/aos/aos.js')) ?>"></script>
 <script>
     if (typeof AOS !== 'undefined') {
         AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic' });

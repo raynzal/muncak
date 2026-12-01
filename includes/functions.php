@@ -183,6 +183,60 @@ function redirect(string $path, int $code = 302): void
 }
 
 // ---------------------------------------------------------------------------
+// Paginasi daftar admin
+// ---------------------------------------------------------------------------
+
+/**
+ * URL halaman daftar dengan mempertahankan parameter saringan yang sedang aktif.
+ *
+ * @param array<string, scalar|null> $query
+ */
+function url_halaman(string $path, array $query, int $halaman): string
+{
+    unset($query['hal']);
+    $query['hal'] = (string) max(1, $halaman);
+    $query = array_filter(
+        $query,
+        static fn ($v): bool => $v !== null && $v !== '' && $v !== 0 && $v !== '0'
+    );
+
+    return base_url($path . '?' . http_build_query($query));
+}
+
+/**
+ * Cetak navigasi paginasi. Tidak mencetak apa pun bila hanya ada satu halaman.
+ *
+ * @param callable(int):string $tautan
+ */
+function render_paginasi(int $halaman, int $totalHalaman, callable $tautan, string $label = 'Halaman daftar'): void
+{
+    if ($totalHalaman <= 1) {
+        return;
+    }
+
+    $halaman = max(1, min($halaman, $totalHalaman));
+    $dari    = max(1, $halaman - 2);
+    $sampai  = min($totalHalaman, $dari + 4);
+    $dari    = max(1, $sampai - 4);
+
+    echo '<nav aria-label="' . e($label) . '">';
+    echo '<ul class="pagination pagination-sm mb-0">';
+    echo '<li class="page-item ' . ($halaman <= 1 ? 'disabled' : '') . '">';
+    echo '<a class="page-link" href="' . e($tautan(max(1, $halaman - 1))) . '">Sebelumnya</a></li>';
+
+    for ($i = $dari; $i <= $sampai; $i++) {
+        echo '<li class="page-item ' . ($i === $halaman ? 'active' : '') . '">';
+        echo '<a class="page-link" href="' . e($tautan($i)) . '"'
+            . ($i === $halaman ? ' aria-current="page"' : '') . '>'
+            . e((string) $i) . '</a></li>';
+    }
+
+    echo '<li class="page-item ' . ($halaman >= $totalHalaman ? 'disabled' : '') . '">';
+    echo '<a class="page-link" href="' . e($tautan(min($totalHalaman, $halaman + 1))) . '">Berikutnya</a></li>';
+    echo '</ul></nav>';
+}
+
+// ---------------------------------------------------------------------------
 // Autentikasi admin (gerbang dipakai di setiap halaman admin)
 // ---------------------------------------------------------------------------
 
@@ -406,6 +460,166 @@ function login_state_reset(string $kunci): void
 }
 
 // ---------------------------------------------------------------------------
+// Pembatasan laju request publik (disimpan di berkas, bukan di session)
+// ---------------------------------------------------------------------------
+
+/** Folder penyimpanan status pembatasan laju. */
+function rate_dir(): string
+{
+    $dir = APP_ROOT . '/storage/rate';
+
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+
+    return $dir;
+}
+
+/**
+ * Alamat IP pengunjung untuk kunci pembatasan.
+ * Hanya REMOTE_ADDR: header X-Forwarded-* bisa dipalsukan pengunjung.
+ */
+function rate_ip(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+
+    return $ip === '' ? 'tanpa-ip' : $ip;
+}
+
+/**
+ * Baca catatan laju untuk satu kunci.
+ *
+ * @return array{hit:int[],kunci:int}
+ */
+function rate_baca(string $kunci): array
+{
+    $path = rate_dir() . '/' . hash('sha256', $kunci) . '.json';
+
+    if (!is_file($path)) {
+        return ['hit' => [], 'kunci' => 0];
+    }
+
+    $isi = @file_get_contents($path);
+    if ($isi === false || $isi === '') {
+        return ['hit' => [], 'kunci' => 0];
+    }
+
+    $data = json_decode($isi, true);
+    if (!is_array($data)) {
+        return ['hit' => [], 'kunci' => 0];
+    }
+
+    return [
+        'hit'   => array_map('intval', (array) ($data['hit'] ?? [])),
+        'kunci' => (int) ($data['kunci'] ?? 0),
+    ];
+}
+
+/**
+ * Tulis catatan laju secara atomik.
+ *
+ * @param array{hit:int[],kunci:int} $state
+ */
+function rate_tulis(string $kunci, array $state): void
+{
+    $path = rate_dir() . '/' . hash('sha256', $kunci) . '.json';
+    $isi  = json_encode([
+        'hit'   => array_values($state['hit']),
+        'kunci' => (int) $state['kunci'],
+    ], JSON_UNESCAPED_SLASHES);
+
+    if ($isi === false) {
+        return;
+    }
+
+    $sementara = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (@file_put_contents($sementara, $isi, LOCK_EX) === false) {
+        return;
+    }
+
+    @chmod($sementara, 0640);
+    if (!@rename($sementara, $path)) {
+        @unlink($sementara);
+    }
+
+    // Bersihkan berkas lama sesekali (tanpa cron).
+    if (random_int(1, 40) === 1) {
+        $batas = time() - 86400;
+        foreach ((array) glob(rate_dir() . '/*.json') as $berkas) {
+            if (is_file($berkas) && @filemtime($berkas) < $batas) {
+                @unlink($berkas);
+            }
+        }
+    }
+}
+
+/**
+ * Catat satu request dan tentukan apakah masih boleh lanjut.
+ *
+ * @param array{maks:int,jendela:int,kunci:int} $aturan
+ * @return int 0 bila boleh lanjut; selain itu sisa detik penguncian.
+ */
+function ratelimit(string $kunci, array $aturan): int
+{
+    $maks     = max(1, (int) ($aturan['maks'] ?? 60));
+    $jendela  = max(1, (int) ($aturan['jendela'] ?? 600));
+    $kunciDet = max(1, (int) ($aturan['kunci'] ?? 300));
+
+    $lockPath = rate_dir() . '/' . hash('sha256', $kunci) . '.lock';
+    $fh = @fopen($lockPath, 'c');
+    if ($fh === false) {
+        return 60;
+    }
+
+    if (!flock($fh, LOCK_EX)) {
+        fclose($fh);
+        return 60;
+    }
+
+    try {
+        $state = rate_baca($kunci);
+        $now   = time();
+
+        $sisa = max(0, (int) $state['kunci'] - $now);
+        if ($sisa > 0) {
+            return $sisa;
+        }
+
+        $mulai = $now - $jendela;
+        $hit   = array_values(array_filter(
+            $state['hit'],
+            static fn (int $t): bool => $t >= $mulai
+        ));
+
+        if (count($hit) >= $maks) {
+            $sampai = $now + $kunciDet;
+            rate_tulis($kunci, ['hit' => $hit, 'kunci' => $sampai]);
+
+            return $sampai - $now;
+        }
+
+        $hit[] = $now;
+        rate_tulis($kunci, ['hit' => $hit, 'kunci' => 0]);
+
+        return 0;
+    } finally {
+        flock($fh, LOCK_UN);
+        fclose($fh);
+    }
+}
+
+/**
+ * Pesan ramah untuk pengunjung yang terkena pembatasan laju.
+ */
+function rate_pesan(int $sisaDetik): string
+{
+    $menit = max(1, (int) ceil($sisaDetik / 60));
+
+    return 'Terlalu banyak permintaan dari jaringan ini. Coba lagi dalam '
+        . $menit . ' menit.';
+}
+
+// ---------------------------------------------------------------------------
 // Booking
 // ---------------------------------------------------------------------------
 
@@ -536,6 +750,261 @@ function pesan_unggah_dokumen(string $jenis, array $kurang): string
     }
 
     return $pesan . ' Masih perlu: ' . implode(', ', array_values($kurang)) . '.';
+}
+
+// ---------------------------------------------------------------------------
+// Riwayat perubahan status booking
+// ---------------------------------------------------------------------------
+
+/**
+ * Mencatat satu perubahan status booking ke booking_status_log.
+ *
+ * Sengaja tidak melempar error: bila tabel migrasi belum diimpor, booking
+ * tetap bisa diproses dan kejadiannya hanya masuk error_log.
+ */
+function riwayat_status_catat(
+    PDO $pdo,
+    int $bookingId,
+    ?string $dari,
+    string $ke,
+    string $aktor = 'sistem',
+    ?int $adminId = null,
+    ?string $alasan = null
+): void {
+    if ($bookingId <= 0 || !isset(BOOKING_LABEL[$ke])) {
+        return;
+    }
+
+    if (!in_array($aktor, ['sistem', 'pemesan', 'admin'], true)) {
+        $aktor = 'sistem';
+    }
+
+    try {
+        $stmt = $pdo->prepare(
+            'INSERT INTO booking_status_log (booking_id, status_dari, status_ke, alasan, aktor, admin_id)
+             VALUES (?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $bookingId,
+            $dari !== null && isset(BOOKING_LABEL[$dari]) ? $dari : null,
+            $ke,
+            $alasan === null || $alasan === '' ? null : mb_substr($alasan, 0, 255),
+            $aktor,
+            $adminId !== null && $adminId > 0 ? $adminId : null,
+        ]);
+    } catch (Throwable $e) {
+        error_log('[MUNCAK][RIWAYAT] ' . $e->getMessage());
+    }
+}
+
+/**
+ * Riwayat status sebuah booking, terlama lebih dulu.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function riwayat_status_ambil(PDO $pdo, int $bookingId): array
+{
+    try {
+        $stmt = $pdo->prepare(
+            'SELECT l.*, a.nama_lengkap AS admin_nama
+               FROM booking_status_log l
+               LEFT JOIN admin a ON a.id = l.admin_id
+              WHERE l.booking_id = ?
+              ORDER BY l.created_at ASC, l.id ASC'
+        );
+        $stmt->execute([$bookingId]);
+
+        return $stmt->fetchAll();
+    } catch (Throwable $e) {
+        error_log('[MUNCAK][RIWAYAT] ' . $e->getMessage());
+
+        return [];
+    }
+}
+
+/**
+ * Label pelaku perubahan status untuk tampilan riwayat.
+ */
+function label_aktor_status(string $aktor, ?string $adminNama = null): string
+{
+    return match ($aktor) {
+        'pemesan' => 'Pemesan',
+        'admin'   => 'Admin' . ($adminNama ? ' (' . $adminNama . ')' : ''),
+        default   => 'Sistem',
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Pembayaran
+// ---------------------------------------------------------------------------
+
+/** Folder bukti bayar, relatif terhadap root proyek. */
+const PEMBAYARAN_REL = 'uploads/bukti-bayar';
+
+/** Direktori fisik bukti bayar. */
+function pembayaran_dir(): string
+{
+    return APP_ROOT . '/' . PEMBAYARAN_REL;
+}
+
+/**
+ * Instruksi pembayaran sudah diatur pengelola?
+ * Rekening contoh yang masih berawalan "ISI-" tidak dianggap siap.
+ */
+function pembayaran_siap(): bool
+{
+    if (!PEMBAYARAN_AKTIF) {
+        return false;
+    }
+
+    foreach (PEMBAYARAN_REKENING as $rek) {
+        $nomor = (string) ($rek['nomor'] ?? '');
+        if ($nomor !== '' && !str_starts_with($nomor, 'ISI-')) {
+            return true;
+        }
+    }
+
+    return PEMBAYARAN_QRIS_LABEL !== '';
+}
+
+/**
+ * Total tagihan untuk satu booking. null bila nominal belum ditetapkan.
+ */
+function nominal_pembayaran(int $jumlahPeserta): ?int
+{
+    $perOrang = (int) PEMBAYARAN_NOMINAL_PER_ORANG;
+
+    return $perOrang > 0 ? $perOrang * max(1, $jumlahPeserta) : null;
+}
+
+/** Rupiah tanpa desimal: Rp 75.000 */
+function rupiah(?int $nominal): string
+{
+    if ($nominal === null) {
+        return 'belum ditetapkan';
+    }
+
+    return 'Rp ' . number_format($nominal, 0, ',', '.');
+}
+
+/**
+ * Catatan pembayaran sebuah booking, atau null bila belum ada.
+ */
+function pembayaran_ambil(PDO $pdo, int $bookingId): ?array
+{
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM pembayaran WHERE booking_id = ? LIMIT 1');
+        $stmt->execute([$bookingId]);
+
+        return $stmt->fetch() ?: null;
+    } catch (Throwable $e) {
+        error_log('[MUNCAK][BAYAR] ' . $e->getMessage());
+
+        return null;
+    }
+}
+
+function label_status_pembayaran(?string $status): string
+{
+    return match ($status) {
+        'menunggu' => 'Menunggu pemeriksaan',
+        'diterima' => 'Pembayaran diterima',
+        'ditolak'  => 'Bukti ditolak',
+        default    => 'Belum ada bukti bayar',
+    };
+}
+
+function badge_status_pembayaran(?string $status): string
+{
+    return match ($status) {
+        'menunggu' => 'text-bg-warning',
+        'diterima' => 'text-bg-success',
+        'ditolak'  => 'text-bg-danger',
+        default    => 'text-bg-light border',
+    };
+}
+
+/**
+ * Batas waktu pembayaran (timestamp) untuk sebuah booking.
+ */
+function pembayaran_batas(?array $booking): ?int
+{
+    if ($booking === null || empty($booking['created_at'])) {
+        return null;
+    }
+
+    $dibuat = strtotime((string) $booking['created_at']);
+
+    return $dibuat === false ? null : $dibuat + ((int) PEMBAYARAN_BATAS_JAM * 3600);
+}
+
+/**
+ * Apakah batas waktu pembayaran sudah lewat tanpa bukti diterima.
+ */
+function pembayaran_terlambat(?array $booking, ?array $pembayaran): bool
+{
+    if (($pembayaran['status'] ?? '') === 'diterima') {
+        return false;
+    }
+
+    $batas = pembayaran_batas($booking);
+
+    return $batas !== null && time() > $batas;
+}
+
+// ---------------------------------------------------------------------------
+// Notifikasi tanpa API (tautan wa.me)
+// ---------------------------------------------------------------------------
+
+/**
+ * Tautan wa.me dari nomor Indonesia apa pun bentuknya (08xx, 62xx, +62xx).
+ * Tidak memakai API atau API key: hanya alamat publik yang dibuka pengunjung.
+ */
+function wa_tautan(?string $telepon, string $pesan = ''): ?string
+{
+    $angka = preg_replace('/\D/', '', (string) $telepon) ?? '';
+
+    if ($angka === '') {
+        return null;
+    }
+
+    if (str_starts_with($angka, '0')) {
+        $angka = '62' . substr($angka, 1);
+    } elseif (str_starts_with($angka, '8')) {
+        $angka = '62' . $angka;
+    }
+
+    if (!str_starts_with($angka, '62') || strlen($angka) < 10 || strlen($angka) > 15) {
+        return null;
+    }
+
+    $url = 'https://wa.me/' . $angka;
+
+    return $pesan === '' ? $url : $url . '?text=' . rawurlencode($pesan);
+}
+
+/**
+ * Ringkasan booking siap kirim ke WhatsApp pengelola/pendaki.
+ * Tanpa argumen status yang berlebihan agar pesan tetap pendek.
+ */
+function wa_pesan_booking(array $booking): string
+{
+    $baris = [
+        'Halo, saya ingin menanyakan pemesanan pendakian:',
+        '',
+        'Kode: ' . (string) ($booking['kode_booking'] ?? '-'),
+        'Gunung: ' . (string) ($booking['gunung_nama'] ?? '-'),
+        'Jalur: ' . (string) ($booking['jalur_nama'] ?? '-'),
+        'Tanggal: ' . tanggal_indo((string) ($booking['tanggal'] ?? '')),
+        'Peserta: ' . (int) ($booking['jumlah_peserta'] ?? 0) . ' orang',
+        'Status: ' . label_status_booking((string) ($booking['status'] ?? '')),
+    ];
+
+    if (!empty($booking['nomor_simaksi'])) {
+        $baris[] = 'SIMAKSI: ' . (string) $booking['nomor_simaksi'];
+    }
+
+    return implode("\n", $baris);
 }
 
 // ---------------------------------------------------------------------------

@@ -77,7 +77,7 @@ Website harus dapat:
 - Jangan membuat database, tabel, atau mengimpor SQL tanpa persetujuan.
 - Jangan mengubah MySQL tanpa persetujuan.
 - Jangan menulis query sebelum skema ditetapkan.
-- `config/database.php` tetap kosong sampai tahap database dimulai.
+- `config/database.php` adalah satu-satunya file konfigurasi database.
 - Konfigurasi database harus terpusat pada satu file konfigurasi.
 - Akses database wajib menggunakan PDO dengan prepared statements.
 
@@ -153,7 +153,7 @@ Batasan yang WAJIB dipatuhi saat menulis kode:
 - Web root hosting adalah `htdocs`; struktur folder di bagian 10 dipakai apa
   adanya di dalam `htdocs`.
 - Host database BUKAN `localhost` (mis. `sqlXXX.infinityfree.com`); kredensial
-  hanya ada di `config/database.local.php`.
+  hanya ada di `config/database.php` dan diedit langsung di hosting.
 - Batas file hosting: PHP/HTML/JS ≤ 1 MB, `.htaccess` ≤ 10 kB, file lain ≤ 10 MB.
 - SSL wajib aktif; flag cookie `Secure` mengikuti deteksi HTTPS.
 - Situs hanya diakses lewat browser (sistem keamanan InfinityFree memblokir

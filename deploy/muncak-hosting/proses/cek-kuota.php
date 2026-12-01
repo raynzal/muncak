@@ -39,6 +39,12 @@ if (!$waktu instanceof DateTime || $waktu->format('Y-m-d') !== $tanggal) {
     jawab_json(['ok' => false, 'pesan' => 'Format tanggal harus YYYY-MM-DD.'], 400);
 }
 
+// Pembatasan laju: endpoint ini dipanggil berkali-kali oleh halaman cek kuota.
+$sisaLaju = ratelimit('cek-kuota|' . rate_ip(), RATE_CEK_KUOTA);
+if ($sisaLaju > 0) {
+    jawab_json(['ok' => false, 'pesan' => rate_pesan($sisaLaju)], 429);
+}
+
 $pdo = db_soft();
 if ($pdo === null) {
     jawab_json(['ok' => false, 'pesan' => 'Data kuota sedang tidak dapat diakses.'], 503);

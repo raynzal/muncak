@@ -1,0 +1,15 @@
+# ============================================================
+# MUNCAK — Folder paket deploy (bukan bagian situs).
+#
+# Isi folder ini adalah salinan aplikasi untuk diunggah ke hosting.
+# Tidak boleh dapat diakses lewat browser dari instalasi lokal XAMPP.
+# Aturan yang sama juga ada di .htaccess root: RewriteRule ^deploy(/|$) - [F,L]
+# ============================================================
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

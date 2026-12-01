@@ -111,7 +111,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($gunung['persyaratan'])): ?>
                     <h2 data-aos="fade-up" class="section-title h5 mt-4 mb-2">Persyaratan pendakian</h2>
                     <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
-                        <p class="mb-0 text-muted-muncak" style="line-height:1.7;font-size:.92rem">
+                        <p class="mb-0 text-muted-muncak text-md"  style="line-height:1.7">
                             <?= nl2br(e((string) $gunung['persyaratan'])) ?>
                         </p>
                     </div>
@@ -119,14 +119,14 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <?php $resmi = tautan_resmi((string) $gunung['slug']); ?>
                 <?php if ($resmi !== null): ?>
-                    <div data-aos="fade-up" class="alert alert-light border mt-4 mb-0" style="font-size:.88rem">
+                    <div data-aos="fade-up" class="alert alert-light border mt-4 mb-0 text-sm" >
                         <i class="ri-government-line me-1"></i>
                         Informasi dan izin resmi:
                         <a href="<?= e($resmi['url']) ?>" target="_blank" rel="noopener noreferrer nofollow">
                             <?= e($resmi['label']) ?>
                         </a>
                         <?php if ($resmi['catatan'] !== ''): ?>
-                            <span class="d-block text-muted-muncak mt-1" style="font-size:.82rem">
+                            <span class="d-block text-muted-muncak mt-1 text-sm" >
                                 <?= e($resmi['catatan']) ?>
                             </span>
                         <?php endif; ?>
@@ -143,7 +143,7 @@ require_once __DIR__ . '/../includes/header.php';
                              alt="Foto <?= e((string) $gunung['nama']) ?>, <?= e($gunung['provinsi'] ?: 'Indonesia') ?>">
                         <?php $kredit = kredit_foto((string) $gunung['slug']); ?>
                         <?php if ($kredit !== null): ?>
-                            <figcaption class="text-muted-muncak mt-1" style="font-size:.72rem">
+                            <figcaption class="text-muted-muncak mt-1 text-2xs" >
                                 Foto: <?= e($kredit['penulis']) ?>
                                 <?php if (!empty($kredit['halaman'])): ?>
                                     / Wikimedia Commons,
@@ -158,7 +158,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h6 mb-2">Sebelum mendaki</h2>
-                    <ul class="mb-0 ps-3 text-muted-muncak" style="font-size:.9rem;line-height:1.7">
+                    <ul class="mb-0 ps-3 text-muted-muncak text-md"  style="line-height:1.7">
                         <li>Periksa sisa kuota pada tanggal yang dipilih.</li>
                         <li>Siapkan identitas dan surat keterangan sehat.</li>
                         <li>Ikuti arahan petugas basecamp.</li>
@@ -185,7 +185,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <li data-aos="fade-up" data-aos-anchor-placement="top-center" class="jalur-item <?= $j['status'] === 'tutup' ? 'is-tutup' : '' ?>">
                         <div class="jalur-item-head">
                             <span class="jalur-item-name"><?= e((string) $j['nama']) ?></span>
-                            <span class="d-flex flex-wrap gap-2 align-items-center" style="font-size:.78rem">
+                            <span class="d-flex flex-wrap gap-2 align-items-center text-xs" >
                                 <?php if (!empty($j['titik_awal'])): ?>
                                     <span class="badge text-bg-light border">
                                         <i class="ri-map-pin-line me-1"></i><?= e((string) $j['titik_awal']) ?>

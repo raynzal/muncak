@@ -3,7 +3,7 @@
  * MUNCAK — Konfigurasi aplikasi (terpusat).
  *
  * File ini TIDAK menyimpan kredensial. Kredensial database ada di
- * config/database.local.php (tidak di-commit) atau config/database.php.
+ * config/database.php (satu-satunya file konfigurasi database).
  *
  * Portabel: tidak ada absolute path. Semua path diturunkan dari __DIR__.
  */
@@ -77,6 +77,17 @@ define('BOOKING_JEDA_DETIK', 45);
 define('MAX_PESERTA_PER_BOOKING', 10);
 
 // ---------------------------------------------------------------------------
+// Pembatasan laju request publik per alamat IP
+// ---------------------------------------------------------------------------
+// Disimpan di storage/rate/ (bukan session) agar menghapus cookie tidak
+// mengembalikan jatah. maks = jumlah request, jendela = rentang hitung (detik),
+// kunci = lama pemblokiran setelah batas terlampaui (detik).
+define('RATE_BOOKING', ['maks' => 8, 'jendela' => 900, 'kunci' => 900]);
+define('RATE_CEK_KUOTA', ['maks' => 45, 'jendela' => 600, 'kunci' => 300]);
+define('RATE_KONFIRMASI', ['maks' => 15, 'jendela' => 900, 'kunci' => 900]);
+define('RATE_UNGGAH', ['maks' => 20, 'jendela' => 900, 'kunci' => 300]);
+
+// ---------------------------------------------------------------------------
 // Dokumen pendaki
 // ---------------------------------------------------------------------------
 define('DOKUMEN_JENIS', [
@@ -91,6 +102,48 @@ define('DOKUMEN_WAJIB', ['ktp', 'surat_sehat', 'surat_izin']);
 
 // Sesi admin berakhir bila tidak ada aktivitas selama N menit.
 define('SESSION_IDLE_MENIT', 120);
+
+// ---------------------------------------------------------------------------
+// Pembayaran (manual, tanpa payment gateway)
+// ---------------------------------------------------------------------------
+// Hosting gratis memblokir webhook (request mesin ke mesin) dan aturan proyek
+// melarang API key di frontend, jadi pembayaran dicatat sebagai bukti bayar
+// yang diperiksa admin — bukan konfirmasi otomatis dari gateway.
+define('PEMBAYARAN_AKTIF', true);
+
+// Nominal per peserta (Rupiah). 0 = belum ditetapkan pengelola; halaman publik
+// menampilkan "nominal ditetapkan pengelola" dan tidak menebak harga.
+define('PEMBAYARAN_NOMINAL_PER_ORANG', 30000);
+
+// Batas waktu membayar setelah booking dibuat (jam).
+define('PEMBAYARAN_BATAS_JAM', 12);
+
+define('PEMBAYARAN_METODE', [
+    'transfer_bank' => 'Transfer bank',
+    'qris'          => 'QRIS',
+    'e_wallet'      => 'E-wallet (GoPay/OVO/Dana)',
+    'tunai'         => 'Tunai di basecamp',
+]);
+
+// WAJIB diubah sebelum dipakai pendaki. Nilai yang masih berawalan "ISI-"
+// dianggap belum diatur, sehingga instruksi pembayaran disembunyikan dan
+// formulir unggah bukti tidak ditampilkan.
+define('PEMBAYARAN_REKENING', [
+    [
+        'bank'      => 'Transfer Bank',
+        'nomor'     => '9876543456789',
+        'atas_nama' => 'Zall',
+    ],
+]);
+
+// Label untuk pembayaran QRIS (mis. "QRIS basecamp — minta gambar ke petugas").
+define('PEMBAYARAN_QRIS_LABEL', '');
+
+// Nomor WhatsApp pengelola untuk pendaki bertanya (format 08xx / 62xx).
+// Kosong = tautan WhatsApp disembunyikan. Tidak ada API: hanya tautan wa.me.
+define('KONTAK_WA_ADMIN', '');
+
+define('RATE_PEMBAYARAN', ['maks' => 10, 'jendela' => 900, 'kunci' => 600]);
 
 // ---------------------------------------------------------------------------
 // Batas percobaan login admin

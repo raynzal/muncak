@@ -319,7 +319,7 @@ Bila disetujui saat tahap fondasi PHP:
    `password_hash()`. **Tidak** menanam password plaintext di SQL.
 2. **Tidak ada data contoh gunung** di produksi. Data contoh gunung/jalur hanya
    untuk development dan dipisah (`database/seed-contoh.sql`), opsional.
-3. `config/database.php` belum diisi sampai tahap koneksi dimulai.
+3. `config/database.php` berisi koneksi PDO dan satu blok kredensial.
 
 ## 9. Kompatibilitas Deployment
 
@@ -337,4 +337,4 @@ Bila disetujui saat tahap fondasi PHP:
 - [x] Aturan kuota & anti over-booking dinyatakan (agregat + `FOR UPDATE`).
 - [x] DDL portabel tersedia di `database/schema.sql`.
 - [ ] Database & tabel **belum** dibuat (menunggu persetujuan pemilik proyek).
-- [ ] Koneksi `config/database.php` **belum** diisi (tahap berikutnya).
+- [x] Koneksi `config/database.php` sudah diisi dan memakai PDO.

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster A4 — MUNCAK</title>
+<link rel="stylesheet" href="../assets/vendor/remixicon/remixicon.css">
+<style>
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../assets/fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/caveat-latin-700-normal.woff2') format('woff2');
+}
+:root {
+    --hutan: #0b1d12;
+    --hutan-2: #12281a;
+    --pasir: #f6f4ee;
+    --pasir-tua: #e6e1d5;
+    --oranye: #e8862e;
+    --oranye-terang: #f5a75b;
+    --tinta: #16211c;
+    --abu: #5c6a63;
+    --aksen-gelap: #8a4a10;
+}
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #ded9cd;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--tinta);
+}
+.poster {
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    background: var(--pasir);
+    box-shadow: 0 12px 45px rgba(0,0,0,.28);
+    overflow: hidden;
+    position: relative;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+@media print {
+    html, body { background: #fff; }
+    .poster { margin: 0; box-shadow: none; }
+}
+.hero {
+    height: 62mm;
+    position: relative;
+    padding: 9mm 11mm;
+    color: #fff;
+    background-image: linear-gradient(90deg, rgba(11,29,18,.94) 0%, rgba(11,29,18,.72) 52%, rgba(11,29,18,.46) 100%), url('../assets/img/hero-gunung.jpg');
+    background-size: cover;
+    background-position: center 46%;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 7.4pt;
+    font-weight: 600;
+    letter-spacing: .2em;
+}
+.brand i { color: var(--oranye); font-size: 9pt; }
+.hero h1 {
+    font-size: 35pt;
+    line-height: 1;
+    margin: 7mm 0 0;
+    letter-spacing: -.03em;
+}
+.script {
+    font-family: 'Caveat', cursive;
+    font-size: 18pt;
+    color: var(--oranye-terang);
+    margin: 1mm 0 0;
+}
+.lede {
+    max-width: 116mm;
+    margin: 3mm 0 0;
+    font-size: 8pt;
+    line-height: 1.5;
+    color: rgba(255,255,255,.84);
+}
+.chips {
+    position: absolute;
+    right: 11mm;
+    bottom: 8mm;
+    width: 72mm;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+    justify-content: flex-end;
+}
+.chip {
+    font-size: 6.8pt;
+    padding: 1.3mm 2.8mm;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.14);
+}
+.isi { padding: 7mm 11mm 24mm; }
+.kicker {
+    margin: 0 0 1.5mm;
+    font-size: 6.4pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--aksen-gelap);
+}
+h2 {
+    margin: 0 0 3.5mm;
+    font-size: 13pt;
+    line-height: 1.15;
+}
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+}
+.card {
+    background: #fff;
+    border: 1px solid var(--pasir-tua);
+    border-radius: 3mm;
+    padding: 4mm;
+}
+.ic {
+    width: 8mm;
+    height: 8mm;
+    display: grid;
+    place-items: center;
+    border-radius: 2mm;
+    background: #f1ede3;
+    color: var(--aksen-gelap);
+    font-size: 11pt;
+    margin-bottom: 2.5mm;
+}
+.card h3 {
+    margin: 0 0 1.2mm;
+    font-size: 8.6pt;
+}
+.card p {
+    margin: 0;
+    font-size: 7.2pt;
+    line-height: 1.5;
+    color: var(--abu);
+}
+.section { margin-top: 5.5mm; }
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+}
+.feature {
+    min-height: 25mm;
+    padding: 3.5mm;
+    border-radius: 3mm;
+    background: var(--hutan-2);
+    color: #fff;
+}
+.feature i {
+    font-size: 12pt;
+    color: var(--oranye-terang);
+}
+.feature h3 {
+    margin: 2mm 0 1mm;
+    font-size: 8.2pt;
+}
+.feature p {
+    margin: 0;
+    font-size: 6.7pt;
+    line-height: 1.45;
+    color: rgba(255,255,255,.72);
+}
+.flow {
+    margin-top: 5mm;
+    display: flex;
+    align-items: stretch;
+    gap: 2mm;
+}
+.langkah {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--pasir-tua);
+    border-radius: 2mm;
+    padding: 2.4mm 2mm;
+    text-align: center;
+    font-size: 6.6pt;
+    line-height: 1.35;
+}
+.langkah b {
+    display: block;
+    color: var(--aksen-gelap);
+    font-size: 7pt;
+    margin-bottom: .5mm;
+}
+.panah {
+    align-self: center;
+    color: var(--oranye);
+    font-size: 9pt;
+}
+.band {
+    margin-top: 5mm;
+    padding: 5mm;
+    border-radius: 3mm;
+    background: var(--hutan);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 6mm;
+}
+.band h2 {
+    color: #fff;
+    font-size: 10.5pt;
+    margin-bottom: 2mm;
+}
+.band ul {
+    margin: 0;
+    padding-left: 4mm;
+    font-size: 6.9pt;
+    line-height: 1.65;
+    color: rgba(255,255,255,.8);
+}
+.band li::marker { color: var(--oranye-terang); }
+.tech {
+    margin-top: 4.5mm;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8mm;
+}
+.tag {
+    font-size: 6.4pt;
+    padding: 1.1mm 2.4mm;
+    border-radius: 999px;
+    border: 1px solid var(--pasir-tua);
+    background: #fff;
+    color: var(--abu);
+}
+.footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 19mm;
+    padding: 4mm 11mm;
+    background: var(--hutan);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer .url {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--oranye-terang);
+}
+.footer small {
+    display: block;
+    margin-top: 1mm;
+    font-size: 6.2pt;
+    color: rgba(255,255,255,.62);
+}
+.footer .kanan { text-align: right; }
+.footer .mark {
+    font-size: 7.6pt;
+    font-weight: 600;
+    letter-spacing: .14em;
+}
+</style>
+</head>
+<body>
+<div class="poster">
+    <header class="hero">
+        <div class="brand"><i class="ri-triangle-fill"></i> PENDAKIAN INDONESIA</div>
+        <h1>MUNCAK</h1>
+        <p class="script">Satu tempat untuk rencana pendakianmu.</p>
+        <p class="lede">Platform informasi wisata alam dan pendakian gunung: profil gunung, jalur, kuota harian, pemesanan tiket, dokumen pendaki, dan panel admin dalam satu website.</p>
+        <div class="chips">
+            <span class="chip">15 gunung</span>
+            <span class="chip">66 jalur</span>
+            <span class="chip">Kuota harian</span>
+            <span class="chip">HTTPS aktif</span>
+        </div>
+    </header>
+
+    <div class="isi">
+        <p class="kicker">Latar belakang</p>
+        <h2>Informasi pendakian yang dulu tersebar, kini menyatu</h2>
+        <div class="grid2">
+            <div class="card">
+                <div class="ic"><i class="ri-search-line"></i></div>
+                <h3>Masalah</h3>
+                <p>Calon pendaki mencari jalur, syarat, dan kuota dari banyak sumber. Antrean dan pengecekan manual di basecamp memakan waktu.</p>
+            </div>
+            <div class="card">
+                <div class="ic"><i class="ri-checkbox-circle-line"></i></div>
+                <h3>Solusi MUNCAK</h3>
+                <p>Satu tempat untuk memilih gunung, membaca jalur, mengecek sisa kuota, memesan tiket, dan menyimpan bukti pendaftaran.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <p class="kicker">Fitur utama</p>
+            <h2>Dari riset sampai berangkat</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="ri-map-pin-2-line"></i>
+                    <h3>Info Gunung</h3>
+                    <p>Profil, lokasi, ketinggian, foto, dan statistik pendaki.</p>
+                </div>
+                <div class="feature">
+                    <i class="ri-route-line"></i>
+                    <h3>Info Jalur</h3>
+                    <p>Rute, estimasi waktu, kesulitan, dan status buka atau tutup.</p>
+                </div>
+                <div class="feature">
+                    <i class="ri-calendar-check-line"></i>
+                    <h3>Cek Kuota</h3>
+                    <p>Sisa kuota harian per jalur dihitung dari pemesanan aktif.</p>
+                </div>
+                <div class="feature">
+                    <i class="ri-ticket-line"></i>
+                    <h3>Booking Tiket</h3>
+                    <p>Form pendaki, kode booking, dan konfirmasi langsung di halaman.</p>
+                </div>
+                <div class="feature">
+                    <i class="ri-file-list-3-line"></i>
+                    <h3>Dokumen Pendaki</h3>
+                    <p>Unggah identitas dan surat sehat dengan validasi aman.</p>
+                </div>
+                <div class="feature">
+                    <i class="ri-admin-line"></i>
+                    <h3>Dashboard Admin</h3>
+                    <p>Kelola data induk, verifikasi booking, dan ekspor laporan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="flow">
+            <div class="langkah"><b>01</b>Pilih gunung</div>
+            <span class="panah"><i class="ri-arrow-right-line"></i></span>
+            <div class="langkah"><b>02</b>Cek kuota</div>
+            <span class="panah"><i class="ri-arrow-right-line"></i></span>
+            <div class="langkah"><b>03</b>Isi booking</div>
+            <span class="panah"><i class="ri-arrow-right-line"></i></span>
+            <div class="langkah"><b>04</b>Unggah dokumen</div>
+            <span class="panah"><i class="ri-arrow-right-line"></i></span>
+            <div class="langkah"><b>05</b>Simpan kode booking</div>
+        </section>
+
+        <section class="band">
+            <div>
+                <p class="kicker" style="color:var(--oranye-terang)">Fondasi teknis</p>
+                <h2>Sederhana, aman, siap shared hosting</h2>
+                <ul>
+                    <li>PHP Native dan PDO prepared statement</li>
+                    <li>MySQL / MariaDB sebagai penyimpanan data</li>
+                    <li>Bootstrap 5 dan Remix Icon yang dimuat lokal</li>
+                    <li>JavaScript murni, tanpa framework atau Node.js</li>
+                    <li>Tanpa cron job, worker, dan API eksternal</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Keamanan</h2>
+                <ul>
+                    <li>CSRF token dan escaping setiap output</li>
+                    <li>password_hash dan password_verify</li>
+                    <li>Session aman dengan batas idle</li>
+                    <li>Pembatasan laju request dan percobaan login</li>
+                    <li>Upload divalidasi, dokumen tidak bisa diakses publik</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="tech">
+            <span class="tag">PHP 8.3</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">PDO</span>
+            <span class="tag">Bootstrap 5</span>
+            <span class="tag">Remix Icon</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">InfinityFree</span>
+            <span class="tag">HTTPS</span>
+            <span class="tag">Tanpa CDN</span>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <div class="url">muncakbareng.site.je</div>
+            <small>Website live &middot; Informasi dan pemesanan pendakian gunung</small>
+        </div>
+        <div class="kanan">
+            <div class="mark">MUNCAK 2026</div>
+            <small>Dibuat dengan PHP Native</small>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

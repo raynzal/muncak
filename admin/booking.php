@@ -75,6 +75,16 @@ if (is_post()) {
                     'id'     => $id,
                 ]);
 
+                riwayat_status_catat(
+                    $pdo,
+                    (int) $id,
+                    (string) $booking['status'],
+                    $baru,
+                    'admin',
+                    (int) $admin['id'],
+                    $alasan === '' ? null : $alasan
+                );
+
                 $pdo->commit();
 
                 flash('sukses', 'Status booking ' . $booking['id'] . ' diubah menjadi "' . label_status_booking($baru) . '".');
@@ -186,8 +196,32 @@ if (is_post()) {
         }
     }
 
+    if ($aksi === 'simaksi_simpan') {
+        $idBooking = (int) input('id', '0');
+        $nomor     = trim((string) input('nomor_simaksi', ''));
+
+        if ($nomor !== '' && !preg_match('/^[A-Za-z0-9\-\/\. ]{3,60}$/', $nomor)) {
+            $errors[] = 'Nomor SIMAKSI hanya boleh huruf, angka, - / . dan spasi (3–60 karakter).';
+        }
+
+        if ($errors === []) {
+            $upd = $pdo->prepare('UPDATE booking SET nomor_simaksi = ? WHERE id = ?');
+            $upd->execute([$nomor === '' ? null : $nomor, $idBooking]);
+
+            flash('sukses', $nomor === ''
+                ? 'Nomor SIMAKSI dikosongkan.'
+                : 'Nomor SIMAKSI dicatat: ' . $nomor . '.');
+            redirect('admin/booking.php?id=' . $idBooking);
+        }
+    }
+
     if ($aksi === 'kedaluwarsa_massal') {
         $batas = date('Y-m-d H:i:s', time() - (BATAS_TUNGGU_JAM * 3600));
+
+        // Kumpulkan dulu id-nya agar riwayat bisa dicatat untuk baris yang sama.
+        $pilih = $pdo->prepare("SELECT id FROM booking WHERE status = 'menunggu' AND created_at < ?");
+        $pilih->execute([$batas]);
+        $idKedaluwarsa = array_map('intval', $pilih->fetchAll(PDO::FETCH_COLUMN));
 
         $upd = $pdo->prepare(
             "UPDATE booking
@@ -195,6 +229,18 @@ if (is_post()) {
               WHERE status = 'menunggu' AND created_at < ?"
         );
         $upd->execute([$batas]);
+
+        foreach ($idKedaluwarsa as $idB) {
+            riwayat_status_catat(
+                $pdo,
+                $idB,
+                'menunggu',
+                'kedaluwarsa',
+                'admin',
+                (int) $admin['id'],
+                'Melewati batas waktu verifikasi'
+            );
+        }
 
         flash('sukses', $upd->rowCount() . ' booking ditandai kedaluwarsa.');
         redirect('admin/booking.php');
@@ -273,10 +319,12 @@ foreach ($pdo->query('SELECT status, COUNT(*) AS jumlah FROM booking GROUP BY st
 $detail = null;
 $peserta = [];
 $dokumen = [];
+$riwayat = [];
+$pembayaran = null;
 
 if ($detailId > 0) {
     $stmt = $pdo->prepare(
-        'SELECT b.*, j.nama AS jalur_nama, g.nama AS gunung_nama
+        'SELECT b.*, j.nama AS jalur_nama, g.nama AS gunung_nama, g.slug AS gunung_slug
            FROM booking b
            JOIN jalur j ON j.id = b.jalur_id
            JOIN gunung g ON g.id = j.gunung_id
@@ -293,6 +341,9 @@ if ($detailId > 0) {
         $stmt = $pdo->prepare('SELECT d.*, p.nama AS peserta_nama FROM dokumen d LEFT JOIN peserta p ON p.id = d.peserta_id WHERE d.booking_id = ? ORDER BY d.jenis ASC, d.id ASC');
         $stmt->execute([$detailId]);
         $dokumen = $stmt->fetchAll();
+
+        $riwayat    = riwayat_status_ambil($pdo, $detailId);
+        $pembayaran = pembayaran_ambil($pdo, $detailId);
     }
 }
 
@@ -308,7 +359,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
                 <h1 class="section-title mb-1"><?= $detail !== null ? 'Detail Booking' : 'Kelola Booking' ?></h1>
-                <p class="text-muted-muncak mb-0" style="font-size:.92rem">
+                <p class="text-muted-muncak mb-0 text-md" >
                     <?php if ($detail !== null): ?>
                         <?= e((string) $detail['kode_booking']) ?>
                     <?php else: ?>
@@ -400,25 +451,29 @@ require_once __DIR__ . '/../includes/header.php';
                         <tbody>
                         <?php if ($daftar === []): ?>
                             <tr>
-                                <td colspan="8" class="text-center text-muted-muncak py-4">
-                                    Belum ada booking dengan saringan ini.
+                                <td colspan="8">
+                                    <div class="empty-state">
+                                        <i class="ri-calendar-check-line"></i>
+                                        <p class="empty-state-judul">Belum ada booking</p>
+                                        <p class="empty-state-teks">Tidak ada pemesanan yang cocok dengan saringan ini.</p>
+                                    </div>
                                 </td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($daftar as $b): ?>
                                 <tr>
-                                    <td style="white-space:nowrap;font-size:.82rem"><?= e((string) $b['kode_booking']) ?></td>
+                                    <td  style="white-space:nowrap" class="text-sm"><?= e((string) $b['kode_booking']) ?></td>
                                     <td>
-                                        <span class="d-block" style="font-size:.85rem"><?= e((string) $b['nama_pemesan']) ?></span>
-                                        <span class="text-muted-muncak" style="font-size:.75rem"><?= e((string) $b['telepon_pemesan']) ?></span>
+                                        <span class="d-block text-sm" ><?= e((string) $b['nama_pemesan']) ?></span>
+                                        <span class="text-muted-muncak text-2xs" ><?= e((string) $b['telepon_pemesan']) ?></span>
                                     </td>
-                                    <td style="font-size:.82rem">
+                                    <td  class="text-sm">
                                         <?= e((string) $b['gunung_nama']) ?><br>
                                         <span class="text-muted-muncak"><?= e((string) $b['jalur_nama']) ?></span>
                                     </td>
-                                    <td style="white-space:nowrap;font-size:.82rem"><?= e(tanggal_indo((string) $b['tanggal'])) ?></td>
+                                    <td  style="white-space:nowrap" class="text-sm"><?= e(tanggal_indo((string) $b['tanggal'])) ?></td>
                                     <td class="text-end"><?= e((string) $b['jumlah_peserta']) ?></td>
-                                    <td style="font-size:.8rem">
+                                    <td  class="text-xs">
                                         <?= e((string) $b['jumlah_dokumen']) ?>
                                         <?php if ((int) $b['dokumen_menunggu'] > 0): ?>
                                             <span class="badge text-bg-warning ms-1"><?= e((string) $b['dokumen_menunggu']) ?> baru</span>
@@ -443,45 +498,19 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                <p class="text-muted-muncak mb-0" style="font-size:.78rem">
+            <div class="daftar-kaki">
+                <p class="text-muted-muncak mb-0 text-2xs">
                     Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> booking
                     (halaman <?= e((string) $halaman) ?> dari <?= e((string) $totalHalaman) ?>).
                 </p>
 
-                <?php if ($totalHalaman > 1): ?>
-                    <?php
-                    $tautanHalaman = function (int $ke) use ($fStatus, $fGunung, $fCari): string {
-                        $params = array_filter([
-                            'status' => $fStatus,
-                            'gunung' => $fGunung > 0 ? (string) $fGunung : '',
-                            'q'      => $fCari,
-                            'hal'    => (string) $ke,
-                        ], static fn ($v): bool => $v !== '' && $v !== null);
-
-                        return base_url('admin/booking.php?' . http_build_query($params));
-                    };
-                    $dari = max(1, $halaman - 2);
-                    $sampai = min($totalHalaman, $dari + 4);
-                    $dari = max(1, $sampai - 4);
-                    ?>
-                    <nav aria-label="Halaman daftar booking">
-                        <ul class="pagination pagination-sm mb-0">
-                            <li class="page-item <?= $halaman <= 1 ? 'disabled' : '' ?>">
-                                <a class="page-link" href="<?= e($tautanHalaman(max(1, $halaman - 1))) ?>">Sebelumnya</a>
-                            </li>
-                            <?php for ($i = $dari; $i <= $sampai; $i++): ?>
-                                <li class="page-item <?= $i === $halaman ? 'active' : '' ?>">
-                                    <a class="page-link" href="<?= e($tautanHalaman($i)) ?>"
-                                       <?= $i === $halaman ? 'aria-current="page"' : '' ?>><?= e((string) $i) ?></a>
-                                </li>
-                            <?php endfor; ?>
-                            <li class="page-item <?= $halaman >= $totalHalaman ? 'disabled' : '' ?>">
-                                <a class="page-link" href="<?= e($tautanHalaman(min($totalHalaman, $halaman + 1))) ?>">Berikutnya</a>
-                            </li>
-                        </ul>
-                    </nav>
-                <?php endif; ?>
+                <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($fStatus, $fGunung, $fCari): string {
+                    return url_halaman('admin/booking.php', [
+                        'status' => $fStatus,
+                        'gunung' => $fGunung,
+                        'q'      => $fCari,
+                    ], $ke);
+                }, 'Halaman daftar booking'); ?>
             </div>
 
         <?php else: ?>
@@ -494,8 +523,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                             <div>
                                 <span class="label-kecil">Kode booking</span>
-                                <div class="kode-booking" style="font-size:1.4rem"><?= e((string) $detail['kode_booking']) ?></div>
-                                <span class="text-muted-muncak" style="font-size:.82rem">
+                                <div class="kode-booking kode-booking--kecil"><?= e((string) $detail['kode_booking']) ?></div>
+                                <span class="text-muted-muncak text-sm" >
                                     Dibuat <?= e(tanggal_indo((string) $detail['created_at'], true)) ?>
                                 </span>
                             </div>
@@ -507,54 +536,91 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="row g-3">
                             <div class="col-sm-6">
                                 <span class="label-kecil">Gunung &amp; jalur</span>
-                                <span class="d-block" style="font-size:.9rem">
+                                <span class="d-block text-md" >
                                     <?= e((string) $detail['gunung_nama']) ?> &mdash; <?= e((string) $detail['jalur_nama']) ?>
                                 </span>
                             </div>
                             <div class="col-sm-3">
                                 <span class="label-kecil">Tanggal</span>
-                                <span class="d-block" style="font-size:.9rem"><?= e(tanggal_indo((string) $detail['tanggal'])) ?></span>
+                                <span class="d-block text-md" ><?= e(tanggal_indo((string) $detail['tanggal'])) ?></span>
                             </div>
                             <div class="col-sm-3">
                                 <span class="label-kecil">Peserta</span>
-                                <span class="d-block" style="font-size:.9rem"><?= e((string) $detail['jumlah_peserta']) ?> orang</span>
+                                <span class="d-block text-md" ><?= e((string) $detail['jumlah_peserta']) ?> orang</span>
                             </div>
                             <div class="col-sm-6">
                                 <span class="label-kecil">Pemesan</span>
-                                <span class="d-block" style="font-size:.9rem"><?= e((string) $detail['nama_pemesan']) ?></span>
+                                <span class="d-block text-md" ><?= e((string) $detail['nama_pemesan']) ?></span>
                             </div>
                             <div class="col-sm-6">
                                 <span class="label-kecil">Kontak</span>
-                                <span class="d-block" style="font-size:.9rem">
+                                <span class="d-block text-md" >
                                     <?= e((string) $detail['email_pemesan']) ?><br><?= e((string) $detail['telepon_pemesan']) ?>
                                 </span>
                             </div>
                             <?php if (!empty($detail['alamat_pemesan'])): ?>
                                 <div class="col-12">
                                     <span class="label-kecil">Alamat</span>
-                                    <span class="d-block" style="font-size:.9rem"><?= e((string) $detail['alamat_pemesan']) ?></span>
+                                    <span class="d-block text-md" ><?= e((string) $detail['alamat_pemesan']) ?></span>
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($detail['catatan'])): ?>
                                 <div class="col-12">
                                     <span class="label-kecil">Catatan pemesan</span>
-                                    <span class="d-block" style="font-size:.9rem"><?= nl2br(e((string) $detail['catatan'])) ?></span>
+                                    <span class="d-block text-md" ><?= nl2br(e((string) $detail['catatan'])) ?></span>
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($detail['alasan_status'])): ?>
                                 <div class="col-12">
                                     <span class="label-kecil">Alasan status</span>
-                                    <span class="d-block" style="font-size:.9rem"><?= e((string) $detail['alasan_status']) ?></span>
+                                    <span class="d-block text-md" ><?= e((string) $detail['alasan_status']) ?></span>
                                 </div>
                             <?php endif; ?>
                         </div>
+                    </div>
+
+                    <?php $tautanSimaksi = tautan_resmi((string) ($detail['gunung_slug'] ?? '')); ?>
+                    <div class="card-muncak mt-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <h2 class="h6 mb-0">SIMAKSI / izin masuk</h2>
+                            <?php if (!empty($detail['nomor_simaksi'])): ?>
+                                <span class="badge text-bg-success">Tercatat</span>
+                            <?php else: ?>
+                                <span class="badge text-bg-light border">Belum ada</span>
+                            <?php endif; ?>
+                        </div>
+
+                        <p class="text-muted-muncak mb-2 text-sm" >
+                            MUNCAK tidak menerbitkan izin masuk. Catat nomor SIMAKSI/e-SIMAKSI
+                            yang diterbitkan pengelola kawasan, lalu tunjukkan saat verifikasi.
+                            <?php if ($tautanSimaksi !== null): ?>
+                                <a class="link-aksen admin-link" href="<?= e($tautanSimaksi['url']) ?>"
+                                   target="_blank" rel="noopener">
+                                    <?= e($tautanSimaksi['label']) ?> <i class="ri-external-link-line"></i>
+                                </a>
+                            <?php endif; ?>
+                        </p>
+
+                        <form method="post" action="<?= e(base_url('admin/booking.php?id=' . (int) $detail['id'])) ?>"
+                              class="d-flex gap-2">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="aksi" value="simaksi_simpan">
+                            <input type="hidden" name="id" value="<?= (int) $detail['id'] ?>">
+                            <input class="form-control form-control-sm" type="text" name="nomor_simaksi"
+                                   maxlength="60" placeholder="Nomor SIMAKSI dari pengelola"
+                                   aria-label="Nomor SIMAKSI"
+                                   value="<?= e((string) ($detail['nomor_simaksi'] ?? '')) ?>">
+                            <button class="btn btn-sm btn-muncak" type="submit" aria-label="Simpan nomor SIMAKSI">
+                                <i class="ri-save-line"></i>
+                            </button>
+                        </form>
                     </div>
 
                     <?php $bisaUbahPeserta = in_array((string) $detail['status'], ['menunggu', 'dikonfirmasi'], true); ?>
                     <div class="card-muncak p-0 mt-4">
                         <div class="p-3 pb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <h2 class="h6 mb-0">Peserta (<?= e((string) count($peserta)) ?>)</h2>
-                            <span class="text-muted-muncak" style="font-size:.78rem">
+                            <span class="text-muted-muncak text-xs" >
                                 Jumlah peserta tidak bisa diubah dari halaman ini.
                             </span>
                         </div>
@@ -630,10 +696,10 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?php foreach ($peserta as $p): ?>
                                         <tr>
                                             <td><?= e((string) $p['urutan']) ?></td>
-                                            <td style="font-size:.85rem"><?= e((string) $p['nama']) ?></td>
-                                            <td style="font-size:.8rem"><?= e((string) $p['nik']) ?></td>
+                                            <td  class="text-sm"><?= e((string) $p['nama']) ?></td>
+                                            <td  class="text-xs"><?= e((string) $p['nik']) ?></td>
                                             <td><?= e((string) $p['jenis_kelamin']) ?></td>
-                                            <td style="font-size:.8rem">
+                                            <td  class="text-xs">
                                                 <?= e((string) ($p['kontak_darurat_nama'] ?: '-')) ?>
                                                 <?php if (!empty($p['kontak_darurat_telepon'])): ?>
                                                     <br><span class="text-muted-muncak"><?= e((string) $p['kontak_darurat_telepon']) ?></span>
@@ -655,7 +721,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php $berikut = booking_status_berikut((string) $detail['status']); ?>
 
                         <?php if ($berikut === []): ?>
-                            <p class="text-muted-muncak mb-0" style="font-size:.88rem">
+                            <p class="text-muted-muncak mb-0 text-sm" >
                                 Status ini final dan tidak dapat diubah lagi.
                             </p>
                         <?php else: ?>
@@ -696,16 +762,16 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
 
                         <?php if ($dokumen === []): ?>
-                            <p class="text-muted-muncak mb-0" style="font-size:.86rem">Belum ada dokumen diunggah.</p>
+                            <p class="text-muted-muncak mb-0 text-sm" >Belum ada dokumen diunggah.</p>
                         <?php else: ?>
                             <ul class="dokumen-admin-list">
                                 <?php foreach ($dokumen as $d): ?>
                                     <li>
                                         <div>
-                                            <span class="d-block" style="font-size:.86rem;font-weight:600">
+                                            <span class="d-block text-sm"  style="font-weight:600">
                                                 <?= e(DOKUMEN_JENIS[$d['jenis']] ?? $d['jenis']) ?>
                                             </span>
-                                            <span class="text-muted-muncak" style="font-size:.75rem">
+                                            <span class="text-muted-muncak text-2xs" >
                                                 <?= e((string) $d['nama_asli']) ?> &middot;
                                                 <?= e(number_format((int) $d['ukuran'] / 1024, 0, ',', '.')) ?> KB
                                                 <?php if (!empty($d['peserta_nama'])): ?>
@@ -726,6 +792,86 @@ require_once __DIR__ . '/../includes/header.php';
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="card-muncak mt-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 class="h6 mb-0">Pembayaran</h2>
+                            <a class="link-aksen admin-link" href="<?= e(base_url('admin/pembayaran.php')) ?>">
+                                Periksa <i class="ri-arrow-right-line"></i>
+                            </a>
+                        </div>
+
+                        <?php if ($pembayaran === null): ?>
+                            <p class="text-muted-muncak mb-0 text-sm" >
+                                Belum ada bukti bayar. Tagihan:
+                                <strong><?= e(rupiah(nominal_pembayaran((int) $detail['jumlah_peserta']))) ?></strong>.
+                            </p>
+                        <?php else: ?>
+                            <ul class="list-unstyled mb-0 text-sm" >
+                                <li class="mb-2">
+                                    <span class="badge <?= e(badge_status_pembayaran((string) $pembayaran['status'])) ?>">
+                                        <?= e(label_status_pembayaran((string) $pembayaran['status'])) ?>
+                                    </span>
+                                </li>
+                                <li><span class="text-muted-muncak">Metode:</span>
+                                    <?= e(PEMBAYARAN_METODE[$pembayaran['metode']] ?? (string) $pembayaran['metode']) ?></li>
+                                <li><span class="text-muted-muncak">Nominal:</span>
+                                    <?= e(rupiah((int) $pembayaran['nominal'] > 0 ? (int) $pembayaran['nominal'] : nominal_pembayaran((int) $detail['jumlah_peserta']))) ?></li>
+                                <?php if (!empty($pembayaran['nama_pengirim'])): ?>
+                                    <li><span class="text-muted-muncak">Pengirim:</span>
+                                        <?= e((string) $pembayaran['nama_pengirim']) ?></li>
+                                <?php endif; ?>
+                                <?php if (!empty($pembayaran['catatan_admin'])): ?>
+                                    <li><span class="text-muted-muncak">Catatan:</span>
+                                        <?= e((string) $pembayaran['catatan_admin']) ?></li>
+                                <?php endif; ?>
+                            </ul>
+
+                            <?php if (!empty($pembayaran['bukti_file'])): ?>
+                                <a class="btn btn-sm btn-outline-secondary mt-2"
+                                   href="<?= e(base_url('admin/pembayaran-unduh.php?id=' . (int) $pembayaran['id'])) ?>">
+                                    <i class="ri-download-2-line me-1"></i>Unduh bukti bayar
+                                </a>
+                            <?php endif; ?>
+                        <?php endif; ?>
+
+                        <?php $waPemesan = wa_tautan((string) $detail['telepon_pemesan'], wa_pesan_booking($detail)); ?>
+                        <?php if ($waPemesan !== null): ?>
+                            <a class="btn btn-sm btn-outline-secondary mt-2" href="<?= e($waPemesan) ?>"
+                               target="_blank" rel="noopener">
+                                <i class="ri-whatsapp-line me-1"></i>Kabari pemesan
+                            </a>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="card-muncak mt-4">
+                        <h2 class="h6 mb-3">Riwayat status</h2>
+
+                        <?php if ($riwayat === []): ?>
+                            <p class="text-muted-muncak mb-0 text-sm" >
+                                Belum ada riwayat tercatat untuk booking ini.
+                            </p>
+                        <?php else: ?>
+                            <ol class="riwayat-status mb-0">
+                                <?php foreach ($riwayat as $r): ?>
+                                    <li>
+                                        <span class="badge <?= e(badge_status_booking((string) $r['status_ke'])) ?>">
+                                            <?= e(label_status_booking((string) $r['status_ke'])) ?>
+                                        </span>
+                                        <span class="d-block text-muted-muncak text-2xs" >
+                                            <?= e(date('d/m/Y H:i', (int) strtotime((string) $r['created_at']))) ?> WIB
+                                            &middot; <?= e(label_aktor_status((string) $r['aktor'], $r['admin_nama'] ?? null)) ?>
+                                        </span>
+                                        <?php if (!empty($r['alasan'])): ?>
+                                            <span class="d-block text-xs" >
+                                                <?= e((string) $r['alasan']) ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ol>
                         <?php endif; ?>
                     </div>
                 </div>

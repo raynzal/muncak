@@ -38,7 +38,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">1</span> Pilih gunung dan jalur
                     </h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Buka halaman <a href="<?= e(base_url('pages/gunung.php')) ?>">Gunung</a>, lalu buka detail gunung yang dituju.</li>
                         <li>Baca <strong>persyaratan</strong> gunung dan pastikan jalur berstatus <strong>buka</strong>
                             di halaman <a href="<?= e(base_url('pages/jalur.php')) ?>">Jalur</a>.</li>
@@ -51,7 +51,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">2</span> Periksa kuota tanggal
                     </h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Buka <a href="<?= e(base_url('pages/cek-kuota.php')) ?>">Cek kuota</a>, pilih jalur dan tanggal pendakian.</li>
                         <li>Halaman menampilkan kuota maksimum, jumlah terpakai, dan sisa untuk tanggal tersebut.</li>
                         <li>Bila tanggal <strong>ditutup</strong> atau kuota <strong>penuh</strong>, pilih tanggal lain.
@@ -63,10 +63,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">3</span> Isi formulir pemesanan
                     </h2>
-                    <p class="text-muted-muncak mb-2" style="font-size:.94rem">
+                    <p class="text-muted-muncak mb-2 text-md" >
                         Buka <a href="<?= e(base_url('pages/booking.php')) ?>">Pesan tiket</a> dan lengkapi:
                     </p>
-                    <ul class="mb-3 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-3 text-muted-muncak text-md"  style="line-height:1.8">
                         <li><strong>Data pemesan:</strong> nama lengkap, nomor telepon/WhatsApp, dan email aktif.
                             Alamat dan catatan bersifat opsional.</li>
                         <li><strong>Data peserta:</strong> nama sesuai identitas, NIK 16 angka, jenis kelamin,
@@ -75,7 +75,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <li>Email wajib benar: email inilah yang dipakai bersama kode booking untuk membuka
                             status pemesanan. Tidak ada notifikasi email, jadi tulis dengan teliti.</li>
                     </ul>
-                    <p class="text-muted-muncak mb-0" style="font-size:.85rem">
+                    <p class="text-muted-muncak mb-0 text-sm" >
                         <i class="ri-information-line me-1"></i>
                         Satu email dibatasi maksimal <?= (int) BOOKING_MAKS_AKTIF_PER_EMAIL ?> pemesanan aktif,
                         dengan jeda <?= (int) BOOKING_JEDA_DETIK ?> detik antar pengiriman.
@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">4</span> Kirim dan simpan kode booking
                     </h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Setelah formulir dikirim, sistem menampilkan <strong>kode booking</strong>
                             berformat <code>MNC-XXXXXXXX</code>.</li>
                         <li>Simpan kode tersebut (salin, tangkap layar, atau catat). Kode dan email diperlukan
@@ -100,7 +100,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">5</span> Unggah dokumen pendaki
                     </h2>
-                    <ul class="mb-3 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-3 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Buka <a href="<?= e(base_url('pages/konfirmasi.php')) ?>">Konfirmasi</a>, masukkan
                             kode booking dan email pemesan.</li>
                         <li>Unggah <strong>KTP</strong>, <strong>surat keterangan sehat</strong>, dan
@@ -114,7 +114,7 @@ require_once __DIR__ . '/../includes/header.php';
                             atau berlaku umum untuk semua peserta.</li>
                     </ul>
                     <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0" style="font-size:.88rem">
+                        <table class="table table-sm align-middle mb-0 text-sm" >
                             <thead>
                                 <tr>
                                     <th scope="col">Dokumen</th>
@@ -132,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 </tr>
                                 <tr>
                                     <td>Surat izin orang tua / wali
-                                        <a class="ms-1" style="font-size:.78rem"
+                                        <a class="ms-1 text-xs" 
                                            href="<?= e(base_url('pages/template-surat-izin.php')) ?>"
                                            target="_blank" rel="noopener">(template)</a>
                                     </td>
@@ -151,10 +151,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h6 text-uppercase text-muted-muncak mb-3" style="letter-spacing:.1em">
                         <span class="langkah-nomor">6</span> Tunggu verifikasi pengelola
                     </h2>
-                    <p class="text-muted-muncak mb-2" style="font-size:.94rem">
+                    <p class="text-muted-muncak mb-2 text-md" >
                         Pantau status di halaman konfirmasi. Arti setiap status:
                     </p>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li><strong>Menunggu Verifikasi</strong> — pemesanan masuk dan dokumen sedang diperiksa.
                             Selama status ini kamu masih bisa membatalkan sendiri.</li>
                         <li><strong>Dikonfirmasi</strong> — kuota terkunci untukmu. Bawa dokumen asli saat
@@ -169,7 +169,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h6 mb-3"><i class="ri-question-line me-1"></i>Kalau kode booking hilang</h2>
-                    <p class="text-muted-muncak mb-0" style="font-size:.92rem;line-height:1.75">
+                    <p class="text-muted-muncak mb-0 text-md"  style="line-height:1.75">
                         Tidak ada pemulihan otomatis lewat email karena MUNCAK tidak mengirim surel.
                         Hubungi pengelola gunung; admin dapat mencari pemesanan lewat nama, email, atau
                         nomor telepon. Selalu simpan kode dan email di tempat aman sampai pendakian selesai.
@@ -178,7 +178,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h6 mb-3"><i class="ri-list-check-2 me-1"></i>Ringkasan aturan</h2>
-                    <ul class="mb-4 text-muted-muncak" style="line-height:1.8;font-size:.92rem">
+                    <ul class="mb-4 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Maksimal <?= (int) MAX_PESERTA_PER_BOOKING ?> peserta per pemesanan.</li>
                         <li>Maksimal <?= (int) BOOKING_MAKS_AKTIF_PER_EMAIL ?> pemesanan aktif per email,
                             jeda <?= (int) BOOKING_JEDA_DETIK ?> detik antar pengiriman.</li>

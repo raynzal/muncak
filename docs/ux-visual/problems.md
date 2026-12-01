@@ -14,7 +14,8 @@ Sumber: `pages/*/findings.md` + `pages/*/audit-*.json` (sesi browser terisolasi 
 | **C6** | Keadaan kosong tabel tampak seperti gagal muat | Empty state hanya satu baris `<td>` | `admin-booking`, `admin-dokumen` | `pageScrollY 0`, hanya 1 baris abu di tengah tabel | P3 |
 
 Klaster yang dibawa ke proposal: **C1, C2, C3** (memenuhi `--max-fixes 3`).
-Ditunda: C4, C5, C6 (alasan di `report.md`).
+C4, C5, dan C6 kemudian **selesai** dikerjakan: paginasi tabel admin, skala
+tipografi via kelas util, dan empty state yang menjelaskan keadaan.
 
 ## Kriteria penerimaan (terukur)
 

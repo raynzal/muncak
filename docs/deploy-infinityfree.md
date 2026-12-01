@@ -35,7 +35,7 @@ disesuaikan dengan arsitektur MUNCAK (PHP Native + PDO + MySQL, tanpa server 24/
 | Password DB | kosong | dari panel |
 | PHP | 8.5 (CLI) | 8.3 |
 
-Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
+Tidak ada perubahan kode. **Hanya** `config/database.php` yang diubah.
 
 ---
 
@@ -51,8 +51,9 @@ Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
 2. Masuk folder **`htdocs`** (bukan root akun).
 3. Unggah isi proyek `muncak` sehingga `htdocs/index.php` ada langsung.
    - Jika mengunggah ZIP: unggah, lalu **Extract** di `htdocs`, kemudian hapus ZIP-nya.
-   - Pastikan folder ini ikut terunggah: `assets/`, `config/`, `includes/`, `pages/`, `proses/`, `admin/`, `uploads/`, `database/`, `docs/`.
-   - Pastikan file tersembunyi ikut: `.htaccess` dan `uploads/dokumen-pendaki/.htaccess`.
+   - Pastikan folder ini ikut terunggah: `assets/`, `config/`, `includes/`, `pages/`, `proses/`, `admin/`, `uploads/`, `database/`, `storage/`.
+   - Pastikan file tersembunyi ikut: `.htaccess`, `uploads/dokumen-pendaki/.htaccess`, dan `uploads/bukti-bayar/.htaccess`.
+   - Folder `docs/`, `tests/`, `scripts/`, dan `deploy/` tidak perlu diunggah.
 4. Jangan mengunggah folder `.git` bila ada.
 
 ### Langkah 3 — Buat database
@@ -66,7 +67,8 @@ Tidak ada perubahan kode. **Hanya** `config/database.local.php` yang diubah.
 ### Langkah 4 — Impor skema dan data awal
 1. Control Panel → **phpMyAdmin** → pilih database `if0_XXXXXXXX_muncak`.
 2. Tab **Import** → pilih `database/schema.sql` → **Go**.
-3. Pastikan muncul 7 tabel: `admin`, `booking`, `dokumen`, `gunung`, `jalur`, `kuota`, `peserta`.
+3. Pastikan muncul 9 tabel: `admin`, `booking`, `booking_status_log`,
+   `dokumen`, `gunung`, `jalur`, `kuota`, `pembayaran`, `peserta`.
 4. Tab **Import** lagi → pilih `database/seed-gunung-jateng.sql` → **Go**.
    File ini mengisi **15 gunung, 69 jalur, 2.083 jadwal kuota**, dan path foto.
    Tanpa langkah ini tabel tetap kosong: beranda dan halaman gunung/jalur
@@ -80,11 +82,11 @@ SELECT COUNT(*) AS kuota  FROM kuota;    -- harus 2083
 ```
 
 ### Langkah 5 — Isi kredensial
-1. Buka `htdocs/config/database.local.php` di File Manager (Edit).
-2. Sesuaikan **hanya** bagian ini:
+1. Buka `htdocs/config/database.php` di File Manager (Edit).
+2. Ubah nilai di `MUNCAK_DB_CONFIG`:
 
 ```php
-return [
+const MUNCAK_DB_CONFIG = [
     'host'    => 'sqlXXX.infinityfree.com',   // dari panel, bukan localhost
     'port'    => 3306,
     'name'    => 'if0_XXXXXXXX_muncak',
@@ -94,8 +96,8 @@ return [
 ];
 ```
 
-3. Simpan. Jangan menaruh file ini di tempat yang bisa diakses publik — sudah
-   diproteksi `.htaccess` **dan** pagar `defined('APP_ROOT')` di dalam file.
+3. Simpan. Jangan commit file ini setelah mengisi password hosting; folder
+   `config/` sudah ditolak dari browser oleh `.htaccess`.
 
 ### Langkah 6 — Buat akun admin
 Tanpa SSH, akun admin dibuat lewat browser:
@@ -103,8 +105,9 @@ Tanpa SSH, akun admin dibuat lewat browser:
 1. Buka `https://domainmu/database/seed-admin.php`.
 2. Isi username, nama lengkap, dan password (minimal 8 karakter).
 3. Setelah muncul "Akun admin berhasil dibuat", **hapus file
-   `database/seed-admin.php`** dari hosting (dan baris pengecualian
-   `RewriteRule ^database/seed-admin\.php$ - [L]` di `.htaccess` bila mau).
+   `database/seed-admin.php`** dari hosting. `.htaccess` bawaan sudah memuat
+   pengecualian `RewriteRule ^database/seed-admin\.php$ - [L]` agar skrip ini
+   bisa dibuka; pengecualian itu tidak berbahaya dan boleh dibiarkan.
 
 Skrip ini **menolak berjalan** bila tabel `admin` sudah terisi, jadi tidak bisa
 menjadi pintu belakang. Password selalu disimpan sebagai hash `password_hash()`.
@@ -126,25 +129,30 @@ Lihat checklist di bagian 5.
 
 1. Edit file **lokal** dulu → uji di XAMPP.
 2. Unggah **hanya file yang berubah** lewat File Manager/FTP.
-3. Untuk perubahan skema database: ekspor `database/schema.sql` versi baru,
-   jalankan `ALTER TABLE` lewat phpMyAdmin (jangan menimpa tabel yang berisi data).
-4. Jangan mengunggah `config/database.local.php` dari laptop ke hosting — file ini
-   berbeda isi. Simpan dua versi terpisah.
+3. Untuk perubahan skema database: impor `database/migrasi-fitur-tambahan.sql`
+   lewat phpMyAdmin pada database yang sudah berisi data (jangan menimpa tabel).
+   Instalasi baru cukup memakai `database/schema.sql`.
+4. Jangan menimpa `config/database.php` di hosting dengan versi lokal setelah
+   kredensial hosting diisi.
 
 ---
 
 ## 5. Checklist uji pasca-deploy
 
 - [ ] `https://domain/index.php` tampil, CSS & ikon termuat (bukan tampilan tanpa gaya)
-- [ ] `https://domain/config/database.local.php` → **403 Forbidden**
+- [ ] `https://domain/config/database.php` → **403 Forbidden**
 - [ ] `https://domain/database/schema.sql` → **403 Forbidden**
 - [ ] `https://domain/uploads/dokumen-pendaki/` → **403 Forbidden**
+- [ ] `https://domain/storage/login/` dan `https://domain/storage/rate/` → **403 Forbidden**
+- [ ] `https://domain/deploy/` → **403 Forbidden** (folder ini tidak ikut diunggah)
+- [ ] Favicon tampil di tab browser (bukan ikon kosong)
 - [ ] Halaman gunung & cek kuota terbuka tanpa error
 - [ ] Booking uji: kode booking muncul, sisa kuota berkurang 1 kali (bukan 2)
 - [ ] Upload dokumen uji (≤ 2 MB) berhasil; file tidak berubah nama asli di publik
 - [ ] Login admin berhasil, refresh tetap login
 - [ ] Login gagal menampilkan pesan generik (bukan "username tidak ditemukan")
 - [ ] Logout hanya lewat tombol Keluar (POST), bukan tautan GET
+- [ ] Sebelum dibuat akun: `database/seed-admin.php` terbuka (bukan 403)
 - [ ] `database/seed-admin.php` sudah dihapus setelah akun admin dibuat
 - [ ] Booking uji bisa dikonfirmasi/ditolak dari Admin > Booking
 - [ ] Dokumen bisa disetujui/ditolak dan diunduh lewat Admin > Dokumen (bukan URL langsung)
@@ -208,3 +216,44 @@ oleh aplikasi bila belum ada). Yang perlu diperhatikan saat deploy:
 - Bila mengganti foto lewat panel admin, **hapus baris atribusinya** di
   `config/kredit-foto.php` agar tidak mencantumkan kredit yang salah.
 - Gunung tanpa foto akan menampilkan gradien placeholder (bukan gambar rusak).
+
+---
+
+## 10. Persiapan wajib sebelum unggah
+
+Bagian ini merangkum hal yang harus benar agar deploy pertama tidak berakhir
+dengan halaman rusak.
+
+**Tidak ada aset dari domain luar.** AOS (animasi scroll) kini disimpan lokal di
+`assets/vendor/aos/`, sama seperti Bootstrap dan Remix Icon. Header
+`Content-Security-Policy` di `.htaccess` memblokir skrip/gaya dari domain lain,
+jadi jangan menambahkan CDN tanpa mengubah header itu.
+
+**Folder yang harus dapat ditulis** (dibuat otomatis bila belum ada, tapi lebih
+aman disiapkan):
+
+- `storage/login/` untuk status percobaan login admin.
+- `storage/rate/` untuk pembatasan laju request publik.
+- `uploads/dokumen-pendaki/` untuk dokumen pendaki.
+- `assets/img/gunung/` untuk foto yang diunggah admin.
+
+Bila folder ini tidak bisa ditulis, login admin tetap jalan tetapi pembatasan
+percobaan login dan pembatasan laju tidak tersimpan.
+
+**Paket deploy:** `deploy/muncak-hosting/` adalah salinan siap unggah dan
+`deploy/muncak-hosting.zip` adalah versi kompaknya. Keduanya tidak ikut terpakai
+saat situs berjalan lokal (diblokir `.htaccess`), dan tidak boleh diunggah ke
+hosting. Yang diunggah adalah isi `deploy/muncak-hosting/` ke `htdocs`.
+
+**Membuat ulang paket** setelah mengubah kode:
+
+1. Salin file yang berubah ke `deploy/muncak-hosting/`.
+2. Hapus `deploy/muncak-hosting.zip`, lalu buat ulang dari isi folder itu.
+3. Pastikan `config/database.php` masih berisi nilai lokal/default, bukan password hosting.
+
+**Sesudah akun admin dibuat:** hapus `database/seed-admin.php` dari hosting.
+
+**Bobot halaman:** foto gunung sudah diperkecil ke maksimal 1200 px
+(sekitar 2 MB total). Bila menambah foto baru lewat panel admin, kompres dulu
+sebelum diunggah; validator server hanya membatasi 2 MB per berkas, bukan
+memperkecil gambar secara otomatis.

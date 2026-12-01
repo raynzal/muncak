@@ -30,7 +30,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-file-shield-2-line me-1"></i>Sebelum berangkat</h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Pastikan <strong>izin masuk (SIMAKSI)</strong> untuk gunung yang kamu tuju sudah
                             diterbitkan pengelola resmi, bukan hanya bukti pemesanan di platform mana pun.</li>
                         <li>Cek status jalur (buka/tutup) dan kuota tanggal pendakian pada halaman
@@ -45,7 +45,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-heart-pulse-line me-1"></i>Fisik dan perlengkapan</h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Latihan ringan 1–2 minggu sebelum naik; tidur cukup pada hari keberangkatan.</li>
                         <li>Jaket pelindung angin/hujan, lampu kepala, jas hujan, dan alas kaki bersol kuat.</li>
                         <li>Obat pribadi (maag, alergi, asma) disiapkan dalam tas yang mudah dijangkau.</li>
@@ -56,7 +56,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-water-flash-line me-1"></i>Air, cuaca, dan rute</h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Tidak semua jalur punya sumber air. Bawa air sesuai kebutuhan kelompok dan
                             catat pos terakhir yang masih ada mata air.</li>
                         <li>Cuaca pegunungan cepat berubah. Hindari start sore dan hindari puncak saat
@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
                     <h2 class="h5 mb-3"><i class="ri-leaf-line me-1"></i>Jaga kawasan</h2>
-                    <ul class="mb-0 text-muted-muncak" style="line-height:1.8;font-size:.94rem">
+                    <ul class="mb-0 text-muted-muncak text-md"  style="line-height:1.8">
                         <li>Bawa turun seluruh sampah, termasuk puntung dan tisu.</li>
                         <li>Jangan menyalakan api di luar area yang diizinkan pengelola.</li>
                         <li>Tidak memetik tanaman, tidak memberi makan satwa, tidak membawa pulang apa pun
@@ -78,7 +78,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h5 mb-3"><i class="ri-alarm-warning-line me-1"></i>Keadaan darurat</h2>
-                    <ul class="text-muted-muncak mb-3" style="line-height:1.8;font-size:.94rem">
+                    <ul class="text-muted-muncak mb-3 text-md"  style="line-height:1.8">
                         <li>Hubungi nomor darurat nasional <strong>112</strong> atau kantor pengelola
                             taman nasional setempat (nomor berbeda per gunung).</li>
                         <li>Untuk kecelakaan di jalur, informasikan lokasi (pos), jumlah korban, dan
@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <li>Jika pemesanan bermasalah (kode hilang, dokumen gagal unggah), hubungi
                             pengelola lewat kontak yang tercantum di basecamp.</li>
                     </ul>
-                    <p class="text-muted-muncak mb-0" style="font-size:.82rem">
+                    <p class="text-muted-muncak mb-0 text-sm" >
                         <i class="ri-information-line me-1"></i>
                         MUNCAK hanya menyediakan informasi dan pencatatan pemesanan. MUNCAK bukan
                         penerbit izin masuk kawasan dan tidak menggantikan peran pengelola gunung.

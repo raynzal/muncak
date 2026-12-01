@@ -162,7 +162,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak text-center py-5">
                 <i class="ri-signpost-line fs-3 text-muted-muncak d-block mb-2"></i>
                 <p class="mb-1">Tidak ada jalur yang cocok dengan saringan ini.</p>
-                <p class="text-muted-muncak mb-3" style="font-size:.9rem">
+                <p class="text-muted-muncak mb-3 text-md" >
                     Coba ganti gunung, status, atau kata kunci pencarian.
                 </p>
                 <a class="btn btn-outline-secondary btn-sm" href="<?= e(base_url('pages/jalur.php')) ?>">Atur ulang saringan</a>
@@ -193,12 +193,12 @@ require_once __DIR__ . '/../includes/header.php';
                                         <?= e((string) $j['gunung_nama']) ?>
                                     </a>
                                     <?php if (!empty($j['ketinggian_mdpl'])): ?>
-                                        <span class="text-muted-muncak" style="font-size:.8rem">
+                                        <span class="text-muted-muncak text-xs" >
                                             <?= e((string) $j['ketinggian_mdpl']) ?> mdpl
                                         </span>
                                     <?php endif; ?>
                                 </td>
-                                <td class="text-muted-muncak" style="font-size:.9rem">
+                                <td class="text-muted-muncak text-md" >
                                     <?= e($j['titik_awal'] !== null && $j['titik_awal'] !== '' ? (string) $j['titik_awal'] : '—') ?>
                                 </td>
                                 <td class="text-end" style="white-space:nowrap">
@@ -244,7 +244,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             </div>
 
-            <p class="text-muted-muncak mt-3 mb-0" style="font-size:.85rem">
+            <p class="text-muted-muncak mt-3 mb-0 text-sm" >
                 <i class="ri-information-line me-1"></i>
                 Status jalur mengikuti data pengelola. Konfirmasi ulang kondisi jalur
                 ke basecamp sebelum berangkat.
