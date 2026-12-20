@@ -173,12 +173,11 @@ foreach ($dokumen as $d) {
     $dokumenAda[$d['jenis']][] = $d;
 }
 
-$belumLengkap = [];
-foreach (DOKUMEN_WAJIB as $jenis) {
-    if (empty($dokumenAda[$jenis])) {
-        $belumLengkap[] = DOKUMEN_JENIS[$jenis] ?? $jenis;
-    }
-}
+// Daftar dokumen wajib yang masih kurang memakai fungsi bersama (satu aturan
+// dengan proses unggah dan panel admin).
+$belumLengkap = ($booking !== null && $pdo !== null)
+    ? array_values(dokumen_wajib_kurang($pdo, (int) $booking['id']))
+    : [];
 
 $page_title = $akses && $booking !== null ? 'Pemesanan ' . $kode : 'Cek Status Pemesanan';
 
@@ -680,11 +679,20 @@ require_once __DIR__ . '/../includes/header.php';
                         <button class="btn btn-muncak" type="button" onclick="window.print()">
                             <i class="ri-printer-line me-1"></i>Cetak / simpan PDF
                         </button>
+                        <a class="btn btn-outline-secondary" href="<?= e(base_url('pages/tiket.php?kode=' . urlencode($kode))) ?>">
+                            <i class="ri-qr-code-line me-1"></i>Tiket QR
+                        </a>
                         <span class="text-muted-muncak text-sm" >
                             Semua bagian tersusun dalam satu halaman panjang yang siap dicetak.
                         </span>
                     </div>
                 </div>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($akses && $booking !== null): ?>
+            <div class="no-print mt-4">
+                <?php $promoVarian = 'ringkas'; require __DIR__ . '/../includes/promo-mitra.php'; ?>
             </div>
         <?php endif; ?>
 

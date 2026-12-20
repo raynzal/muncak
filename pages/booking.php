@@ -83,8 +83,17 @@ if (!is_array($pesertaAwal) || $pesertaAwal === []) {
 
 $bisaPesan = $sisa === null || ($sisa['status'] === 'buka' && $sisa['sisa'] > 0);
 
-$page_title = 'Pesan Tiket Pendakian';
-$page_desc  = 'Ajukan pemesanan tiket pendakian: pilih jalur, tanggal, dan isi data peserta.';
+// Akun pendaki: data pemesan diisi otomatis agar tidak mengetik ulang.
+$penggunaBooking = pengguna_saat_ini();
+$isiPemesan = [
+    'nama'    => (string) ($old['nama_pemesan'] ?? ($penggunaBooking['nama'] ?? '')),
+    'telepon' => (string) ($old['telepon_pemesan'] ?? ($penggunaBooking['telepon'] ?? '')),
+    'email'   => (string) ($old['email_pemesan'] ?? ($penggunaBooking['email'] ?? '')),
+];
+
+$page_title  = 'Pesan Tiket Pendakian';
+$page_desc   = 'Ajukan pemesanan tiket pendakian: pilih jalur, tanggal, dan isi data peserta.';
+$body_class  = 'page-booking';
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -102,6 +111,14 @@ require_once __DIR__ . '/../includes/header.php';
                 <a class="small" href="<?= e(base_url('pages/panduan-booking.php')) ?>">
                     <i class="ri-book-open-line me-1"></i>Baca panduan booking pendaki
                 </a>
+
+                <?php if ($penggunaBooking !== null): ?>
+                    <div class="alert alert-light border py-2 text-sm mt-3 mb-0 d-inline-flex flex-wrap align-items-center gap-2">
+                        <i class="ri-user-smile-line" aria-hidden="true"></i>
+                        <span>Memesan sebagai <strong><?= e($penggunaBooking['nama']) ?></strong> — data pemesan terisi otomatis.</span>
+                        <a href="<?= e(base_url('pages/akun.php')) ?>">Akun saya</a>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -192,17 +209,18 @@ require_once __DIR__ . '/../includes/header.php';
                             <div class="col-sm-6">
                                 <label class="form-label" for="nama_pemesan">Nama lengkap</label>
                                 <input class="form-control" id="nama_pemesan" name="nama_pemesan" type="text"
-                                       maxlength="100" required value="<?= e((string) ($old['nama_pemesan'] ?? '')) ?>">
+                                       maxlength="100" required value="<?= e($isiPemesan['nama']) ?>">
                             </div>
                             <div class="col-sm-6">
                                 <label class="form-label" for="telepon_pemesan">Nomor telepon/WhatsApp</label>
                                 <input class="form-control" id="telepon_pemesan" name="telepon_pemesan" type="tel"
-                                       maxlength="20" required value="<?= e((string) ($old['telepon_pemesan'] ?? '')) ?>">
+                                       maxlength="20" required value="<?= e($isiPemesan['telepon']) ?>">
                             </div>
                             <div class="col-sm-6">
                                 <label class="form-label" for="email_pemesan">Email</label>
                                 <input class="form-control" id="email_pemesan" name="email_pemesan" type="email"
-                                       maxlength="120" required value="<?= e((string) ($old['email_pemesan'] ?? '')) ?>">
+                                       maxlength="120" required value="<?= e($isiPemesan['email']) ?>"
+                                       <?= $penggunaBooking !== null ? 'readonly' : '' ?>>
                                 <div class="form-text">Dipakai bersama kode booking untuk membuka status pesanan.</div>
                             </div>
                             <div class="col-sm-6">
@@ -292,6 +310,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
                     </div>
 
+                    <?php $promoVarian = 'ringkas'; require __DIR__ . '/../includes/promo-mitra.php'; ?>
+
                     <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                         <p class="text-muted-muncak mb-2 text-sm"  style="line-height:1.65">
                             Setelah dikirim, kamu akan menerima <strong>kode booking</strong> untuk
@@ -316,6 +336,17 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
             </div>
+
+            <!-- Bar aksi lengket khusus layar kecil (lihat CSS .bar-aksi-lengket) -->
+            <div class="bar-aksi-lengket">
+                <div class="bar-aksi-info">
+                    <span class="bar-aksi-judul"><strong id="hitungPesertaLengket">1 orang</strong> &middot; kuota dicek ulang</span>
+                    <span class="bar-aksi-sub">Lengkapi data lalu kirim</span>
+                </div>
+                <button class="btn btn-muncak" type="submit"<?= $bisaPesan ? '' : ' disabled' ?>>
+                    <i class="ri-send-plane-line me-1"></i>Kirim
+                </button>
+            </div>
         </form>
     </div>
 </section>
@@ -327,9 +358,15 @@ require_once __DIR__ . '/../includes/header.php';
     var hitung = document.getElementById('hitungPeserta');
     var maks = parseInt(tombol.getAttribute('data-maks'), 10) || 10;
 
+    var hitungLengket = document.getElementById('hitungPesertaLengket');
+
     function perbarui() {
         var kartu = wadah.querySelectorAll('[data-peserta]');
         hitung.textContent = kartu.length + ' orang';
+
+        if (hitungLengket) {
+            hitungLengket.textContent = kartu.length + ' orang';
+        }
 
         kartu.forEach(function (el, i) {
             var nomor = el.querySelector('.peserta-nomor');

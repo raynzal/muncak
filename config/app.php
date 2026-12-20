@@ -86,6 +86,8 @@ define('RATE_BOOKING', ['maks' => 8, 'jendela' => 900, 'kunci' => 900]);
 define('RATE_CEK_KUOTA', ['maks' => 45, 'jendela' => 600, 'kunci' => 300]);
 define('RATE_KONFIRMASI', ['maks' => 15, 'jendela' => 900, 'kunci' => 900]);
 define('RATE_UNGGAH', ['maks' => 20, 'jendela' => 900, 'kunci' => 300]);
+define('RATE_ULASAN', ['maks' => 8, 'jendela' => 3600, 'kunci' => 900]);
+define('RATE_RESET', ['maks' => 10, 'jendela' => 900, 'kunci' => 900]);
 
 // ---------------------------------------------------------------------------
 // Dokumen pendaki
@@ -102,6 +104,30 @@ define('DOKUMEN_WAJIB', ['ktp', 'surat_sehat', 'surat_izin']);
 
 // Sesi admin berakhir bila tidak ada aktivitas selama N menit.
 define('SESSION_IDLE_MENIT', 120);
+
+// ---------------------------------------------------------------------------
+// Akun pendaki (pengguna)
+// ---------------------------------------------------------------------------
+// Sesi pendaki lebih panjang daripada admin: mereka membuka situs dari ponsel
+// di tengah perjalanan dan tidak boleh tiba-tiba keluar.
+define('PENGGUNA_IDLE_MENIT', 480);
+
+// Batas percobaan masuk akun pendaki memakai aturan yang sama dengan admin
+// (LOGIN_BATAS_* di berkas ini), disimpan per email + IP di storage/login.
+
+// Panjang password minimal akun pendaki.
+define('PENGGUNA_PASSWORD_MIN', 8);
+define('PENGGUNA_PESANAN_MAKS', 60);      // jumlah pesanan yang dimuat di halaman akun
+
+// ---------------------------------------------------------------------------
+// Ulasan & rating
+// ---------------------------------------------------------------------------
+// Hanya pendaki dengan pesanan berstatus selesai/dikonfirmasi (tanggal sudah
+// lewat) pada gunung itu yang boleh mengulas.
+define('ULASAN_STATUS_BOLEH', ['selesai', 'dikonfirmasi']);
+define('ULASAN_MAKS_KARAKTER', 600);
+define('ULASAN_MIN_KARAKTER', 10);
+define('ULASAN_TAMPIL_MAKS', 8);
 
 // ---------------------------------------------------------------------------
 // Pembayaran (manual, tanpa payment gateway)

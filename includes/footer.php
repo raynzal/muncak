@@ -26,6 +26,12 @@
                 <a href="<?= e(base_url('pages/panduan-booking.php')) ?>">Panduan Booking</a>
                 <a href="<?= e(base_url('pages/keselamatan.php')) ?>">Keselamatan</a>
                 <a href="<?= e(base_url('pages/kredit-foto.php')) ?>">Kredit foto</a>
+                <?php $mitraFooter = mitra_camping(); ?>
+                <?php if ($mitraFooter !== null): ?>
+                    <a href="<?= e((string) $mitraFooter['url']) ?>" target="_blank" rel="noopener noreferrer sponsored">
+                        Sewa perlengkapan <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                <?php endif; ?>
             </nav>
         </div>
 
@@ -44,7 +50,13 @@
 <script src="<?= e(base_url('assets/vendor/aos/aos.js')) ?>"></script>
 <script>
     if (typeof AOS !== 'undefined') {
-        AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic' });
+        AOS.init({
+            once: true,
+            duration: 500,
+            easing: 'ease-out-cubic',
+            // Pengunjung yang memilih "kurangi gerakan" tidak perlu animasi.
+            disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        });
     } else {
         document.documentElement.classList.add('aos-tidak-aktif');
     }

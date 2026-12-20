@@ -29,3 +29,10 @@ Thumbs.db
 
 # Paket ZIP deploy (dibuat ulang saat perlu, tidak perlu masuk repo)
 /deploy/*.zip
+
+# Alat bantu pemeriksaan lokal (screenshot, pratinjau)
+/.freepi/
+
+# Token reset password admin (data runtime, hanya hash token)
+/storage/reset/*
+!/storage/reset/.htaccess

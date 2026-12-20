@@ -230,7 +230,9 @@ uji('semua proses POST memakai CSRF', function (): void {
 uji('halaman admin memasang gerbang login', function (): void {
     // login: gerbangnya sendiri. logout: hanya POST+CSRF. index: stub redirect
     // ke dashboard yang tetap digerbangi require_admin().
-    $kecuali = ['admin/login.php', 'admin/logout.php', 'admin/index.php'];
+    // reset-password.php: justru untuk admin yang tidak bisa masuk — gerbangnya
+    // adalah token sekali pakai di storage/reset/ (diperiksa di uji terpisah).
+    $kecuali = ['admin/login.php', 'admin/logout.php', 'admin/index.php', 'admin/reset-password.php'];
 
     foreach (berkas_php('admin') as $nama => $isi) {
         if (in_array($nama, $kecuali, true)) {
@@ -302,4 +304,328 @@ uji('migrasi memakai IF NOT EXISTS (aman diulang)', function (): void {
 
     pastikan_mengandung('CREATE TABLE IF NOT EXISTS pembayaran', $migrasi);
     pastikan_mengandung('CREATE TABLE IF NOT EXISTS booking_status_log', $migrasi);
+});
+
+// ---------------------------------------------------------------------------
+// Akun pendaki & ulasan
+// ---------------------------------------------------------------------------
+
+uji('akun pendaki memakai password_hash & prepared statement', function (): void {
+    $berkas = (string) file_get_contents(dirname(__DIR__) . '/includes/pengguna.php');
+
+    pastikan_mengandung('password_hash(', $berkas, 'wajib hash password');
+    pastikan_mengandung('password_verify(', $berkas, 'wajib verifikasi hash');
+    pastikan_mengandung('session_secure_rotate()', $berkas, 'rotasi sesi setelah masuk');
+    pastikan(
+        substr_count($berkas, 'prepare(') >= 6,
+        'query akun pendaki harus prepared statement'
+    );
+});
+
+uji('ulasan hanya dari pesanan selesai/dikonfirmasi', function (): void {
+    $ulasan = (string) file_get_contents(dirname(__DIR__) . '/includes/ulasan.php');
+
+    pastikan_mengandung('ULASAN_STATUS_BOLEH', $ulasan);
+    pastikan_mengandung('b.tanggal <= CURDATE()', $ulasan, 'tanggal pendakian harus sudah lewat');
+    pastikan_mengandung('u.id IS NULL', $ulasan, 'cegah ulasan ganda');
+    pastikan_mengandung('ulasan_sinkron_rating', $ulasan, 'rating gunung wajib disinkronkan');
+});
+
+uji('halaman akun & tiket dijaga gerbang sesi', function (): void {
+    $akun  = (string) file_get_contents(dirname(__DIR__) . '/pages/akun.php');
+    $tiket = (string) file_get_contents(dirname(__DIR__) . '/pages/tiket.php');
+
+    pastikan_mengandung('pengguna_require()', $akun);
+    pastikan_mengandung("akses_booking", $tiket, 'tiket wajib memakai penanda sesi');
+});
+
+uji('skema & migrasi memuat tabel akun pendaki dan ulasan', function (): void {
+    $skema   = (string) file_get_contents(dirname(__DIR__) . '/database/schema.sql');
+    $migrasi = (string) file_get_contents(dirname(__DIR__) . '/database/migrasi-akun-ulasan.sql');
+
+    foreach (['CREATE TABLE pengguna', 'CREATE TABLE ulasan', 'pengguna_id'] as $jarum) {
+        pastikan_mengandung($jarum, $skema, 'skema');
+    }
+
+    pastikan_mengandung('CREATE TABLE IF NOT EXISTS pengguna', $migrasi);
+    pastikan_mengandung('CREATE TABLE IF NOT EXISTS ulasan', $migrasi);
+    pastikan_mengandung('ADD COLUMN pengguna_id', $migrasi);
+});
+
+uji('bintang_html() menghasilkan lima ikon', function (): void {
+    pastikan_sama(5, substr_count(bintang_html(3), 'ri-star-'));
+    pastikan_sama(3, substr_count(bintang_html(3), 'ri-star-fill'));
+    pastikan_sama(2, substr_count(bintang_html(3), 'ri-star-line'));
+    pastikan_mengandung('aria-label', bintang_html(4), 'rating butuh label aksesibel');
+});
+
+uji('QR tiket dimuat dari pustaka lokal (tanpa CDN)', function (): void {
+    $tiket = (string) file_get_contents(dirname(__DIR__) . '/pages/tiket.php');
+
+    pastikan_mengandung('assets/vendor/qrcode/qrcode.js', $tiket);
+    pastikan(is_file(dirname(__DIR__) . '/assets/vendor/qrcode/qrcode.js'), 'pustaka QR tidak ada');
+    pastikan(
+        !str_contains($tiket, 'http://') && !str_contains($tiket, 'https://cdn'),
+        'tiket tidak boleh memuat pustaka dari luar'
+    );
+});
+
+// ---------------------------------------------------------------------------
+// Tahap admin lanjutan & FAQ
+// ---------------------------------------------------------------------------
+
+uji('kuota rentang menjaga batas peserta terdaftar', function (): void {
+    $kuota = (string) file_get_contents(dirname(__DIR__) . '/admin/kuota.php');
+
+    pastikan_mengandung("aksi === 'rentang'", $kuota);
+    pastikan_mengandung('FOR UPDATE', $kuota, 'rentang menimpa wajib mengunci baris');
+    pastikan_mengandung('lebih kecil dari peserta terdaftar', $kuota);
+    pastikan_mengandung('62 hari', $kuota);
+});
+
+uji('aksi massal dibatasi dan hanya untuk status menunggu', function (): void {
+    $dok = (string) file_get_contents(dirname(__DIR__) . '/admin/dokumen.php');
+    $byr = (string) file_get_contents(dirname(__DIR__) . '/admin/pembayaran.php');
+
+    pastikan_mengandung("status = 'disetujui'", $dok);
+    pastikan_mengandung("AND status = 'menunggu'", $dok);
+    pastikan_mengandung("status = 'diterima'", $byr);
+    pastikan_mengandung("AND status = 'menunggu' AND bukti_file IS NOT NULL", $byr);
+    pastikan_mengandung('data-massal', $dok);
+    pastikan_mengandung('data-massal', $byr);
+});
+
+uji('halaman riwayat status dijaga gerbang admin', function (): void {
+    $log = (string) file_get_contents(dirname(__DIR__) . '/admin/log.php');
+
+    pastikan_mengandung('require_admin()', $log);
+    pastikan_mengandung('booking_status_log', $log);
+});
+
+uji('laporan memuat grafik tren tanpa pustaka luar', function (): void {
+    $lap = (string) file_get_contents(dirname(__DIR__) . '/admin/laporan.php');
+
+    pastikan_mengandung('tren-chart', $lap);
+    pastikan(!str_contains($lap, 'chart.js'), 'tidak boleh menambah pustaka grafik');
+});
+
+uji('panduan memuat FAQ dan tetap tanpa kontak hardcode', function (): void {
+    $panduan = (string) file_get_contents(dirname(__DIR__) . '/pages/panduan-booking.php');
+
+    pastikan_mengandung('accordion-faq', $panduan);
+    pastikan_mengandung('Pertanyaan yang sering diajukan', $panduan);
+    pastikan_mengandung('KONTAK_WA_ADMIN', $panduan);
+});
+
+// ---------------------------------------------------------------------------
+// Penolakan massal, grafik dashboard, pembersihan state
+// ---------------------------------------------------------------------------
+
+uji('penolakan massal mewajibkan alasan', function (): void {
+    $dok = (string) file_get_contents(dirname(__DIR__) . '/admin/dokumen.php');
+    $byr = (string) file_get_contents(dirname(__DIR__) . '/admin/pembayaran.php');
+
+    pastikan_mengandung('massal_tolak', $dok);
+    pastikan_mengandung('Alasan penolakan wajib diisi', $dok);
+    pastikan_mengandung("SET status = 'ditolak', catatan_admin = ?", $dok);
+
+    pastikan_mengandung('massal_tolak', $byr);
+    pastikan_mengandung('Alasan penolakan wajib diisi', $byr);
+    pastikan_mengandung("SET status = 'ditolak', catatan_admin = ?", $byr);
+});
+
+uji('pembersihan state runtime hanya menghapus berkas lama', function (): void {
+    $fungsi = (string) file_get_contents(dirname(__DIR__) . '/includes/functions.php');
+    $akun   = (string) file_get_contents(dirname(__DIR__) . '/admin/akun.php');
+
+    pastikan_mengandung('function state_runtime_bersihkan', $fungsi);
+    pastikan_mengandung('filemtime($berkas) < $batas', $fungsi);
+    pastikan_mengandung('bersihkan_state', $akun);
+    pastikan_mengandung('csrf_field()', $akun);
+});
+
+uji('dashboard memuat grafik tren ringkas', function (): void {
+    $dash = (string) file_get_contents(dirname(__DIR__) . '/admin/dashboard.php');
+
+    pastikan_mengandung('tren-chart--ringkas', $dash);
+    pastikan_mengandung('Booking 14 hari terakhir', $dash);
+});
+
+// ---------------------------------------------------------------------------
+// Polish UI/UX & checklist dokumen
+// ---------------------------------------------------------------------------
+
+uji('flash tampil sebagai toast yang aksesibel', function (): void {
+    $header = (string) file_get_contents(dirname(__DIR__) . '/includes/header.php');
+    $js     = (string) file_get_contents(dirname(__DIR__) . '/assets/js/script.js');
+    $css    = (string) file_get_contents(dirname(__DIR__) . '/assets/css/style.css');
+
+    pastikan_mengandung('toast-muncak', $header);
+    pastikan_mengandung('data-toast', $header);
+    pastikan_mengandung('aria-live', $header, 'toast butuh pengumuman pembaca layar');
+    pastikan_mengandung('data-toast-tutup', $header);
+    pastikan_mengandung('[data-toast]', $js);
+    pastikan_mengandung('.toast-muncak', $css);
+});
+
+uji('status memuat & skeleton tersedia', function (): void {
+    $js  = (string) file_get_contents(dirname(__DIR__) . '/assets/js/script.js');
+    $css = (string) file_get_contents(dirname(__DIR__) . '/assets/css/style.css');
+
+    pastikan_mengandung('is-memuat', $js);
+    pastikan_mengandung('skeleton-teks', $js);
+    pastikan_mengandung('aria-busy', $js);
+    pastikan_mengandung('prefers-reduced-motion', $css);
+    pastikan_mengandung('.btn.is-memuat', $css);
+});
+
+uji('booking punya bar aksi lengket mobile dan sinkron jumlah peserta', function (): void {
+    $booking = (string) file_get_contents(dirname(__DIR__) . '/pages/booking.php');
+    $css     = (string) file_get_contents(dirname(__DIR__) . '/assets/css/style.css');
+
+    pastikan_mengandung('bar-aksi-lengket', $booking);
+    pastikan_mengandung('hitungPesertaLengket', $booking);
+    pastikan_mengandung('page-booking', $booking);
+    pastikan_mengandung('body.page-booking', $css);
+});
+
+uji('tabel admin memakai filter bar dan empty state seragam', function (): void {
+    foreach (['gunung', 'jalur', 'kuota'] as $nama) {
+        $isi = (string) file_get_contents(dirname(__DIR__) . '/admin/' . $nama . '.php');
+        pastikan_mengandung('filter-bar', $isi, $nama);
+    }
+
+    $pembayaran = (string) file_get_contents(dirname(__DIR__) . '/admin/pembayaran.php');
+    pastikan_mengandung('empty-state', $pembayaran);
+});
+
+uji('checklist dokumen wajib dipakai di akun & konfirmasi', function (): void {
+    $fungsi      = (string) file_get_contents(dirname(__DIR__) . '/includes/functions.php');
+    $akun        = (string) file_get_contents(dirname(__DIR__) . '/pages/akun.php');
+    $konfirmasi  = (string) file_get_contents(dirname(__DIR__) . '/pages/konfirmasi.php');
+
+    pastikan_mengandung('function dokumen_checklist_wajib', $fungsi);
+    pastikan_mengandung('dokumen_checklist_wajib(', $akun);
+    pastikan_mengandung('dokumen_wajib_kurang(', $konfirmasi);
+});
+
+uji('checklist dokumen melaporkan status yang benar', function (): void {
+    $hasil = dokumen_checklist_wajib([
+        ['jenis' => 'ktp', 'status' => 'disetujui'],
+        ['jenis' => 'surat_sehat', 'status' => 'menunggu'],
+        ['jenis' => 'surat_sehat', 'status' => 'ditolak'],
+    ]);
+
+    pastikan_sama('disetujui', $hasil['ktp']['status']);
+    pastikan_sama('menunggu', $hasil['surat_sehat']['status'], 'menunggu menang atas ditolak');
+    pastikan_sama('belum', $hasil['surat_izin']['status']);
+    pastikan_sama(3, count($hasil));
+});
+
+// ---------------------------------------------------------------------------
+// Aksi massal booking, kelola admin, reset password
+// ---------------------------------------------------------------------------
+
+uji('aksi massal booking menjaga aturan yang sama dengan aksi tunggal', function (): void {
+    $booking = (string) file_get_contents(dirname(__DIR__) . '/admin/booking.php');
+
+    pastikan_mengandung("'massal_konfirmasi', 'massal_tolak', 'massal_selesai'", $booking);
+    pastikan_mengandung('booking_boleh_transisi((string) $b[\'status\'], $tujuan)', $booking);
+    pastikan_mengandung('dokumen_wajib_kurang($pdo, $idB)', $booking, 'konfirmasi massal wajib cek dokumen');
+    pastikan_mengandung('Alasan penolakan wajib diisi', $booking);
+    pastikan_mengandung("(string) \$b['tanggal'] > date('Y-m-d')", $booking, 'selesai massal cek tanggal');
+    pastikan_mengandung('riwayat_status_catat(', $booking);
+    pastikan_mengandung('FOR UPDATE', $booking);
+});
+
+uji('kelola admin khusus superadmin dan menjaga superadmin terakhir', function (): void {
+    $kelola = (string) file_get_contents(dirname(__DIR__) . '/admin/kelola-admin.php');
+
+    pastikan_mengandung("require_role('superadmin')", $kelola);
+    pastikan_mengandung('jumlah_superadmin_aktif', $kelola);
+    pastikan_mengandung('minimal satu superadmin aktif', $kelola);
+    pastikan_mengandung('Tidak bisa menonaktifkan akunmu sendiri', $kelola);
+    pastikan_mengandung('tidak bisa diubah', $kelola);
+    pastikan_mengandung('password_hash(', $kelola);
+    pastikan_mengandung('admin_reset_buat(', $kelola);
+});
+
+uji('reset password admin memakai token sekali pakai', function (): void {
+    $token = admin_reset_buat(7, 60);
+    $info  = admin_reset_cari($token);
+
+    pastikan($info !== null, 'token baru harus ditemukan');
+    pastikan_sama(7, $info['admin_id']);
+    pastikan(admin_reset_cari(str_repeat('a', 64)) === null, 'token tak dikenal harus ditolak');
+    pastikan(admin_reset_cari('bukan-token') === null, 'token tidak berformat harus ditolak');
+
+    admin_reset_hapus($token);
+    pastikan(admin_reset_cari($token) === null, 'token yang dihapus tidak boleh berlaku lagi');
+
+    // Tautan reset tidak boleh membocorkan token di nama berkas.
+    $berkas = admin_reset_dir() . '/' . hash('sha256', $token) . '.json';
+    pastikan(!is_file($berkas), 'berkas token harus sudah terhapus');
+});
+
+uji('halaman reset password dijaga token, bukan sesi', function (): void {
+    $reset = (string) file_get_contents(dirname(__DIR__) . '/admin/reset-password.php');
+
+    pastikan_mengandung('admin_reset_cari($token)', $reset);
+    pastikan_mengandung('admin_reset_hapus($token)', $reset);
+    pastikan_mengandung('csrf_require()', $reset);
+    pastikan_mengandung('RATE_RESET', $reset);
+    pastikan(!str_contains($reset, 'require_admin()'), 'reset harus bisa dibuka tanpa login');
+});
+
+// ---------------------------------------------------------------------------
+// Promo mitra sewa perlengkapan
+// ---------------------------------------------------------------------------
+
+uji('mitra sewa perlengkapan: data valid & tautan luar aman', function (): void {
+    $mitra = mitra_camping();
+
+    pastikan($mitra !== null, 'config/mitra.php harus aktif & URL https');
+    pastikan(str_starts_with((string) $mitra['url'], 'https://'), 'URL mitra wajib https');
+    pastikan(!empty($mitra['item']), 'daftar item tidak boleh kosong');
+    pastikan(str_starts_with((string) $mitra['wa'], 'https://wa.me/'), 'tautan WA wajib https://wa.me/');
+
+    foreach ($mitra['item'] as $item) {
+        pastikan(!empty($item['nama']) && (int) $item['harga'] > 0, 'item harus punya nama & harga');
+    }
+});
+
+uji('promo mitra hanya tautan keluar, tanpa aset atau API dari domain mitra', function (): void {
+    $partial = (string) file_get_contents(dirname(__DIR__) . '/includes/promo-mitra.php');
+    $fungsi  = (string) file_get_contents(dirname(__DIR__) . '/includes/functions.php');
+    $config  = (string) file_get_contents(dirname(__DIR__) . '/config/mitra.php');
+
+    pastikan_mengandung('rel="noopener noreferrer sponsored"', $partial);
+    pastikan_mengandung('target="_blank"', $partial);
+    pastikan_mengandung('mitra_camping()', $partial);
+
+    // Server tidak boleh mengambil apa pun dari situs mitra.
+    foreach ([$partial, $config] as $isi) {
+        pastikan(!str_contains($isi, 'file_get_contents'), 'tanpa fetch dari server');
+        pastikan(!str_contains($isi, 'curl_init'), 'tanpa curl');
+        pastikan(!str_contains($isi, '<img'), 'tanpa memuat gambar dari domain mitra');
+    }
+
+    pastikan_mengandung('function mitra_camping', $fungsi);
+    pastikan_mengandung("str_starts_with((string) \$data['url'], 'https://')", $fungsi);
+});
+
+uji('promo mitra dipasang di beranda, booking, panduan, detail gunung, footer', function (): void {
+    $peta = [
+        'index.php'               => 'promo-mitra',
+        'pages/booking.php'       => 'promo-mitra.php',
+        'pages/panduan-booking.php' => 'promo-mitra.php',
+        'pages/detail-gunung.php' => 'promo-mitra.php',
+        'pages/konfirmasi.php'   => 'promo-mitra.php',
+        'includes/footer.php'     => 'mitra_camping()',
+    ];
+
+    foreach ($peta as $berkas => $jarum) {
+        $isi = (string) file_get_contents(dirname(__DIR__) . '/' . $berkas);
+        pastikan_mengandung($jarum, $isi, $berkas);
+    }
 });

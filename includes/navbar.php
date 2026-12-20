@@ -9,6 +9,28 @@ $layout = $layout ?? 'public';
 $admin  = $layout === 'admin' ? current_admin() : null;
 
 if ($layout === 'admin' && $admin !== null):
+    // Jumlah pekerjaan yang menunggu admin (tanpa notifikasi email/WA).
+    $perluTindakan = ['booking' => 0, 'bayar' => 0, 'dokumen' => 0];
+
+    try {
+        $pdoBar = db_soft();
+
+        if ($pdoBar !== null) {
+            $perluTindakan['booking'] = (int) $pdoBar->query(
+                "SELECT COUNT(*) FROM booking WHERE status = 'menunggu'"
+            )->fetchColumn();
+            $perluTindakan['bayar'] = (int) $pdoBar->query(
+                "SELECT COUNT(*) FROM pembayaran WHERE status = 'menunggu' AND bukti_file IS NOT NULL"
+            )->fetchColumn();
+            $perluTindakan['dokumen'] = (int) $pdoBar->query(
+                "SELECT COUNT(*) FROM dokumen WHERE status = 'menunggu'"
+            )->fetchColumn();
+        }
+    } catch (Throwable $e) {
+        error_log('[MUNCAK][NAVBAR] ' . $e->getMessage());
+    }
+
+    $totalPerlu = array_sum($perluTindakan);
     ?>
     <header class="site-header admin-bar" id="siteHeader">
         <nav class="navbar navbar-expand navbar-dark">
@@ -23,6 +45,9 @@ if ($layout === 'admin' && $admin !== null):
                         <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu admin">
                             <i class="ri-apps-2-line"></i><span class="btn-label ms-1">Menu</span>
+                            <?php if ($totalPerlu > 0): ?>
+                                <span class="badge text-bg-danger ms-1" title="Perlu tindakan"><?= (int) $totalPerlu ?></span>
+                            <?php endif; ?>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="<?= e(base_url('admin/dashboard.php')) ?>"><i class="ri-dashboard-line me-2"></i>Dashboard</a></li>
@@ -30,10 +55,20 @@ if ($layout === 'admin' && $admin !== null):
                             <li><a class="dropdown-item" href="<?= e(base_url('admin/jalur.php')) ?>"><i class="ri-signpost-line me-2"></i>Jalur</a></li>
                             <li><a class="dropdown-item" href="<?= e(base_url('admin/kuota.php')) ?>"><i class="ri-calendar-check-line me-2"></i>Kuota</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="<?= e(base_url('admin/booking.php')) ?>"><i class="ri-file-list-3-line me-2"></i>Booking</a></li>
-                            <li><a class="dropdown-item" href="<?= e(base_url('admin/pembayaran.php')) ?>"><i class="ri-wallet-3-line me-2"></i>Pembayaran</a></li>
-                            <li><a class="dropdown-item" href="<?= e(base_url('admin/dokumen.php')) ?>"><i class="ri-folder-shield-2-line me-2"></i>Dokumen</a></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/booking.php')) ?>"><i class="ri-file-list-3-line me-2"></i>Booking
+                                <?php if ($perluTindakan['booking'] > 0): ?><span class="badge text-bg-danger ms-1"><?= (int) $perluTindakan['booking'] ?></span><?php endif; ?></a></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/pembayaran.php')) ?>"><i class="ri-wallet-3-line me-2"></i>Pembayaran
+                                <?php if ($perluTindakan['bayar'] > 0): ?><span class="badge text-bg-danger ms-1"><?= (int) $perluTindakan['bayar'] ?></span><?php endif; ?></a></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/dokumen.php')) ?>"><i class="ri-folder-shield-2-line me-2"></i>Dokumen
+                                <?php if ($perluTindakan['dokumen'] > 0): ?><span class="badge text-bg-danger ms-1"><?= (int) $perluTindakan['dokumen'] ?></span><?php endif; ?></a></li>
                             <li><a class="dropdown-item" href="<?= e(base_url('admin/laporan.php')) ?>"><i class="ri-bar-chart-box-line me-2"></i>Laporan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/ulasan.php')) ?>"><i class="ri-star-smile-line me-2"></i>Moderasi ulasan</a></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/pengguna.php')) ?>"><i class="ri-group-line me-2"></i>Akun pendaki</a></li>
+                            <li><a class="dropdown-item" href="<?= e(base_url('admin/log.php')) ?>"><i class="ri-history-line me-2"></i>Riwayat status</a></li>
+                            <?php if (admin_peran() === 'superadmin'): ?>
+                                <li><a class="dropdown-item" href="<?= e(base_url('admin/kelola-admin.php')) ?>"><i class="ri-shield-keyhole-line me-2"></i>Kelola admin</a></li>
+                            <?php endif; ?>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="<?= e(base_url('admin/akun.php')) ?>"><i class="ri-user-settings-line me-2"></i>Akun saya</a></li>
                         </ul>
@@ -71,6 +106,10 @@ if ($uri === BASE_PATH || $uri === rtrim(BASE_PATH, '/')) {
     $uri = BASE_PATH . 'index.php';
 }
 $cekBookingAktif = str_ends_with($uri, '/pages/konfirmasi.php');
+
+// Akun pendaki: tampil sebagai avatar bila sudah masuk.
+$penggunaAktif = pengguna_saat_ini();
+$akunAktif     = str_contains($uri, '/pages/akun.php') || str_contains($uri, '/pages/masuk.php');
 ?>
 <a class="skip-link" href="#konten">Lewati ke konten</a>
 <header class="site-header pub-header" id="siteHeader">
@@ -100,6 +139,28 @@ $cekBookingAktif = str_ends_with($uri, '/pages/konfirmasi.php');
                 </ul>
 
                 <div class="nav-actions">
+                    <button class="btn-tema" type="button" data-tema-toggle
+                            aria-pressed="false" aria-label="Aktifkan mode gelap"
+                            title="Mode gelap">
+                        <i class="ri-moon-line" data-tema-ikon aria-hidden="true"></i>
+                    </button>
+
+                    <?php if ($penggunaAktif !== null): ?>
+                        <a class="btn-nav-akun<?= $akunAktif ? ' active' : '' ?>"
+                           href="<?= e(base_url('pages/akun.php')) ?>"
+                           aria-label="Akun saya: <?= e($penggunaAktif['nama']) ?>"
+                           <?= $akunAktif ? 'aria-current="page"' : '' ?>>
+                            <span class="nav-avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($penggunaAktif['nama'], 0, 1))) ?></span>
+                            <span class="d-none d-lg-inline"><?= e(mb_strimwidth($penggunaAktif['nama'], 0, 14, '…')) ?></span>
+                        </a>
+                    <?php else: ?>
+                        <a class="btn-nav-masuk" href="<?= e(base_url('pages/masuk.php')) ?>"
+                           aria-label="Masuk akun pendaki">
+                            <i class="ri-user-line" aria-hidden="true"></i>
+                            <span class="d-none d-sm-inline">Masuk</span>
+                        </a>
+                    <?php endif; ?>
+
                     <a class="btn-nav-check<?= $cekBookingAktif ? ' active' : '' ?>"
                        href="<?= e(base_url('pages/konfirmasi.php')) ?>"
                        <?= $cekBookingAktif ? 'aria-current="page"' : '' ?>>

@@ -70,6 +70,58 @@ if (is_post()) {
             }
         }
     }
+
+    // Terima/tolak banyak bukti bayar sekaligus (hanya yang menunggu & ada berkas).
+    if (in_array(input('aksi'), ['massal_terima', 'massal_tolak'], true)) {
+        $tolak  = input('aksi') === 'massal_tolak';
+        $ids    = $_POST['ids'] ?? [];
+        $ids    = is_array($ids)
+            ? array_values(array_unique(array_filter(array_map('intval', $ids))))
+            : [];
+        $alasan = trim((string) input('alasan_massal', ''));
+
+        if ($ids === []) {
+            $errors[] = 'Centang minimal satu pembayaran yang akan '
+                . ($tolak ? 'ditolak.' : 'diterima.');
+        } elseif (count($ids) > 100) {
+            $errors[] = 'Maksimal 100 pembayaran sekali proses.';
+        } elseif ($tolak && $alasan === '') {
+            $errors[] = 'Alasan penolakan wajib diisi (berlaku untuk semua bukti terpilih).';
+        } elseif (mb_strlen($alasan) > 255) {
+            $errors[] = 'Alasan penolakan maksimal 255 karakter.';
+        } else {
+            try {
+                $in = implode(',', array_fill(0, count($ids), '?'));
+
+                if ($tolak) {
+                    $sql = "UPDATE pembayaran
+                               SET status = 'ditolak', catatan_admin = ?,
+                                   diperiksa_oleh = ?, diperiksa_pada = NOW()
+                             WHERE id IN ($in) AND status = 'menunggu' AND bukti_file IS NOT NULL";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute(array_merge([$alasan, (int) $admin['id']], $ids));
+                    $pesan = $stmt->rowCount() . ' pembayaran ditolak sekaligus.';
+                } else {
+                    $sql = "UPDATE pembayaran
+                               SET status = 'diterima', catatan_admin = NULL,
+                                   diperiksa_oleh = ?, diperiksa_pada = NOW()
+                             WHERE id IN ($in) AND status = 'menunggu' AND bukti_file IS NOT NULL";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute(array_merge([(int) $admin['id']], $ids));
+                    $pesan = $stmt->rowCount() . ' pembayaran diterima sekaligus.';
+                }
+
+                $jumlah = $stmt->rowCount();
+                flash($jumlah > 0 ? 'sukses' : 'info', $jumlah > 0
+                    ? $pesan
+                    : 'Tidak ada pembayaran berstatus menunggu yang cocok dengan pilihanmu.');
+                redirect('admin/pembayaran.php');
+            } catch (Throwable $e) {
+                error_log('[MUNCAK][BAYAR MASSAL] ' . $e->getMessage());
+                $errors[] = 'Aksi massal pembayaran gagal diproses. Coba lagi.';
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -178,19 +230,51 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
 
         <?php if ($daftar === []): ?>
-            <div class="card-muncak text-center py-5">
-                <i class="ri-wallet-3-line icon-kosong"></i>
-                <p class="mb-1 mt-2" style="font-weight:600">Tidak ada pembayaran untuk saringan ini.</p>
-                <p class="text-muted-muncak mb-0 text-sm">
+            <div class="empty-state">
+                <span class="icon-kosong"><i class="ri-wallet-3-line"></i></span>
+                <h2 class="empty-state-judul">Tidak ada pembayaran untuk saringan ini</h2>
+                <p class="empty-state-teks">
                     Bukti bayar baru muncul setelah pendaki mengunggahnya dari halaman konfirmasi.
                 </p>
             </div>
         <?php else: ?>
+            <?php
+            $adaBisaMassal = false;
+            foreach ($daftar as $pCek) {
+                if ((string) $pCek['status'] === 'menunggu' && !empty($pCek['bukti_file'])) {
+                    $adaBisaMassal = true;
+                    break;
+                }
+            }
+            ?>
+
+            <?php if ($adaBisaMassal): ?>
+                <form id="formMassalBayar" method="post" action="<?= e(base_url('admin/pembayaran.php')) ?>"
+                      class="d-flex flex-wrap align-items-center gap-2 mb-3" data-massal>
+                    <?= csrf_field() ?>
+                    <button class="btn btn-sm btn-muncak" type="submit" name="aksi" value="massal_terima">
+                        <i class="ri-check-double-line me-1"></i>Terima terpilih
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" type="submit" name="aksi" value="massal_tolak">
+                        <i class="ri-close-circle-line me-1"></i>Tolak terpilih
+                    </button>
+                    <label class="visually-hidden" for="alasan_massal">Alasan penolakan</label>
+                    <input class="form-control form-control-sm" id="alasan_massal" name="alasan_massal"
+                           type="text" maxlength="255" placeholder="Alasan bila menolak (wajib)"
+                           style="max-width:240px">
+                    <span class="text-muted-muncak text-sm" data-massal-jumlah>0 dipilih</span>
+                    <span class="text-muted-muncak text-xs ms-2">
+                        Hanya yang berstatus menunggu dan sudah ada bukti bayar yang diproses.
+                    </span>
+                </form>
+            <?php endif; ?>
+
             <div class="card-muncak p-0">
                 <div class="table-responsive">
                     <table class="table table-admin align-middle mb-0">
                         <thead>
                             <tr>
+                                <th style="width:36px"><span class="visually-hidden">Pilih</span></th>
                                 <th>Kode</th>
                                 <th>Pemesan</th>
                                 <th>Tagihan</th>
@@ -202,6 +286,13 @@ require_once __DIR__ . '/../includes/header.php';
                         <tbody>
                         <?php foreach ($daftar as $p): ?>
                             <tr>
+                                <td>
+                                    <?php if ((string) $p['status'] === 'menunggu' && !empty($p['bukti_file'])): ?>
+                                        <input class="form-check-input" type="checkbox" name="ids[]"
+                                               value="<?= (int) $p['id'] ?>" form="formMassalBayar"
+                                               aria-label="Pilih pembayaran <?= e((string) $p['kode_booking']) ?>">
+                                    <?php endif; ?>
+                                </td>
                                 <td class="text-xs" style="white-space:nowrap">
                                     <a class="link-aksen admin-link" href="<?= e(base_url('admin/booking.php?id=' . (int) $p['booking_id'])) ?>">
                                         <?= e((string) $p['kode_booking']) ?>

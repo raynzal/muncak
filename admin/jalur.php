@@ -175,11 +175,18 @@ if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
     ]);
 }
 
-$sqlDasar = ' FROM jalur j JOIN gunung g ON g.id = j.gunung_id';
+$sqlDasar = ' FROM jalur j JOIN gunung g ON g.id = j.gunung_id WHERE 1 = 1';
 $param    = [];
 if ($filterGunung > 0) {
-    $sqlDasar .= ' WHERE j.gunung_id = ?';
+    $sqlDasar .= ' AND j.gunung_id = ?';
     $param[] = $filterGunung;
+}
+
+$filterCari = mb_substr(trim((string) input('q', '', $_GET)), 0, 60);
+if ($filterCari !== '') {
+    $sqlDasar .= ' AND (j.nama LIKE ? OR j.titik_awal LIKE ? OR g.nama LIKE ?)';
+    $like = '%' . $filterCari . '%';
+    array_push($param, $like, $like, $like);
 }
 
 $perHalaman   = 25;
@@ -320,9 +327,13 @@ require_once __DIR__ . '/../includes/header.php';
 
             <!-- DAFTAR -->
             <div class="col-xl-7">
-                <form class="d-flex flex-wrap align-items-center gap-2 mb-3" method="get" action="<?= e(base_url('admin/jalur.php')) ?>">
-                    <label class="form-label mb-0" for="gunung">Saring gunung</label>
-                    <select class="form-select form-select-sm w-auto" id="gunung" name="gunung" onchange="this.form.submit()">
+                <form class="filter-bar" method="get" action="<?= e(base_url('admin/jalur.php')) ?>">
+                    <label class="visually-hidden" for="q">Cari jalur</label>
+                    <input class="form-control form-control-sm filter-bar-cari" id="q" name="q" type="search"
+                           value="<?= e($filterCari) ?>" placeholder="Cari jalur, titik awal, gunung">
+
+                    <label class="visually-hidden" for="gunung">Saring gunung</label>
+                    <select class="form-select form-select-sm" id="gunung" name="gunung">
                         <option value="0">Semua gunung</option>
                         <?php foreach ($daftarGunung as $g): ?>
                             <option value="<?= (int) $g['id'] ?>" <?= $filterGunung === (int) $g['id'] ? 'selected' : '' ?>>
@@ -330,6 +341,11 @@ require_once __DIR__ . '/../includes/header.php';
                             </option>
                         <?php endforeach; ?>
                     </select>
+
+                    <button class="btn btn-sm btn-muncak" type="submit">Saring</button>
+                    <?php if ($filterCari !== '' || $filterGunung > 0): ?>
+                        <a class="btn btn-sm btn-outline-secondary" href="<?= e(base_url('admin/jalur.php')) ?>">Reset</a>
+                    <?php endif; ?>
                 </form>
 
                 <div class="card-muncak p-0">
@@ -408,8 +424,8 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="text-muted-muncak mb-0 text-2xs">
                         Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> jalur.
                     </p>
-                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($filterGunung): string {
-                        return url_halaman('admin/jalur.php', ['gunung' => $filterGunung], $ke);
+                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($filterGunung, $filterCari): string {
+                        return url_halaman('admin/jalur.php', ['gunung' => $filterGunung, 'q' => $filterCari], $ke);
                     }, 'Halaman daftar jalur'); ?>
                 </div>
             </div>

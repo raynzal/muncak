@@ -115,6 +115,7 @@ CREATE TABLE booking (
   status           ENUM('menunggu','dikonfirmasi','ditolak','dibatalkan','selesai','kedaluwarsa')
                      NOT NULL DEFAULT 'menunggu',
   token_submit     CHAR(64)     NULL DEFAULT NULL,
+  pengguna_id      INT UNSIGNED NULL DEFAULT NULL,
   diproses_oleh    INT UNSIGNED NULL DEFAULT NULL,
   diproses_pada    DATETIME     NULL DEFAULT NULL,
   alasan_status    VARCHAR(255) NULL DEFAULT NULL,
@@ -127,9 +128,12 @@ CREATE TABLE booking (
   KEY idx_booking_jalur_tanggal_status (jalur_id, tanggal, status),
   KEY idx_booking_status (status),
   KEY idx_booking_created (created_at),
+  KEY idx_booking_pengguna (pengguna_id),
   CONSTRAINT fk_booking_jalur FOREIGN KEY (jalur_id) REFERENCES jalur (id)
     ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT fk_booking_admin FOREIGN KEY (diproses_oleh) REFERENCES admin (id)
+    ON UPDATE CASCADE ON DELETE SET NULL,
+  CONSTRAINT fk_booking_pengguna FOREIGN KEY (pengguna_id) REFERENCES pengguna (id)
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -232,6 +236,51 @@ CREATE TABLE booking_status_log (
   CONSTRAINT fk_log_booking FOREIGN KEY (booking_id) REFERENCES booking (id)
     ON UPDATE CASCADE ON DELETE CASCADE,
   CONSTRAINT fk_log_admin FOREIGN KEY (admin_id) REFERENCES admin (id)
+    ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- 10. pengguna — akun pendaki (terpisah dari tabel admin)
+-- ------------------------------------------------------------
+CREATE TABLE pengguna (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nama          VARCHAR(100) NOT NULL,
+  email         VARCHAR(120) NOT NULL,
+  telepon       VARCHAR(20)  NULL DEFAULT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  status        ENUM('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
+  last_login_at DATETIME     NULL DEFAULT NULL,
+  created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_pengguna_email (email),
+  KEY idx_pengguna_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- 11. ulasan — satu ulasan per pendaki per gunung
+--     booking_id wajib terisi agar hanya pendaki yang pernah mendaki
+--     (pesanan selesai/dikonfirmasi) yang bisa mengulas.
+-- ------------------------------------------------------------
+CREATE TABLE ulasan (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  gunung_id   INT UNSIGNED NOT NULL,
+  pengguna_id INT UNSIGNED NOT NULL,
+  booking_id  INT UNSIGNED NULL DEFAULT NULL,
+  rating      TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  komentar    VARCHAR(1000) NULL DEFAULT NULL,
+  status      ENUM('tampil','sembunyi') NOT NULL DEFAULT 'tampil',
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ulasan_pengguna_gunung (pengguna_id, gunung_id),
+  UNIQUE KEY uq_ulasan_booking (booking_id),
+  KEY idx_ulasan_gunung_status (gunung_id, status),
+  CONSTRAINT fk_ulasan_gunung FOREIGN KEY (gunung_id) REFERENCES gunung (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_ulasan_pengguna FOREIGN KEY (pengguna_id) REFERENCES pengguna (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_ulasan_booking FOREIGN KEY (booking_id) REFERENCES booking (id)
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

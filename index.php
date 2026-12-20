@@ -63,8 +63,8 @@ require_once __DIR__ . '/includes/header.php';
             <span class="hero-deco-dash"></span>
         </div>
 
-        <h1 data-aos="fade-up" data-aos-duration="3000" class="hero-script">Jelajahi Gunung<br>di Indonesia</h1>
-        <p data-aos="fade-up" data-aos-duration="3000" class="hero-lead">
+        <h1 class="hero-script">Jelajahi Gunung<br>di Indonesia</h1>
+        <p class="hero-lead">
             Jalur, kuota harian, dan pemesanan tiket pendakian dalam satu tempat —
             tanpa perlu antre di basecamp.
         </p>
@@ -187,6 +187,8 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
+
+<?php $promoVarian = 'lebar'; require __DIR__ . '/includes/promo-mitra.php'; ?>
 
 <section class="mn-section">
     <div class="container">

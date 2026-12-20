@@ -565,7 +565,9 @@ function ratelimit(string $kunci, array $aturan): int
     $jendela  = max(1, (int) ($aturan['jendela'] ?? 600));
     $kunciDet = max(1, (int) ($aturan['kunci'] ?? 300));
 
-    $lockPath = rate_dir() . '/' . hash('sha256', $kunci) . '.lock';
+    // Satu berkas kunci untuk semua kunci rate limit: tidak menumpuk, dan
+    // tetap menyerialkan pembacaan/pemulisan status antar request.
+    $lockPath = rate_dir() . '/.lock';
     $fh = @fopen($lockPath, 'c');
     if ($fh === false) {
         return 60;
@@ -727,6 +729,44 @@ function dokumen_wajib_kurang(PDO $pdo, int $bookingId): array
     }
 
     return $kurang;
+}
+
+/**
+ * Status tiap dokumen wajib dari daftar berkas satu booking.
+ *
+ * @param array<int,array{jenis:string,status:string}> $daftar
+ * @return array<string,array{label:string,status:string}> jenis => [label, status]
+ *         status: belum | menunggu | disetujui | ditolak
+ */
+function dokumen_checklist_wajib(array $daftar): array
+{
+    $peta = [];
+
+    foreach ($daftar as $d) {
+        $peta[(string) $d['jenis']][] = (string) $d['status'];
+    }
+
+    $hasil = [];
+
+    foreach (DOKUMEN_WAJIB as $jenis) {
+        $ada    = $peta[$jenis] ?? [];
+        $status = 'belum';
+
+        if (in_array('disetujui', $ada, true)) {
+            $status = 'disetujui';
+        } elseif (in_array('menunggu', $ada, true)) {
+            $status = 'menunggu';
+        } elseif (in_array('ditolak', $ada, true)) {
+            $status = 'ditolak';
+        }
+
+        $hasil[$jenis] = [
+            'label'  => DOKUMEN_JENIS[$jenis] ?? $jenis,
+            'status' => $status,
+        ];
+    }
+
+    return $hasil;
 }
 
 /**
@@ -1120,6 +1160,36 @@ function tautan_resmi(string $slug): ?array
 }
 
 /**
+ * Data mitra sewa perlengkapan pendakian (config/mitra.php).
+ *
+ * Null bila promo dimatikan (aktif => false) atau URL bukan https.
+ * Sengaja hanya data lokal: tidak ada request ke situs mitra dari server,
+ * jadi halaman tetap aman walau situs mitra sedang tidak bisa diakses.
+ *
+ * @return array<string,mixed>|null
+ */
+function mitra_camping(): ?array
+{
+    static $data = false;
+
+    if ($data === false) {
+        $berkas = APP_ROOT . '/config/mitra.php';
+        $isi    = is_file($berkas) ? (require $berkas) : null;
+        $data   = is_array($isi) ? $isi : null;
+    }
+
+    if ($data === null || empty($data['aktif']) || empty($data['url'])) {
+        return null;
+    }
+
+    if (!str_starts_with((string) $data['url'], 'https://')) {
+        return null;
+    }
+
+    return $data;
+}
+
+/**
  * Netralkan satu sel CSV agar tidak dieksekusi sebagai formula oleh Excel.
  * Karakter pembuka =, +, -, @, TAB, dan CR diberi awalan kutip tunggal.
  */
@@ -1286,3 +1356,137 @@ function hapus_gambar_gunung(?string $rel): void
         @unlink($path);
     }
 }
+
+/**
+ * Bersihkan berkas status runtime yang sudah lama (percobaan login admin/pendaki
+ * dan pembatasan laju). Dipanggil manual dari panel admin — pengganti cron.
+ *
+ * @return array{login:int,rate:int,tersisa_login:int,tersisa_rate:int}
+ */
+function state_runtime_bersihkan(int $umurDetik = 604800): array
+{
+    $batas = time() - $umurDetik;
+    $hapus = ['login' => 0, 'rate' => 0];
+
+    $folder = [
+        'login' => login_state_dir(),
+        'rate'  => rate_dir(),
+    ];
+
+    foreach ($folder as $jenis => $dir) {
+        // *.json = data status, *.lock = kunci berkas yang selalu kosong.
+        foreach (['*.json', '*.lock'] as $pola) {
+            foreach ((array) glob($dir . '/' . $pola) as $berkas) {
+                if (is_file($berkas) && @filemtime($berkas) < $batas && @unlink($berkas)) {
+                    $hapus[$jenis]++;
+                }
+            }
+        }
+    }
+
+    return [
+        'login'         => $hapus['login'],
+        'rate'          => $hapus['rate'],
+        'tersisa_login' => count((array) glob($folder['login'] . '/*.json')),
+        'tersisa_rate'  => count((array) glob($folder['rate'] . '/*.json')),
+    ];
+}
+
+// ---------------------------------------------------------------------------
+// Reset password admin (token sekali pakai di storage/reset/, tanpa email)
+// ---------------------------------------------------------------------------
+
+/** Folder token reset password admin. */
+function admin_reset_dir(): string
+{
+    $dir = APP_ROOT . '/storage/reset';
+
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+
+    return $dir;
+}
+
+/**
+ * Buat token reset untuk satu admin. Mengembalikan token mentah (64 hex).
+ * Yang disimpan di disk hanya hash SHA-256 token, jadi bocornya folder
+ * storage tidak langsung memberi token yang bisa dipakai.
+ */
+function admin_reset_buat(int $adminId, int $berlakuDetik = 3600): string
+{
+    $token = bin2hex(random_bytes(32));
+    $path  = admin_reset_dir() . '/' . hash('sha256', $token) . '.json';
+
+    @file_put_contents($path, json_encode([
+        'admin_id' => $adminId,
+        'exp'      => time() + max(60, $berlakuDetik),
+    ]), LOCK_EX);
+    @chmod($path, 0640);
+
+    // Bersihkan token kedaluwarsa sesekali (tanpa cron).
+    if (random_int(1, 20) === 1) {
+        foreach ((array) glob(admin_reset_dir() . '/*.json') as $berkas) {
+            $data = json_decode((string) @file_get_contents($berkas), true);
+
+            if (!is_array($data) || (int) ($data['exp'] ?? 0) < time()) {
+                @unlink($berkas);
+            }
+        }
+    }
+
+    return $token;
+}
+
+/**
+ * Cari token yang masih berlaku.
+ *
+ * @return array{admin_id:int,exp:int}|null
+ */
+function admin_reset_cari(string $token): ?array
+{
+    if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
+        return null;
+    }
+
+    $path = admin_reset_dir() . '/' . hash('sha256', $token) . '.json';
+
+    if (!is_file($path)) {
+        return null;
+    }
+
+    $data = json_decode((string) @file_get_contents($path), true);
+
+    if (!is_array($data) || (int) ($data['exp'] ?? 0) < time()) {
+        @unlink($path);
+
+        return null;
+    }
+
+    return [
+        'admin_id' => (int) ($data['admin_id'] ?? 0),
+        'exp'      => (int) $data['exp'],
+    ];
+}
+
+/** Hapus token (setelah dipakai atau diganti token baru). */
+function admin_reset_hapus(string $token): void
+{
+    if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
+        return;
+    }
+
+    $path = admin_reset_dir() . '/' . hash('sha256', $token) . '.json';
+
+    if (is_file($path)) {
+        @unlink($path);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Modul pendamping
+// ---------------------------------------------------------------------------
+// Dimuat di sini agar setiap halaman cukup meng-include functions.php
+// (sesuai AGENTS.md §3) sementara isi berkas tetap terpecah per tanggung jawab.
+require_once __DIR__ . '/pengguna.php';
+require_once __DIR__ . '/ulasan.php';

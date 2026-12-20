@@ -30,6 +30,43 @@ if ($pdo !== null && $slug !== '') {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Ulasan & rating: kirim ulasan (POST)
+// ---------------------------------------------------------------------------
+if ($gunung !== null && is_post() && input('aksi') === 'ulasan') {
+    csrf_require();
+
+    $penggunaUlas = pengguna_saat_ini();
+    $tujuan       = 'pages/detail-gunung.php?slug=' . urlencode((string) $gunung['slug']) . '#ulasan';
+
+    if ($penggunaUlas === null) {
+        flash('danger', 'Masuk ke akun dulu untuk menulis ulasan.');
+        redirect('pages/masuk.php');
+    }
+
+    $sisaLaju = ratelimit('ulasan|' . rate_ip(), RATE_ULASAN);
+
+    if ($sisaLaju > 0) {
+        flash('danger', rate_pesan($sisaLaju));
+    } elseif ($pdo === null) {
+        flash('danger', 'Ulasan tidak dapat disimpan saat ini.');
+    } else {
+        $hasil = ulasan_simpan(
+            $pdo,
+            (int) $penggunaUlas['id'],
+            (int) $gunung['id'],
+            (int) input('rating', '0'),
+            (string) input('komentar', '')
+        );
+
+        flash($hasil['ok'] ? 'sukses' : 'danger', $hasil['ok']
+            ? 'Terima kasih! Ulasanmu sudah tampil di halaman gunung ini.'
+            : $hasil['galat']);
+    }
+
+    redirect($tujuan);
+}
+
 $kesulitanLabel = [
     'mudah'  => 'Mudah',
     'sedang' => 'Sedang',
@@ -60,6 +97,25 @@ if ($gunung === null) {
     return;
 }
 
+// Data ulasan untuk bagian bawah halaman.
+$ringkasUlasan = ['jumlah' => 0, 'rata' => 0.0, 'sebaran' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
+$daftarUlasan  = [];
+$bolehUlas     = null;
+$penggunaUlas  = pengguna_saat_ini();
+
+if ($pdo !== null) {
+    try {
+        $ringkasUlasan = ulasan_ringkasan($pdo, (int) $gunung['id']);
+        $daftarUlasan  = ulasan_daftar($pdo, (int) $gunung['id']);
+
+        if ($penggunaUlas !== null) {
+            $bolehUlas = ulasan_booking_layak($pdo, (int) $penggunaUlas['id'], (int) $gunung['id']);
+        }
+    } catch (Throwable $e) {
+        error_log('[MUNCAK][ULASAN] ' . $e->getMessage());
+    }
+}
+
 $page_title = (string) $gunung['nama'];
 $page_desc  = mb_substr((string) ($gunung['deskripsi'] ?: APP_TAGLINE), 0, 150);
 $og_gambar  = $gunung['gambar'] ?? null;   // pratinjau tautan memakai foto gunung
@@ -77,9 +133,9 @@ require_once __DIR__ . '/../includes/header.php';
             <?= e(label_kategori_gunung((string) $gunung['kategori'])) ?>
         </span>
 
-        <h1 data-aos="fade-up" data-aos-duration="3000" class="detail-title"><?= e((string) $gunung['nama']) ?></h1>
+        <h1 class="detail-title"><?= e((string) $gunung['nama']) ?></h1>
 
-        <div data-aos="fade-up" class="detail-meta">
+        <div class="detail-meta">
             <span><i class="ri-map-pin-line me-1"></i><?= e($gunung['lokasi'] ?: '-') ?><?= $gunung['provinsi'] ? ', ' . e((string) $gunung['provinsi']) : '' ?></span>
             <?php if (!empty($gunung['ketinggian_mdpl'])): ?>
                 <span><i class="ri-triangle-line me-1"></i><?= e((string) $gunung['ketinggian_mdpl']) ?> mdpl</span>
@@ -167,6 +223,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <i class="ri-calendar-check-line me-1"></i>Cek kuota
                     </a>
                 </div>
+
+                <?php $promoVarian = 'ringkas'; require __DIR__ . '/../includes/promo-mitra.php'; ?>
             </div>
 
         </div>
@@ -219,6 +277,140 @@ require_once __DIR__ . '/../includes/header.php';
             </ul>
         <?php endif; ?>
 
+    </div>
+</section>
+
+<!-- ----------------------------------------------------------------------
+     Ulasan pendaki
+     ---------------------------------------------------------------------- -->
+<section class="section ulasan-section" id="ulasan">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+
+            <div class="col-lg-4">
+                <h2 class="section-title h4 mb-2">Ulasan pendaki</h2>
+
+                <div class="ulasan-ringkas">
+                    <span class="ulasan-angka"><?= e(number_format((float) $ringkasUlasan['rata'], 1, ',', '.')) ?></span>
+                    <div>
+                        <?= bintang_html((float) $ringkasUlasan['rata'], 'bintang-besar') ?>
+                        <p class="ulasan-jumlah mb-0">
+                            <?= $ringkasUlasan['jumlah'] > 0
+                                ? (int) $ringkasUlasan['jumlah'] . ' ulasan pendaki'
+                                : 'Belum ada ulasan' ?>
+                        </p>
+                    </div>
+                </div>
+
+                <?php if ($ringkasUlasan['jumlah'] > 0): ?>
+                    <ul class="ulasan-sebaran">
+                        <?php foreach ([5, 4, 3, 2, 1] as $bintang): ?>
+                            <?php
+                            $n      = (int) ($ringkasUlasan['sebaran'][$bintang] ?? 0);
+                            $persen = (int) round($n / max(1, $ringkasUlasan['jumlah']) * 100);
+                            ?>
+                            <li>
+                                <span class="ulasan-sebaran-label"><?= $bintang ?> <i class="ri-star-fill" aria-hidden="true"></i></span>
+                                <span class="ulasan-sebaran-bar" aria-hidden="true"><span style="width:<?= $persen ?>%"></span></span>
+                                <span class="ulasan-sebaran-nilai"><?= $n ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <div class="ulasan-syarat">
+                    <i class="ri-information-line me-1" aria-hidden="true"></i>
+                    Ulasan hanya bisa ditulis oleh pendaki yang sudah menyelesaikan pendakian
+                    di gunung ini lewat MUNCAK — supaya isinya bukan penilaian tanpa dasar.
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+
+                <?php if ($bolehUlas !== null): ?>
+                    <div class="card-muncak mb-4">
+                        <h3 class="h6 mb-1">Tulis ulasanmu</h3>
+                        <p class="text-muted-muncak text-sm">
+                            Pendakianmu lewat jalur <?= e((string) $bolehUlas['jalur_nama']) ?>
+                            (<?= e(tanggal_indo((string) $bolehUlas['tanggal'])) ?>) sudah selesai.
+                        </p>
+
+                        <form method="post" action="<?= e(base_url('pages/detail-gunung.php?slug=' . urlencode((string) $gunung['slug']))) ?>#ulasan">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="aksi" value="ulasan">
+
+                            <fieldset class="mb-3">
+                                <legend class="form-label mb-2">Rating</legend>
+                                <div class="pilih-bintang" data-pilih-bintang>
+                                    <?php for ($i = 1; $i <= 5; $i++): ?>
+                                        <label>
+                                            <input type="radio" name="rating" value="<?= $i ?>" <?= $i === 5 ? 'checked' : '' ?> required>
+                                            <span aria-hidden="true"><i class="ri-star-fill"></i></span>
+                                            <span class="visually-hidden"><?= $i ?> bintang</span>
+                                        </label>
+                                    <?php endfor; ?>
+                                </div>
+                            </fieldset>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="komentar">Cerita singkat (opsional)</label>
+                                <textarea class="form-control" id="komentar" name="komentar" rows="3"
+                                          maxlength="<?= (int) ULASAN_MAKS_KARAKTER ?>"
+                                          placeholder="Kondisi jalur, air, atau hal yang perlu disiapkan pendaki berikutnya."></textarea>
+                                <p class="form-text mb-0">Maksimal <?= (int) ULASAN_MAKS_KARAKTER ?> karakter.</p>
+                            </div>
+
+                            <button class="btn btn-muncak" type="submit">
+                                <i class="ri-send-plane-line me-1"></i>Kirim ulasan
+                            </button>
+                        </form>
+                    </div>
+                <?php elseif ($penggunaUlas !== null): ?>
+                    <div class="alert alert-light border text-sm">
+                        <i class="ri-information-line me-1"></i>
+                        Kamu sudah mengulas gunung ini, atau belum punya pesanan selesai di sini.
+                        <a href="<?= e(base_url('pages/akun.php?tab=pesanan')) ?>">Lihat pesanan saya</a>.
+                    </div>
+                <?php else: ?>
+                    <div class="alert alert-light border text-sm d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span><i class="ri-lock-line me-1"></i>Masuk ke akun untuk menulis ulasan setelah pendakian.</span>
+                        <a class="btn btn-sm btn-muncak" href="<?= e(base_url('pages/masuk.php')) ?>">Masuk</a>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($daftarUlasan === []): ?>
+                    <div class="empty-state">
+                        <span class="icon-kosong"><i class="ri-chat-quote-line"></i></span>
+                        <h3 class="empty-state-judul">Belum ada ulasan</h3>
+                        <p class="empty-state-teks">Jadilah pendaki pertama yang membagikan pengalaman di gunung ini.</p>
+                    </div>
+                <?php else: ?>
+                    <ul class="ulasan-list">
+                        <?php foreach ($daftarUlasan as $u): ?>
+                            <li class="ulasan-item">
+                                <div class="ulasan-kepala">
+                                    <span class="ulasan-avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string) $u['penulis'], 0, 1))) ?></span>
+                                    <div>
+                                        <strong class="ulasan-nama"><?= e((string) $u['penulis']) ?></strong>
+                                        <p class="ulasan-waktu mb-0">
+                                            <?= e(tanggal_indo((string) $u['created_at'])) ?>
+                                            <?php if (!empty($u['jalur_nama'])): ?>
+                                                &middot; jalur <?= e((string) $u['jalur_nama']) ?>
+                                            <?php endif; ?>
+                                        </p>
+                                    </div>
+                                    <span class="ulasan-bintang"><?= bintang_html((int) $u['rating']) ?></span>
+                                </div>
+                                <?php if (!empty($u['komentar'])): ?>
+                                    <p class="ulasan-teks mb-0"><?= nl2br(e((string) $u['komentar'])) ?></p>
+                                <?php endif; ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+            </div>
+        </div>
     </div>
 </section>
 

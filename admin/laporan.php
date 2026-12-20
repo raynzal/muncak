@@ -216,6 +216,50 @@ if ($adaFiturBayar) {
     ];
 }
 
+// Tren 14 hari terakhir sampai tanggal akhir periode (grafik batang tanpa JS).
+$trenSampai = new DateTimeImmutable($sampai);
+$trenMulai  = $trenSampai->modify('-13 days');
+$petaTren   = [];
+
+try {
+    $stmt = $pdo->prepare(
+        'SELECT DATE(created_at) AS tgl, COUNT(*) AS booking,
+                COALESCE(SUM(jumlah_peserta), 0) AS peserta
+           FROM booking
+          WHERE created_at BETWEEN ? AND ?
+          GROUP BY DATE(created_at)'
+    );
+    $stmt->execute([
+        $trenMulai->format('Y-m-d') . ' 00:00:00',
+        $trenSampai->format('Y-m-d') . ' 23:59:59',
+    ]);
+
+    foreach ($stmt->fetchAll() as $r) {
+        $petaTren[(string) $r['tgl']] = [
+            'booking' => (int) $r['booking'],
+            'peserta' => (int) $r['peserta'],
+        ];
+    }
+} catch (Throwable $e) {
+    error_log('[MUNCAK][LAPORAN][TREN] ' . $e->getMessage());
+}
+
+$tren     = [];
+$maksTren = 1;
+
+for ($hari = $trenMulai; $hari <= $trenSampai; $hari = $hari->modify('+1 day')) {
+    $tgl = $hari->format('Y-m-d');
+    $n   = $petaTren[$tgl]['booking'] ?? 0;
+
+    $tren[] = [
+        'tgl'     => $tgl,
+        'booking' => $n,
+        'peserta' => $petaTren[$tgl]['peserta'] ?? 0,
+    ];
+
+    $maksTren = max($maksTren, $n);
+}
+
 $page_title = 'Laporan';
 $layout     = 'admin';
 
@@ -286,6 +330,30 @@ require_once __DIR__ . '/../includes/header.php';
                         </span>
                     </span>
                 </div>
+            </div>
+        </div>
+
+        <div class="card-muncak mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h6 mb-0">Tren booking 14 hari</h2>
+                <span class="text-muted-muncak text-xs">
+                    <?= e(tanggal_indo($tren[0]['tgl'] ?? $dari)) ?> &ndash; <?= e(tanggal_indo($sampai)) ?>
+                </span>
+            </div>
+
+            <div class="tren-chart" role="img"
+                 aria-label="Grafik jumlah booking per hari selama 14 hari, puncak <?= (int) $maksTren ?> booking">
+                <?php foreach ($tren as $t): ?>
+                    <?php $tinggi = (int) round($t['booking'] / $maksTren * 100); ?>
+                    <div class="tren-kolom"
+                         title="<?= e(tanggal_indo($t['tgl'], true)) ?>: <?= (int) $t['booking'] ?> booking, <?= (int) $t['peserta'] ?> peserta">
+                        <span class="tren-nilai"><?= $t['booking'] > 0 ? (int) $t['booking'] : '' ?></span>
+                        <span class="tren-lajur">
+                            <span class="tren-bar<?= $t['booking'] === 0 ? ' kosong' : '' ?>" style="height:<?= max(3, $tinggi) ?>%"></span>
+                        </span>
+                        <span class="tren-label"><?= e(date('j/m', strtotime($t['tgl']))) ?></span>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
 

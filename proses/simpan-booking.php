@@ -22,6 +22,7 @@ csrf_require();
 
 $errors = [];
 $old    = $_POST;
+$penggunaPemesan = pengguna_saat_ini();
 
 /** Batalkan proses dan kembalikan ke formulir. */
 function booking_gagal(array $errors, array $old): void
@@ -264,23 +265,25 @@ try {
     $ins = $pdo->prepare(
         'INSERT INTO booking (kode_booking, jalur_id, tanggal, jumlah_peserta,
                               nama_pemesan, email_pemesan, telepon_pemesan, alamat_pemesan,
-                              catatan, status, token_submit)
+                              catatan, status, token_submit, pengguna_id)
          VALUES (:kode, :jalur_id, :tanggal, :jumlah,
                  :nama, :email, :telepon, :alamat,
-                 :catatan, :status, :token)'
+                 :catatan, :status, :token, :pengguna)'
     );
     $ins->execute([
-        'kode'    => $kodeBaru,
+        'kode'     => $kodeBaru,
         'jalur_id' => $jalurId,
-        'tanggal' => $tanggal,
-        'jumlah'  => $jumlah,
-        'nama'    => $namaPem,
-        'email'   => $email,
-        'telepon' => $telepon,
-        'alamat'  => $alamat === '' ? null : $alamat,
-        'catatan' => $catatan === '' ? null : $catatan,
-        'status'  => 'menunggu',
-        'token'   => $token,
+        'tanggal'  => $tanggal,
+        'jumlah'   => $jumlah,
+        'nama'     => $namaPem,
+        'email'    => $email,
+        'telepon'  => $telepon,
+        'alamat'   => $alamat === '' ? null : $alamat,
+        'catatan'  => $catatan === '' ? null : $catatan,
+        'status'   => 'menunggu',
+        'token'    => $token,
+        // Pesanan otomatis masuk ke akun bila pemesan sedang masuk.
+        'pengguna' => ($penggunaPemesan['id'] ?? null),
     ]);
 
     $bookingId = (int) $pdo->lastInsertId();

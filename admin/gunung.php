@@ -243,21 +243,42 @@ if (is_post() && $errors !== [] && input('aksi') === 'simpan') {
     ]);
 }
 
+// Saringan daftar: pencarian nama/provinsi dan status.
+$fCari   = mb_substr(trim((string) input('q', '', $_GET)), 0, 60);
+$fStatus = (string) input('status', '', $_GET);
+if (!in_array($fStatus, ['aktif', 'nonaktif', ''], true)) {
+    $fStatus = '';
+}
+
+$sqlDasar = ' FROM gunung g WHERE 1 = 1';
+$param    = [];
+
+if ($fCari !== '') {
+    $sqlDasar .= ' AND (g.nama LIKE ? OR g.provinsi LIKE ? OR g.lokasi LIKE ?)';
+    $like = '%' . $fCari . '%';
+    array_push($param, $like, $like, $like);
+}
+
+if ($fStatus !== '') {
+    $sqlDasar .= ' AND g.status = ?';
+    $param[] = $fStatus;
+}
+
 $perHalaman   = 25;
 $halaman      = max(1, (int) input('hal', '1', $_GET));
-$totalBaris   = (int) $pdo->query('SELECT COUNT(*) FROM gunung')->fetchColumn();
+$hitungBaris  = $pdo->prepare('SELECT COUNT(*) ' . $sqlDasar);
+$hitungBaris->execute($param);
+$totalBaris   = (int) $hitungBaris->fetchColumn();
 $totalHalaman = max(1, (int) ceil($totalBaris / $perHalaman));
 $halaman      = min($halaman, $totalHalaman);
 
 $stmt = $pdo->prepare(
-    "SELECT g.*, COUNT(j.id) AS jumlah_jalur
-       FROM gunung g
-       LEFT JOIN jalur j ON j.gunung_id = g.id
-      GROUP BY g.id
-      ORDER BY g.ketinggian_mdpl IS NULL, g.ketinggian_mdpl DESC, g.nama ASC
-      LIMIT " . $perHalaman . ' OFFSET ' . (($halaman - 1) * $perHalaman)
+    'SELECT g.*, (SELECT COUNT(*) FROM jalur j WHERE j.gunung_id = g.id) AS jumlah_jalur'
+    . $sqlDasar
+    . ' ORDER BY g.ketinggian_mdpl IS NULL, g.ketinggian_mdpl DESC, g.nama ASC'
+    . ' LIMIT ' . $perHalaman . ' OFFSET ' . (($halaman - 1) * $perHalaman)
 );
-$stmt->execute();
+$stmt->execute($param);
 $daftar = $stmt->fetchAll();
 
 $page_title = 'Kelola Gunung';
@@ -420,6 +441,24 @@ require_once __DIR__ . '/../includes/header.php';
 
             <!-- DAFTAR -->
             <div class="col-xl-7">
+                <form class="filter-bar" method="get" action="<?= e(base_url('admin/gunung.php')) ?>">
+                    <label class="visually-hidden" for="q">Cari gunung</label>
+                    <input class="form-control form-control-sm filter-bar-cari" id="q" name="q" type="search"
+                           value="<?= e($fCari) ?>" placeholder="Cari nama, provinsi, lokasi">
+
+                    <label class="visually-hidden" for="status">Status</label>
+                    <select class="form-select form-select-sm" id="status" name="status">
+                        <option value="">Semua status</option>
+                        <option value="aktif" <?= $fStatus === 'aktif' ? 'selected' : '' ?>>Aktif</option>
+                        <option value="nonaktif" <?= $fStatus === 'nonaktif' ? 'selected' : '' ?>>Nonaktif</option>
+                    </select>
+
+                    <button class="btn btn-sm btn-muncak" type="submit">Saring</button>
+                    <?php if ($fCari !== '' || $fStatus !== ''): ?>
+                        <a class="btn btn-sm btn-outline-secondary" href="<?= e(base_url('admin/gunung.php')) ?>">Reset</a>
+                    <?php endif; ?>
+                </form>
+
                 <div class="card-muncak p-0">
                     <div class="table-responsive">
                         <table class="table table-admin align-middle mb-0">
@@ -438,8 +477,12 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td colspan="5">
                                         <div class="empty-state">
                                             <i class="ri-landscape-line"></i>
-                                            <p class="empty-state-judul">Belum ada gunung</p>
-                                            <p class="empty-state-teks">Tambahkan gunung lewat form di samping.</p>
+                                            <p class="empty-state-judul">
+                                                <?= ($fCari !== '' || $fStatus !== '') ? 'Tidak ada gunung yang cocok' : 'Belum ada gunung' ?>
+                                            </p>
+                                            <p class="empty-state-teks">
+                                                <?= ($fCari !== '' || $fStatus !== '') ? 'Ubah kata kunci atau saringan status.' : 'Tambahkan gunung lewat form di samping.' ?>
+                                            </p>
                                         </div>
                                     </td>
                                 </tr>
@@ -504,8 +547,8 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="text-muted-muncak mb-0 text-2xs">
                         Menampilkan <?= e((string) count($daftar)) ?> dari <?= e((string) $totalBaris) ?> gunung.
                     </p>
-                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke): string {
-                        return url_halaman('admin/gunung.php', [], $ke);
+                    <?php render_paginasi($halaman, $totalHalaman, static function (int $ke) use ($fCari, $fStatus): string {
+                        return url_halaman('admin/gunung.php', ['q' => $fCari, 'status' => $fStatus], $ke);
                     }, 'Halaman daftar gunung'); ?>
                 </div>
             </div>
