@@ -67,8 +67,9 @@ Tidak ada perubahan kode. **Hanya** `config/database.php` yang diubah.
 ### Langkah 4 — Impor skema dan data awal
 1. Control Panel → **phpMyAdmin** → pilih database `if0_XXXXXXXX_muncak`.
 2. Tab **Import** → pilih `database/schema.sql` → **Go**.
-3. Pastikan muncul 9 tabel: `admin`, `booking`, `booking_status_log`,
-   `dokumen`, `gunung`, `jalur`, `kuota`, `pembayaran`, `peserta`.
+3. Pastikan muncul 11 tabel: `admin`, `booking`, `booking_status_log`,
+   `dokumen`, `gunung`, `jalur`, `kuota`, `pembayaran`, `pengguna`, `peserta`,
+   `ulasan`.
 4. Tab **Import** lagi → pilih `database/seed-gunung-jateng.sql` → **Go**.
    File ini mengisi **15 gunung, 69 jalur, 2.083 jadwal kuota**, dan path foto.
    Tanpa langkah ini tabel tetap kosong: beranda dan halaman gunung/jalur
@@ -129,9 +130,11 @@ Lihat checklist di bagian 5.
 
 1. Edit file **lokal** dulu → uji di XAMPP.
 2. Unggah **hanya file yang berubah** lewat File Manager/FTP.
-3. Untuk perubahan skema database: impor `database/migrasi-fitur-tambahan.sql`
-   lewat phpMyAdmin pada database yang sudah berisi data (jangan menimpa tabel).
-   Instalasi baru cukup memakai `database/schema.sql`.
+3. Untuk perubahan skema database: impor migrasi yang relevan lewat phpMyAdmin
+   pada database yang sudah berisi data (jangan menimpa tabel):
+   `database/migrasi-fitur-tambahan.sql` (pembayaran, riwayat status, SIMAKSI)
+   lalu `database/migrasi-akun-ulasan.sql` (akun pendaki, ulasan, kolom
+   `booking.pengguna_id`). Instalasi baru cukup memakai `database/schema.sql`.
 4. Jangan menimpa `config/database.php` di hosting dengan versi lokal setelah
    kredensial hosting diisi.
 
@@ -143,7 +146,8 @@ Lihat checklist di bagian 5.
 - [ ] `https://domain/config/database.php` → **403 Forbidden**
 - [ ] `https://domain/database/schema.sql` → **403 Forbidden**
 - [ ] `https://domain/uploads/dokumen-pendaki/` → **403 Forbidden**
-- [ ] `https://domain/storage/login/` dan `https://domain/storage/rate/` → **403 Forbidden**
+- [ ] `https://domain/storage/login/`, `https://domain/storage/rate/`, dan
+      `https://domain/storage/reset/` → **403 Forbidden**
 - [ ] `https://domain/deploy/` → **403 Forbidden** (folder ini tidak ikut diunggah)
 - [ ] Favicon tampil di tab browser (bukan ikon kosong)
 - [ ] Halaman gunung & cek kuota terbuka tanpa error
@@ -159,6 +163,20 @@ Lihat checklist di bagian 5.
 - [ ] Admin > Laporan menampilkan rekap dan CSV terunduh
 - [ ] Halaman admin tanpa login → dialihkan ke `admin/login.php`
 - [ ] Koneksi DB gagal diuji: pesan ramah, tanpa detail query/path
+- [ ] Daftar akun pendaki di `pages/daftar.php` berhasil, halaman akun menampilkan
+      pesanan + checklist dokumen wajib (disetujui/diperiksa/ditolak/belum)
+- [ ] Detail gunung: form ulasan muncul hanya untuk akun dengan pesanan selesai;
+      ulasan terkirim tampil dan rating gunung ikut berubah
+- [ ] Tiket QR terbuka dari halaman konfirmasi; `pages/verifikasi.php?kode=...`
+      hanya menampilkan gunung/jalur/tanggal/jumlah/status (tanpa nama, email, telepon)
+- [ ] Tombol mode gelap mengubah tema dan pilihannya bertahan setelah refresh
+- [ ] Cek kuota menampilkan kalender ketersediaan 30 hari yang bisa diklik
+- [ ] Admin > Kuota: "Isi kuota rentang tanggal" menambah banyak baris sekaligus
+- [ ] Admin > Booking/Dokumen/Pembayaran: aksi massal (setujui/tolak/konfirmasi)
+      bekerja dan menolak bila alasan penolakan kosong
+- [ ] Admin > Kelola admin (superadmin): tambah admin, buat tautan reset, lalu
+      reset password lewat `admin/reset-password.php?token=...` → tautan mati setelah dipakai
+- [ ] Tautan "Sewa perlengkapan" di beranda/footer membuka situs mitra di tab baru
 
 ---
 
@@ -232,8 +250,9 @@ jadi jangan menambahkan CDN tanpa mengubah header itu.
 **Folder yang harus dapat ditulis** (dibuat otomatis bila belum ada, tapi lebih
 aman disiapkan):
 
-- `storage/login/` untuk status percobaan login admin.
+- `storage/login/` untuk status percobaan login admin & pendaki.
 - `storage/rate/` untuk pembatasan laju request publik.
+- `storage/reset/` untuk token reset password admin (hanya hash).
 - `uploads/dokumen-pendaki/` untuk dokumen pendaki.
 - `assets/img/gunung/` untuk foto yang diunggah admin.
 

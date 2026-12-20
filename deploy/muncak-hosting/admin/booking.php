@@ -245,6 +245,116 @@ if (is_post()) {
         flash('sukses', $upd->rowCount() . ' booking ditandai kedaluwarsa.');
         redirect('admin/booking.php');
     }
+
+    // -----------------------------------------------------------------------
+    // Aksi massal: konfirmasi / tandai selesai / tolak beberapa booking.
+    // Aturan tetap sama dengan aksi per baris:
+    //   * hanya transisi yang sah (booking_boleh_transisi()),
+    //   * konfirmasi wajib dokumen wajib lengkap & tidak ditolak,
+    //   * tolak wajib satu alasan,
+    //   * selesai hanya untuk tanggal pendakian yang sudah lewat.
+    // -----------------------------------------------------------------------
+    if (in_array($aksi, ['massal_konfirmasi', 'massal_tolak', 'massal_selesai'], true)) {
+        $ids = $_POST['ids'] ?? [];
+        $ids = is_array($ids)
+            ? array_values(array_unique(array_filter(array_map('intval', $ids))))
+            : [];
+
+        $alasan = trim((string) input('alasan_massal', ''));
+
+        if ($ids === []) {
+            $errors[] = 'Centang minimal satu booking yang akan diproses.';
+        } elseif (count($ids) > 50) {
+            $errors[] = 'Maksimal 50 booking sekali proses.';
+        } elseif ($aksi === 'massal_tolak' && $alasan === '') {
+            $errors[] = 'Alasan penolakan wajib diisi (berlaku untuk semua booking terpilih).';
+        } elseif (mb_strlen($alasan) > 255) {
+            $errors[] = 'Alasan maksimal 255 karakter.';
+        } else {
+            $tujuan = match ($aksi) {
+                'massal_konfirmasi' => 'dikonfirmasi',
+                'massal_tolak'      => 'ditolak',
+                default             => 'selesai',
+            };
+
+            try {
+                $pdo->beginTransaction();
+
+                $in  = implode(',', array_fill(0, count($ids), '?'));
+                $sql = "SELECT id, status, jalur_id, tanggal FROM booking WHERE id IN ($in) FOR UPDATE";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute($ids);
+                $baris = $stmt->fetchAll();
+
+                $diproses = 0;
+                $dilewati = 0;
+
+                $upd  = $pdo->prepare(
+                    'UPDATE booking
+                        SET status = ?, alasan_status = ?, diproses_oleh = ?, diproses_pada = NOW()
+                      WHERE id = ?'
+                );
+                $lock = $pdo->prepare('SELECT id FROM kuota WHERE jalur_id = ? AND tanggal = ? FOR UPDATE');
+
+                foreach ($baris as $b) {
+                    $idB = (int) $b['id'];
+
+                    if (!booking_boleh_transisi((string) $b['status'], $tujuan)) {
+                        $dilewati++;
+                        continue;
+                    }
+
+                    if ($tujuan === 'dikonfirmasi' && dokumen_wajib_kurang($pdo, $idB) !== []) {
+                        $dilewati++;
+                        continue;
+                    }
+
+                    if ($tujuan === 'selesai' && (string) $b['tanggal'] > date('Y-m-d')) {
+                        $dilewati++;
+                        continue;
+                    }
+
+                    // Kunci baris kuota terkait agar agregat tetap konsisten.
+                    $lock->execute([(int) $b['jalur_id'], (string) $b['tanggal']]);
+
+                    $alasanSimpan = $aksi === 'massal_tolak' ? $alasan : null;
+                    $upd->execute([$tujuan, $alasanSimpan, (int) $admin['id'], $idB]);
+
+                    riwayat_status_catat(
+                        $pdo,
+                        $idB,
+                        (string) $b['status'],
+                        $tujuan,
+                        'admin',
+                        (int) $admin['id'],
+                        $alasanSimpan
+                    );
+
+                    $diproses++;
+                }
+
+                $pdo->commit();
+
+                $pesan = $diproses . ' booking diubah ke "' . label_status_booking($tujuan) . '".'
+                    . ($dilewati > 0 ? ' ' . $dilewati . ' dilewati karena status/dokumen/tanggal tidak memenuhi.' : '');
+
+                flash($diproses > 0 ? 'sukses' : 'info', $pesan);
+                redirect('admin/booking.php?' . http_build_query(array_filter([
+                    'status' => (string) input('kembali_status', ''),
+                    'gunung' => (string) input('kembali_gunung', ''),
+                    'q'      => (string) input('kembali_q', ''),
+                    'hal'    => (string) input('kembali_hal', ''),
+                ])));
+            } catch (Throwable $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+
+                error_log('[MUNCAK][BOOKING MASSAL] ' . $e->getMessage());
+                $errors[] = 'Aksi massal booking gagal diproses. Coba lagi.';
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -433,11 +543,53 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             </form>
 
+            <?php
+            $adaBisaMassal = false;
+            foreach ($daftar as $bCek) {
+                if (in_array((string) $bCek['status'], ['menunggu', 'dikonfirmasi'], true)) {
+                    $adaBisaMassal = true;
+                    break;
+                }
+            }
+            ?>
+
+            <?php if ($adaBisaMassal): ?>
+                <form id="formMassalBooking" method="post" action="<?= e(base_url('admin/booking.php')) ?>"
+                      class="d-flex flex-wrap align-items-center gap-2 mb-3" data-massal>
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="kembali_status" value="<?= e($fStatus) ?>">
+                    <input type="hidden" name="kembali_gunung" value="<?= (int) $fGunung ?>">
+                    <input type="hidden" name="kembali_q" value="<?= e($fCari) ?>">
+                    <input type="hidden" name="kembali_hal" value="<?= (int) $halaman ?>">
+
+                    <button class="btn btn-sm btn-muncak" type="submit" name="aksi" value="massal_konfirmasi">
+                        <i class="ri-check-double-line me-1"></i>Konfirmasi terpilih
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit" name="aksi" value="massal_selesai">
+                        <i class="ri-flag-line me-1"></i>Tandai selesai
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" type="submit" name="aksi" value="massal_tolak">
+                        <i class="ri-close-circle-line me-1"></i>Tolak terpilih
+                    </button>
+
+                    <label class="visually-hidden" for="alasan_massal">Alasan penolakan</label>
+                    <input class="form-control form-control-sm" id="alasan_massal" name="alasan_massal"
+                           type="text" maxlength="255" placeholder="Alasan bila menolak (wajib)"
+                           style="max-width:230px">
+
+                    <span class="text-muted-muncak text-sm" data-massal-jumlah>0 dipilih</span>
+                    <span class="text-muted-muncak text-xs ms-2">
+                        Konfirmasi hanya bila dokumen wajib lengkap; selesai hanya bila tanggal sudah lewat.
+                    </span>
+                </form>
+            <?php endif; ?>
+
             <div class="card-muncak p-0">
                 <div class="table-responsive">
                     <table class="table table-admin align-middle mb-0">
                         <thead>
                             <tr>
+                                <th style="width:36px"><span class="visually-hidden">Pilih</span></th>
                                 <th>Kode</th>
                                 <th>Pemesan</th>
                                 <th>Gunung / Jalur</th>
@@ -451,7 +603,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <tbody>
                         <?php if ($daftar === []): ?>
                             <tr>
-                                <td colspan="8">
+                                <td colspan="9">
                                     <div class="empty-state">
                                         <i class="ri-calendar-check-line"></i>
                                         <p class="empty-state-judul">Belum ada booking</p>
@@ -462,6 +614,13 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php else: ?>
                             <?php foreach ($daftar as $b): ?>
                                 <tr>
+                                    <td>
+                                        <?php if (in_array((string) $b['status'], ['menunggu', 'dikonfirmasi'], true)): ?>
+                                            <input class="form-check-input" type="checkbox" name="ids[]"
+                                                   value="<?= (int) $b['id'] ?>" form="formMassalBooking"
+                                                   aria-label="Pilih booking <?= e((string) $b['kode_booking']) ?>">
+                                        <?php endif; ?>
+                                    </td>
                                     <td  style="white-space:nowrap" class="text-sm"><?= e((string) $b['kode_booking']) ?></td>
                                     <td>
                                         <span class="d-block text-sm" ><?= e((string) $b['nama_pemesan']) ?></span>

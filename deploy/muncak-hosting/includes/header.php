@@ -28,6 +28,21 @@ $alamatPenuh = base_url_penuh($alamatKini);
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        /* Tema dipasang sebelum CSS digambar supaya tidak berkedip. */
+        (function () {
+            try {
+                var t = localStorage.getItem('muncak-tema');
+                if (t !== 'gelap' && t !== 'terang') {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang';
+                }
+                if (t === 'gelap') {
+                    document.documentElement.setAttribute('data-bs-theme', 'dark');
+                }
+            } catch (e) { /* localStorage diblokir: pakai tema terang */ }
+        })();
+    </script>
     <title><?= e($page_title) ?> &middot; <?= e(APP_NAME) ?></title>
     <meta name="description" content="<?= e($page_desc) ?>">
 
@@ -63,11 +78,21 @@ if ($flash !== null):
     $tipe = in_array($flash['tipe'], ['sukses', 'danger', 'warning', 'info'], true)
         ? $flash['tipe']
         : 'info';
+    $ikonFlash = [
+        'sukses'  => 'ri-checkbox-circle-fill',
+        'danger'  => 'ri-error-warning-fill',
+        'warning' => 'ri-alert-fill',
+        'info'    => 'ri-information-fill',
+    ][$tipe];
     ?>
-    <div class="container mt-3">
-        <div class="alert alert-<?= e($tipe) ?> alert-dismissible fade show" role="alert">
-            <?= e($flash['pesan']) ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-        </div>
+    <div class="toast-muncak toast-muncak--<?= e($tipe) ?>"
+         role="<?= $tipe === 'danger' ? 'alert' : 'status' ?>"
+         aria-live="<?= $tipe === 'danger' ? 'assertive' : 'polite' ?>"
+         data-toast>
+        <span class="toast-muncak-ikon" aria-hidden="true"><i class="<?= e($ikonFlash) ?>"></i></span>
+        <span class="toast-muncak-teks"><?= e($flash['pesan']) ?></span>
+        <button class="toast-muncak-tutup" type="button" data-toast-tutup aria-label="Tutup notifikasi">
+            <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
     </div>
 <?php endif; ?>

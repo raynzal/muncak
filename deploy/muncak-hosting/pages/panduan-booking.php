@@ -176,6 +176,82 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
+                <?php $promoVarian = 'ringkas'; require __DIR__ . '/../includes/promo-mitra.php'; ?>
+
+                <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4" id="faq">
+                    <h2 class="h6 mb-3"><i class="ri-question-answer-line me-1"></i>Pertanyaan yang sering diajukan</h2>
+
+                    <?php
+                    $faq = [
+                        [
+                            't' => 'Apakah tiket MUNCAK sudah termasuk izin masuk kawasan?',
+                            'j' => 'Belum. Tiket adalah bukti pencatatan kuota pendakian. Izin masuk (SIMAKSI) tetap diurus ke pengelola taman nasional resmi. Nomor SIMAKSI bisa dicatat admin dan muncul di tiket.',
+                        ],
+                        [
+                            't' => 'Berapa lama pemesanan menunggu verifikasi?',
+                            'j' => 'Maksimal ' . (int) BATAS_TUNGGU_JAM . ' jam. Bila lewat batas itu belum dikonfirmasi, kuota tanggal tersebut otomatis dilepas untuk pendaki lain dan pesanan tidak bisa diunggah dokumen lagi.',
+                        ],
+                        [
+                            't' => 'Dokumen apa saja yang wajib diunggah?',
+                            'j' => 'KTP/identitas, surat keterangan sehat, dan surat izin orang tua/wali. Format PDF, JPG, atau PNG, maksimal ' . (int) (UPLOAD_MAX_BYTES / 1024 / 1024) . ' MB per berkas. Template surat izin tersedia di halaman ini.',
+                        ],
+                        [
+                            't' => 'Bagaimana cara membatalkan atau mengubah pesanan?',
+                            'j' => 'Pesanan berstatus menunggu bisa dibatalkan sendiri dari halaman konfirmasi (kuota langsung dilepas). Setelah dikonfirmasi, perubahan hanya bisa lewat pengelola — hubungi admin lewat tombol WhatsApp di halaman konfirmasi.',
+                        ],
+                        [
+                            't' => 'Apakah saya harus punya akun?',
+                            'j' => 'Tidak wajib. Tanpa akun, pesanan dibuka dengan kode booking + email pemesan. Dengan akun, semua pesanan, dokumen, tiket, dan ulasan terkumpul di satu halaman, dan data pemesan terisi otomatis saat memesan.',
+                        ],
+                        [
+                            't' => 'Apa saja yang dibayarkan dan bagaimana pembayarannya?',
+                            'j' => 'Tidak ada pembayaran online di MUNCAK. Bila pengelola menetapkan biaya, nominalnya Rp'
+                                . number_format((int) PEMBAYARAN_NOMINAL_PER_ORANG, 0, ',', '.')
+                                . ' per orang dan bukti bayar diunggah lalu diperiksa manual oleh admin dalam '
+                                . (int) PEMBAYARAN_BATAS_JAM . ' jam. Mengikuti aturan pemberi layanan setempat.',
+                        ],
+                        [
+                            't' => 'Bagaimana cara menulis ulasan gunung?',
+                            'j' => 'Ulasan hanya bisa ditulis oleh pendaki yang sudah punya pesanan selesai dikonfirmasi di gunung tersebut. Buka halaman detail gunung, lalu isi rating dan cerita singkat; satu akun boleh mengulas satu kali per gunung.',
+                        ],
+                        [
+                            't' => 'Bagaimana tiket ditunjukkan di basecamp?',
+                            'j' => 'Buka halaman tiket dari akun atau dari halaman konfirmasi. Tiket memuat kode QR yang bisa dipindai petugas, atau kode booking yang diketik manual di halaman verifikasi. Halaman cetak juga tersedia.',
+                        ],
+                    ];
+                    ?>
+
+                    <div class="accordion accordion-faq" id="accordionFaq">
+                        <?php foreach ($faq as $i => $item): ?>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqKepala<?= $i ?>">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqIsi<?= $i ?>"
+                                            aria-expanded="false" aria-controls="faqIsi<?= $i ?>">
+                                        <?= e($item['t']) ?>
+                                    </button>
+                                </h3>
+                                <div id="faqIsi<?= $i ?>" class="accordion-collapse collapse"
+                                     aria-labelledby="faqKepala<?= $i ?>" data-bs-parent="#accordionFaq">
+                                    <div class="accordion-body">
+                                        <?= e($item['j']) ?>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <?php $waInfo = wa_tautan(KONTAK_WA_ADMIN, 'Halo pengelola MUNCAK, saya ingin bertanya tentang pemesanan.'); ?>
+                    <?php if ($waInfo !== null): ?>
+                        <p class="text-muted-muncak text-sm mt-3 mb-0">
+                            Pertanyaan lain?
+                            <a href="<?= e($waInfo) ?>" target="_blank" rel="noopener noreferrer">
+                                <i class="ri-whatsapp-line me-1"></i>Hubungi pengelola lewat WhatsApp
+                            </a>
+                        </p>
+                    <?php endif; ?>
+                </div>
+
                 <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak">
                     <h2 class="h6 mb-3"><i class="ri-list-check-2 me-1"></i>Ringkasan aturan</h2>
                     <ul class="mb-4 text-muted-muncak text-md"  style="line-height:1.8">

@@ -54,6 +54,57 @@ if (is_post()) {
             }
         }
     }
+
+    // Setujui banyak dokumen sekaligus (hanya yang masih menunggu).
+    if ($aksi === 'massal_setujui' || $aksi === 'massal_tolak') {
+        $ids    = $_POST['ids'] ?? [];
+        $ids    = is_array($ids)
+            ? array_values(array_unique(array_filter(array_map('intval', $ids))))
+            : [];
+        $tolak  = $aksi === 'massal_tolak';
+        $alasan = trim((string) input('alasan_massal', ''));
+
+        if ($ids === []) {
+            $errors[] = 'Centang minimal satu dokumen yang akan '
+                . ($tolak ? 'ditolak.' : 'disetujui.');
+        } elseif (count($ids) > 100) {
+            $errors[] = 'Maksimal 100 dokumen sekali proses.';
+        } elseif ($tolak && $alasan === '') {
+            $errors[] = 'Alasan penolakan wajib diisi (berlaku untuk semua dokumen terpilih).';
+        } elseif (mb_strlen($alasan) > 255) {
+            $errors[] = 'Alasan penolakan maksimal 255 karakter.';
+        } else {
+            try {
+                $in = implode(',', array_fill(0, count($ids), '?'));
+
+                if ($tolak) {
+                    $sql = "UPDATE dokumen
+                               SET status = 'ditolak', catatan_admin = ?
+                             WHERE id IN ($in) AND status = 'menunggu'";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute(array_merge([$alasan], $ids));
+                    $jumlah = $stmt->rowCount();
+                    $pesan  = $jumlah . ' dokumen ditolak sekaligus.';
+                } else {
+                    $sql = "UPDATE dokumen
+                               SET status = 'disetujui', catatan_admin = NULL
+                             WHERE id IN ($in) AND status = 'menunggu'";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute($ids);
+                    $jumlah = $stmt->rowCount();
+                    $pesan  = $jumlah . ' dokumen disetujui sekaligus.';
+                }
+
+                flash($jumlah > 0 ? 'sukses' : 'info', $jumlah > 0
+                    ? $pesan
+                    : 'Tidak ada dokumen menunggu yang cocok dengan pilihanmu.');
+                redirect('admin/dokumen.php' . ($fStatus !== '' ? '?status=' . urlencode($fStatus) : ''));
+            } catch (Throwable $e) {
+                error_log('[MUNCAK][DOKUMEN MASSAL] ' . $e->getMessage());
+                $errors[] = 'Aksi massal dokumen gagal diproses. Coba lagi.';
+            }
+        }
+    }
 }
 
 $fStatus = (string) input('status', 'menunggu', $_GET);
@@ -146,11 +197,43 @@ require_once __DIR__ . '/../includes/header.php';
             <?php endforeach; ?>
         </div>
 
+        <?php
+        $adaBisaMassal = false;
+        foreach ($daftar as $dCek) {
+            if ((string) $dCek['status'] === 'menunggu') {
+                $adaBisaMassal = true;
+                break;
+            }
+        }
+        ?>
+
+        <?php if ($adaBisaMassal): ?>
+            <form id="formMassalDok" method="post" action="<?= e(base_url('admin/dokumen.php')) ?>"
+                  class="d-flex flex-wrap align-items-center gap-2 mb-3" data-massal>
+                <?= csrf_field() ?>
+                <button class="btn btn-sm btn-muncak" type="submit" name="aksi" value="massal_setujui">
+                    <i class="ri-check-double-line me-1"></i>Setujui terpilih
+                </button>
+                <button class="btn btn-sm btn-outline-danger" type="submit" name="aksi" value="massal_tolak">
+                    <i class="ri-close-circle-line me-1"></i>Tolak terpilih
+                </button>
+                <label class="visually-hidden" for="alasan_massal">Alasan penolakan</label>
+                <input class="form-control form-control-sm" id="alasan_massal" name="alasan_massal"
+                       type="text" maxlength="255" placeholder="Alasan bila menolak (wajib)"
+                       style="max-width:240px">
+                <span class="text-muted-muncak text-sm" data-massal-jumlah>0 dipilih</span>
+                <span class="text-muted-muncak text-xs ms-2">
+                    Hanya dokumen berstatus menunggu yang diproses.
+                </span>
+            </form>
+        <?php endif; ?>
+
         <div class="card-muncak p-0">
             <div class="table-responsive">
                 <table class="table table-admin align-middle mb-0">
                     <thead>
                         <tr>
+                            <th style="width:36px"><span class="visually-hidden">Pilih</span></th>
                             <th>Berkas</th>
                             <th>Booking</th>
                             <th>Gunung / Jalur</th>
@@ -162,7 +245,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <tbody>
                     <?php if ($daftar === []): ?>
                         <tr>
-                            <td colspan="6">
+                            <td colspan="7">
                                 <div class="empty-state">
                                     <i class="ri-file-shield-2-line"></i>
                                     <p class="empty-state-judul">Tidak ada dokumen</p>
@@ -173,6 +256,13 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php else: ?>
                         <?php foreach ($daftar as $d): ?>
                             <tr>
+                                <td>
+                                    <?php if ((string) $d['status'] === 'menunggu'): ?>
+                                        <input class="form-check-input" type="checkbox" name="ids[]"
+                                               value="<?= (int) $d['id'] ?>" form="formMassalDok"
+                                               aria-label="Pilih dokumen <?= e((string) $d['nama_asli']) ?>">
+                                    <?php endif; ?>
+                                </td>
                                 <td>
                                     <span class="d-block fw-semibold text-sm">
                                         <?= e(DOKUMEN_JENIS[$d['jenis']] ?? (string) $d['jenis']) ?>

@@ -12,6 +12,7 @@ $daftarJalur = [];
 $opsiJalur   = [];
 $hasil       = null;
 $jalurDipilih = null;
+$kalenderHari = [];
 $tanggal     = (string) input('tanggal', '', $_GET);
 $jalurId     = (int) input('jalur', '0', $_GET);
 $gunungId    = (int) input('gunung', '0', $_GET);
@@ -97,10 +98,14 @@ if ($pdo !== null) {
                    FROM kuota k
                   WHERE k.jalur_id = ? AND k.tanggal >= CURDATE()
                   ORDER BY k.tanggal ASC
-                  LIMIT 14'
+                  LIMIT 40'
             );
             $stmt->execute([$jalurId]);
             $mendatang = $stmt->fetchAll();
+
+            // Kalender memakai hingga 31 hari; tabel rinci cukup 14 baris.
+            $kalenderHari = array_slice($mendatang, 0, 31);
+            $mendatang    = array_slice($mendatang, 0, 14);
         }
     } catch (Throwable $e) {
         error_log('[MUNCAK][CEK-KUOTA] ' . $e->getMessage());
@@ -172,7 +177,7 @@ require_once __DIR__ . '/../includes/header.php';
                     $penuh  = $hasil['status'] === 'tutup' || $hasil['sisa'] <= 0;
                     $warna  = $hasil['status'] === 'tutup' ? 'secondary' : ($penuh ? 'danger' : 'success');
                     ?>
-                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4" id="hasilKuota">
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                             <div>
                                 <h2 class="h5 mb-1"><?= e((string) $jalurDipilih['gunung_nama']) ?></h2>
@@ -260,6 +265,79 @@ require_once __DIR__ . '/../includes/header.php';
                                 Pilih gunung, jalur, dan tanggal pendakian.
                             </p>
                         </div>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($jalurId > 0 && $kalenderHari !== []): ?>
+                    <?php
+                    $hariSingkat = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+                    $petaHari    = [];
+
+                    foreach ($kalenderHari as $k) {
+                        $maksK = (int) $k['kuota_maks'];
+                        $sisaK = max(0, $maksK - (int) $k['terpakai']);
+
+                        if ((string) $k['status'] === 'tutup') {
+                            $tone = 'tutup';
+                            $teks = 'Ditutup';
+                        } elseif ($sisaK <= 0) {
+                            $tone = 'penuh';
+                            $teks = 'Penuh';
+                        } elseif ($maksK > 0 && $sisaK <= max(1, (int) round($maksK * 0.25))) {
+                            $tone = 'terbatas';
+                            $teks = 'Hampir penuh';
+                        } else {
+                            $tone = 'tersedia';
+                            $teks = 'Tersedia';
+                        }
+
+                        $petaHari[(string) $k['tanggal']] = [
+                            'sisa'  => $sisaK,
+                            'tone'  => $tone,
+                            'teks'  => $teks,
+                        ];
+                    }
+
+                    $kosongAwal = (int) date('w', strtotime((string) $kalenderHari[0]['tanggal']));
+                    ?>
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-center" class="card-muncak mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h2 class="h6 mb-0">Kalender ketersediaan</h2>
+                            <span class="text-muted-muncak text-xs">Pilih tanggal untuk melihat rinciannya</span>
+                        </div>
+
+                        <div class="kalender-kuota" role="list" aria-label="Kalender ketersediaan 30 hari">
+                            <?php foreach ($hariSingkat as $h): ?>
+                                <span class="kalender-kepala" aria-hidden="true"><?= e($h) ?></span>
+                            <?php endforeach; ?>
+
+                            <?php for ($i = 0; $i < $kosongAwal; $i++): ?>
+                                <span class="kalender-sel kalender-kosong" aria-hidden="true"></span>
+                            <?php endfor; ?>
+
+                            <?php foreach ($kalenderHari as $k): ?>
+                                <?php
+                                $tgl  = (string) $k['tanggal'];
+                                $info = $petaHari[$tgl];
+                                $ts   = strtotime($tgl);
+                                ?>
+                                <a class="kalender-sel kalender-<?= e($info['tone']) ?>"
+                                   role="listitem"
+                                   href="<?= e(base_url('pages/cek-kuota.php?gunung=' . (int) $gunungId . '&jalur=' . (int) $jalurId . '&tanggal=' . urlencode($tgl))) ?>#hasilKuota"
+                                   aria-label="<?= e(tanggal_indo($tgl, true)) ?>, <?= e($info['teks']) ?>, sisa <?= (int) $info['sisa'] ?> tempat"
+                                   title="<?= e(tanggal_indo($tgl, true)) ?> — <?= e($info['teks']) ?> (sisa <?= (int) $info['sisa'] ?>)">
+                                    <span class="kalender-tanggal"><?= e(date('j', $ts)) ?></span>
+                                    <span class="kalender-sisa"><?= $info['tone'] === 'tutup' ? '&times;' : (int) $info['sisa'] ?></span>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <ul class="kalender-legenda">
+                            <li><span class="kalender-titik kalender-tersedia"></span>Tersedia</li>
+                            <li><span class="kalender-titik kalender-terbatas"></span>Hampir penuh</li>
+                            <li><span class="kalender-titik kalender-penuh"></span>Penuh</li>
+                            <li><span class="kalender-titik kalender-tutup"></span>Ditutup</li>
+                        </ul>
                     </div>
                 <?php endif; ?>
 

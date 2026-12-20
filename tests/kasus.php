@@ -267,7 +267,7 @@ uji('setiap form POST punya token CSRF', function (): void {
 });
 
 uji('folder unggahan terlindungi .htaccess', function (): void {
-    foreach (['uploads/dokumen-pendaki', 'uploads/bukti-bayar', 'storage/login'] as $folder) {
+    foreach (['uploads/dokumen-pendaki', 'uploads/bukti-bayar', 'storage/login', 'storage/rate', 'storage/reset'] as $folder) {
         $berkas = dirname(__DIR__) . '/' . $folder . '/.htaccess';
         pastikan(is_file($berkas), $folder . '/.htaccess tidak ada');
         pastikan_mengandung('Deny from all', (string) file_get_contents($berkas), $folder);
