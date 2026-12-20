@@ -31,8 +31,8 @@ dan tanpa layanan pihak ketiga. Seluruh fitur inti selesai dalam satu request
 PHP biasa sehingga dapat berjalan di XAMPP maupun shared hosting (target:
 InfinityFree).
 
-**Data saat ini:** 15 gunung, 69 jalur pendakian, 2.083 jadwal kuota, 13 halaman
-publik, dan 9 halaman panel admin.
+**Data saat ini:** 15 gunung, 69 jalur pendakian, 2.083 jadwal kuota, 18 halaman
+publik, dan 19 berkas panel admin.
 
 ## Fitur
 
@@ -121,9 +121,16 @@ publik, dan 9 halaman panel admin.
 
 | Halaman publik | Panel admin |
 | :---: | :---: |
-| <img src="docs/slide-shots/potong-03-cek-kuota.png" alt="Cek kuota pendakian" width="100%"> | <img src="docs/slide-shots/potong-admin-dashboard.png" alt="Dashboard admin" width="100%"> |
-| <img src="docs/slide-shots/potong-04-jalur.png" alt="Daftar jalur pendakian" width="100%"> | <img src="docs/slide-shots/potong-admin-booking.png" alt="Kelola booking admin" width="100%"> |
-| <img src="docs/slide-shots/potong-05-peta.png" alt="Peta gunung" width="100%"> | <img src="docs/slide-shots/admin-dokumen.png" alt="Verifikasi dokumen" width="100%"> |
+| <img src="docs/slide-shots/potong-03-cek-kuota.png" alt="Cek kuota pendakian dengan kalender ketersediaan 30 hari" width="100%"> | <img src="docs/slide-shots/potong-admin-dashboard.png" alt="Dashboard admin dengan grafik booking 14 hari" width="100%"> |
+| <img src="docs/slide-shots/potong-04-jalur.png" alt="Daftar jalur pendakian" width="100%"> | <img src="docs/slide-shots/potong-admin-booking.png" alt="Kelola booking admin dengan aksi massal" width="100%"> |
+| <img src="docs/slide-shots/potong-05-peta.png" alt="Peta gunung" width="100%"> | <img src="docs/slide-shots/admin-dokumen.png" alt="Verifikasi dokumen pendaki" width="100%"> |
+| <img src="docs/slide-shots/potong-06-akun.png" alt="Halaman akun pendaki dengan checklist dokumen wajib" width="100%"> | <img src="docs/slide-shots/potong-admin-kuota.png" alt="Kelola kuota dengan isi rentang tanggal" width="100%"> |
+| <img src="docs/slide-shots/potong-07-tiket.png" alt="Tiket digital dengan kode QR" width="100%"> | <img src="docs/slide-shots/potong-admin-ulasan.png" alt="Moderasi ulasan pendaki" width="100%"> |
+| <img src="docs/slide-shots/potong-08-ulasan.png" alt="Ulasan pendaki di halaman gunung" width="100%"> | <img src="docs/slide-shots/potong-admin-laporan.png" alt="Laporan dengan grafik tren booking" width="100%"> |
+
+**Mode gelap** — tombol tema di navbar, mengikuti preferensi sistem bila belum dipilih:
+
+<img src="docs/slide-shots/potong-09-gelap.png" alt="Halaman akun pendaki dalam mode gelap" width="100%">
 
 ## Teknologi
 
