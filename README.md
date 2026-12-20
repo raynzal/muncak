@@ -44,7 +44,9 @@ publik, dan 9 halaman panel admin.
   status buka/tutup, dan kuota mendatang.
 - **Peta sketsa** — posisi 15 gunung dari koordinat asli tanpa layanan peta
   eksternal.
-- **Cek kuota** — pilih jalur dan tanggal, lihat kuota, terdaftar, dan sisa;
+- **Cek kuota + kalender** — pilih jalur dan tanggal, lihat kuota, terdaftar, dan
+  sisa, plus kalender ketersediaan 30 hari dengan penanda tersedia/hampir
+  penuh/penuh/ditutup;
   angka dapat disegarkan tanpa memuat ulang halaman.
 - **Pemesanan tiket** — data pemesan dan hingga 10 peserta (NIK, jenis kelamin,
   kontak darurat) dengan token idempotensi.
@@ -57,22 +59,63 @@ publik, dan 9 halaman panel admin.
   ringkasan aturan.
 - **Informasi keselamatan** — persiapan, perlengkapan, cuaca, dan tindakan
   darurat.
+- **FAQ** — pertanyaan yang sering diajukan (izin masuk, batas verifikasi, dokumen,
+  pembatalan, akun, pembayaran, ulasan, tiket QR) di halaman panduan.
+- **Mitra sewa perlengkapan** — promo Camping Adventure (tenda, carrier, sleeping
+  bag, kompor, lampu, sepatu hiking) di beranda, halaman booking, panduan, detail
+  gunung, dan footer. Hanya tautan keluar biasa; datanya diatur di `config/mitra.php`.
+- **Akun pendaki** — daftar/masuk dengan email dan password, halaman akun berisi
+  riwayat pesanan, checklist dokumen wajib per pesanan (disetujui / diperiksa /
+  ditolak / belum diunggah) dengan progres, profil, dan ulasan. Pesanan lama bisa
+  ditautkan dengan kode booking + email yang sama.
+- **Tiket digital** — satu halaman siap cetak dengan kode QR; hasil pindai dibuka
+  di halaman verifikasi publik yang hanya menampilkan data non-pribadi.
+- **Ulasan & rating** — hanya pendaki yang sudah menyelesaikan pendakian di gunung
+  itu yang bisa mengulas; rating gunung dihitung dari ulasan yang tampil.
+- **Mode gelap** — tombol tema di navbar, mengikuti preferensi sistem bila belum
+  dipilih, dan tersimpan di perangkat.
+- **Notifikasi toast & status memuat** — pesan flash tampil sebagai toast di bawah
+  navbar (bisa ditutup, hilang otomatis, `aria-live`), tombol kirim menampilkan
+  spinner dan menolak klik ganda, angka kuota menampilkan skeleton saat disegarkan.
+- **Booking ramah ponsel** — bar aksi lengket di bawah layar berisi jumlah peserta
+  dan tombol Kirim saat halaman booking dibuka di layar kecil.
 
 ### Untuk pengelola
 
 - **Dashboard** — ringkasan gunung, jalur, kuota mendatang, dan booking menunggu.
-- **Gunung** — tambah/ubah data, unggah foto, koordinat peta, aktif/nonaktif.
-- **Jalur** — tambah/ubah jalur dan status buka/tutup.
-- **Kuota** — buka kuota per jalur dan tanggal, pantau terpakai dan sisa.
-- **Booking** — daftar berpaginasi, saringan, pencarian, detail, perubahan
+- **Gunung** — tambah/ubah data, unggah foto, koordinat peta, aktif/nonaktif;
+  daftar bisa dicari (nama/provinsi/lokasi) dan disaring status.
+- **Jalur** — tambah/ubah jalur dan status buka/tutup; daftar bisa dicari dan
+  disaring per gunung.
+- **Kuota** — buka kuota per jalur dan tanggal, atau isi rentang tanggal sekaligus
+  (maks 62 hari, bisa menimpa tanpa menurunkan di bawah peserta terdaftar).
+- **Booking** — daftar berpaginasi, saringan, pencarian, aksi massal (konfirmasi,
+  tandai selesai, tolak dengan satu alasan — aturannya sama dengan aksi per baris),
+  detail, perubahan
   status berjenjang, dan edit data peserta.
-- **Dokumen** — verifikasi setujui/tolak dengan catatan; unduhan hanya lewat
+- **Dokumen** — verifikasi setujui/tolak dengan catatan, setujui atau tolak banyak
+  dokumen sekaligus (satu alasan penolakan); unduhan hanya lewat
   halaman admin.
 - **Pembayaran** — periksa bukti transfer/QRIS yang diunggah pendaki, catat
   nominal, terima/tolak dengan catatan.
-- **Laporan** — rekap per periode (termasuk pembayaran) dan ekspor CSV yang aman
-  dari formula injection.
+- **Laporan** — rekap per periode (termasuk pembayaran), grafik tren booking
+  14 hari, dan ekspor CSV yang aman dari formula injection.
+- **Riwayat status** — catatan setiap perubahan status booking: kapan, oleh siapa,
+  dan alasannya, bisa disaring per tanggal/kode/aktor.
 - **Akun** — ganti password sendiri; dua peran: `superadmin` dan `admin`.
+- **Kelola admin** (khusus `superadmin`) — tambah admin baru, ubah peran,
+  aktif/nonaktifkan, dan buat **tautan reset password sekali pakai** (berlaku
+  60 menit, disimpan sebagai hash di `storage/reset/`, tanpa email). Superadmin
+  terakhir dan akun sendiri tidak bisa dinonaktifkan/diturunkan.
+- **Moderasi ulasan** — sembunyikan atau hapus ulasan; rating gunung otomatis
+  disesuaikan.
+- **Akun pendaki** — cari akun, lihat jumlah pesanan/ulasan, nonaktifkan akun
+  (khusus `superadmin`).
+- **Penanda tindakan** — angka di menu admin menunjukkan berapa booking,
+  pembayaran, dan dokumen yang menunggu.
+- **Dashboard** — ringkasan angka dan grafik booking 14 hari terakhir.
+- **Pemeliharaan** — di halaman Akun saya, berkas status runtime (percobaan login
+  dan pembatasan laju) yang lebih tua dari 7 hari dapat dibersihkan manual.
 
 ## Tangkapan layar
 

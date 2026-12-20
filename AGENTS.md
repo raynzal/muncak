@@ -63,6 +63,9 @@ Website harus dapat:
 
 ## 4. Aturan API
 
+- Promo mitra (config/mitra.php) hanya boleh berupa tautan keluar biasa dengan
+  rel="noopener noreferrer sponsored"; dilarang memuat aset, gambar, atau API
+  dari domain mitra.
 - API eksternal bukan kebutuhan utama.
 - Jangan menambahkan API pada tahap fondasi.
 - Jangan memasang API key.
@@ -102,6 +105,30 @@ Fondasi keamanan yang wajib dijaga:
 - Sesi admin berakhir setelah `SESSION_IDLE_MENIT` menit tanpa aktivitas.
 - Perubahan data induk (gunung, jalur, kuota) hanya untuk peran `superadmin`
   lewat `require_role('superadmin')`; verifikasi booking/dokumen boleh `admin`.
+- Akun pendaki (`pengguna`) terpisah dari `admin`: sesi sendiri, password
+  `password_hash()`, gerbang `pengguna_require()`, dan batas percobaan masuk per
+  email + IP di `storage/login/`.
+- Pesanan lama hanya boleh ditautkan ke akun lewat kode booking + email yang
+  sama (email tidak diverifikasi, jangan pernah menautkan dari email saja).
+- Ulasan wajib berasal dari pesanan milik akun itu pada gunung tersebut dengan
+  status `selesai`/`dikonfirmasi` dan tanggal sudah lewat; rating gunung
+  dihitung ulang lewat `ulasan_sinkron_rating()`.
+- Halaman `pages/verifikasi.php` (tujuan QR tiket) tidak boleh menampilkan nama,
+  email, atau nomor telepon.
+- Menonaktifkan akun pendaki hanya untuk `superadmin`.
+- Kelola akun admin (`admin/kelola-admin.php`) hanya untuk `superadmin`;
+  akun sendiri tidak bisa dinonaktifkan/diturunkan perannya dan harus selalu
+  tersisa minimal satu superadmin aktif.
+- Reset password admin memakai token sekali pakai 60 menit: hanya hash SHA-256
+  token yang disimpan di `storage/reset/`, tautan hanya ditampilkan sekali ke
+  superadmin, dan token langsung dihapus setelah dipakai.
+- Aksi massal booking wajib memakai aturan yang sama dengan aksi per baris:
+  `booking_boleh_transisi()`, dokumen wajib lengkap untuk konfirmasi, alasan
+  wajib untuk penolakan, dan `selesai` hanya untuk tanggal yang sudah lewat.
+- Penolakan massal (dokumen/pembayaran) wajib satu alasan penolakan dan hanya
+  memproses baris berstatus `menunggu` (maks 100 baris sekali aksi).
+- Pembersihan berkas status lama di `storage/` dilakukan manual dari
+  `admin/akun.php` lewat `state_runtime_bersihkan()` — tanpa cron.
 - Ekspor CSV wajib melewati `csv_aman()` agar isi sel tidak menjadi formula.
 - Alamat yang tidak ada ditangani `pages/404.php` lewat RewriteRule di `.htaccess`
   (jangan menambah ErrorDocument ber-path absolut: tidak portabel).
@@ -181,7 +208,10 @@ muncak/
 │   ├── header.php
 │   ├── navbar.php
 │   ├── footer.php
-│   └── functions.php
+│   ├── promo-mitra.php    (partial promo mitra sewa perlengkapan)
+│   ├── functions.php
+│   ├── pengguna.php       (akun pendaki: sesi, daftar, masuk, pesanan)
+│   └── ulasan.php         (ulasan & rating gunung)
 ├── pages/
 │   ├── gunung.php
 │   ├── detail-gunung.php
@@ -189,6 +219,12 @@ muncak/
 │   ├── booking.php
 │   ├── cek-kuota.php
 │   ├── konfirmasi.php
+│   ├── masuk.php          (masuk akun pendaki)
+│   ├── daftar.php         (daftar akun pendaki)
+│   ├── keluar.php         (keluar akun, POST saja)
+│   ├── akun.php           (pesanan, profil, ulasan)
+│   ├── tiket.php          (tiket digital + QR)
+│   ├── verifikasi.php     (verifikasi tiket publik, tanpa data pribadi)
 │   ├── keselamatan.php
 │   ├── kredit-foto.php
 │   ├── 404.php
@@ -207,6 +243,12 @@ muncak/
 │   ├── booking.php
 │   ├── dokumen.php
 │   ├── laporan.php
+│   ├── pembayaran.php
+│   ├── ulasan.php         (moderasi ulasan)
+│   ├── pengguna.php       (akun pendaki)
+│   ├── log.php            (riwayat status booking)
+│   ├── kelola-admin.php   (kelola akun admin — superadmin)
+│   ├── reset-password.php (reset password admin via token sekali pakai)
 │   └── akun.php
 ├── assets/
 │   ├── css/
@@ -214,12 +256,16 @@ muncak/
 │   ├── js/
 │   │   └── script.js
 │   ├── img/
-│   └── icons/
+│   ├── icons/
+│   ├── fonts/
+│   └── vendor/            (bootstrap, remixicon, aos, qrcode — semua lokal)
 ├── uploads/
 │   └── dokumen-pendaki/
 ├── storage/
 │   ├── .htaccess
-│   └── login/            (status percobaan login admin — data runtime)
+│   ├── login/            (status percobaan login admin/pendaki — data runtime)
+│   ├── rate/             (pembatasan laju request publik — data runtime)
+│   └── reset/            (token reset password admin — hash, data runtime)
 ├── database/
 └── docs/
 ```
